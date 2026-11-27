@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC Buvette — Notes & Carte (/45)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink: #162019;
+      --muted: #5c6b61;
+      --accent: #1b6b3a;
+      --accent-soft: #e6f3eb;
+      --border: #dfe4df;
+      --warn: #b45309;
+      --star-fill: #fbbc04;
+      --star-empty: #dadce0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      max-width: 980px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .tagline {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    nav {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 18px auto 40px;
+      padding: 0 16px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h2, h3 { margin: 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .buvette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .buvette-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .city {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .score-box {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .score-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    /* Étoiles proportionnelles façon avis Google */
+    .google-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .rating-val {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .stars-meter {
+      --percent: 0%;
+      display: inline-block;
+      font-size: 1.05rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, var(--star-fill) var(--percent), var(--star-empty) var(--percent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      user-select: none;
+    }
+
+    .criteria-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    .criteria-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .notes-text {
+      font-size: 0.88rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .pos { color: var(--accent); }
+    .neg { color: var(--warn); }
+
+    #map {
+      height: 440px;
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .map-toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand">FC <span>Buvette</span></div>
+        <div class="tagline">Grand Ouest — Notes sur 45 &amp; Carte</div>
+      </div>
+      <div class="tagline" id="countLabel">Chargement...</div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="home">Accueil</button>
+      <button class="nav-btn" data-view="map">Carte</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VUE 1 : ACCUEIL -->
+    <section id="view-home" class="view active">
+      <div class="section-head">
+        <h2>Dernières buvettes notées</h2>
+        <button class="btn" id="refreshBtn">Actualiser</button>
+      </div>
+      <div id="homeList" class="buvette-grid"></div>
+    </section>
+
+    <!-- VUE 2 : CARTE -->
+    <section id="view-map" class="view">
+      <div class="section-head">
+        <h2>Carte des buvettes</h2>
+      </div>
+      <div class="card">
+        <div class="map-toolbar">
+          <button class="btn btn-primary" id="locateBtn">Me localiser</button>
+          <span class="muted" id="geoStatus">Cliquez sur un marqueur pour voir la note sur 45.</span>
+        </div>
+        <div id="map"></div>
+      </div>
+    </section>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+  <script>
+    // Remplacez cette URL par celle de votre déploiement Google Apps Script
+    const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
+
+    const CRITERIA = [
+      { key: 'bonne_biere', label: 'Bonne bière' },
+      { key: 'pichets', label: 'Pichets' },
+      { key: 'vin', label: 'Vin' },
+      { key: 'sympathie', label: 'Sympathie' },
+      { key: 'ambiance', label: 'Ambiance' },
+      { key: 'pissotieres', label: 'Pissotières' },
+      { key: 'paiement_carte', label: 'Paiement par carte' },
+      { key: 'snacking', label: 'Snacking' },
+      { key: 'praticite_pmr', label: 'Praticité PMR' }
+    ];
+
+    let buvettes = [];
+    let mapInstance = null;
+    let markersLayer = null;
+    let userMarker = null;
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.view;
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + target));
+
+        if (target === 'map') {
+          initMapIfNeeded();
+          setTimeout(() => mapInstance.invalidateSize(), 60);
+        }
+      });
+    });
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Calcule la note sur 5 avec virgule et le pourcentage exact de remplissage des 5 étoiles
+    function getGoogleStyleRating(total45) {
+      const clamped = Math.min(45, Math.max(0, Number(total45) || 0));
+      const exactOn5 = (clamped / 45) * 5;
+      const percent = ((clamped / 45) * 100).toFixed(2);
+      const formatted = exactOn5.toFixed(1).replace('.', ',');
+
+      return {
+        formatted,
+        percent,
+        html: `
+          <span class="google-rating" aria-label="Note ${formatted} sur 5">
+            <span class="rating-val">${formatted}</span>
+            <span class="stars-meter" style="--percent: ${percent}%;">★★★★★</span>
+          </span>
+        `
+      };
+    }
+
+    async function loadBuvettes() {
+      const homeList = document.getElementById('homeList');
+      const countLabel = document.getElementById('countLabel');
+      homeList.innerHTML = '<p class="muted">Chargement des buvettes...</p>';
+
+      if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
+        homeList.innerHTML = '<div class="card"><p class="muted">Ajoutez d\'abord l\'URL de votre Google Apps Script dans <code>API_URL</code>.</p></div>';
+        countLabel.textContent = 'Config requise';
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        buvettes = Array.isArray(data.buvettes) ? data.buvettes : [];
+        countLabel.textContent = `${buvettes.length} buvette(s)`;
+        renderHome();
+        renderMarkers();
+      } catch (err) {
+        homeList.innerHTML = '<div class="card"><p class="muted">Impossible de charger les données pour le moment.</p></div>';
+        countLabel.textContent = 'Indisponible';
+      }
+    }
+
+    function renderHome() {
+      const homeList = document.getElementById('homeList');
+      if (!buvettes.length) {
+        homeList.innerHTML = '<div class="card"><p class="muted">Aucune buvette validée pour le moment.</p></div>';
+        return;
+      }
+
+      homeList.innerHTML = buvettes.map((b) => {
+        const total45 = Number(b.total_45) || 0;
+        const rating = getGoogleStyleRating(total45);
+
+        const rowsHtml = CRITERIA.map((c) => `
+          <div class="criteria-row">
+            <span>${c.label}</span>
+            <strong>${Number(b[c.key] ?? 0)}/5</strong>
+          </div>
+        `).join('');
+
+        return `
+          <article class="buvette-card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <h3>${escapeHtml(b.nom)}</h3>
+                  <div class="city">${escapeHtml(b.ville)}</div>
+                </div>
+                <div class="score-box">
+                  <div class="score-badge">${total45} / 45</div>
+                  <div>${rating.html}</div>
+                </div>
+              </div>
+
+              <div class="criteria-mini" style="margin-top: 10px;">
+                ${rowsHtml}
+              </div>
+
+              <div class="notes-text" style="margin-top: 10px;">
+                ${b.point_positif ? `<div class="pos"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}
+                ${b.point_negatif ? `<div class="neg"><strong>-</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}
+              </div>
+            </div>
+
+            <button
+              class="btn"
+              data-lat="${Number(b.latitude)}"
+              data-lng="${Number(b.longitude)}"
+              data-nom="${escapeHtml(b.nom)}"
+              onclick="focusOnMapFromBtn(this)"
+            >
+              Voir sur la carte
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function initMapIfNeeded() {
+      if (mapInstance) return;
+      mapInstance = L.map('map').setView([47.2, -1.6], 7);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(mapInstance);
+      markersLayer = L.layerGroup().addTo(mapInstance);
+      renderMarkers();
+    }
+
+    function renderMarkers() {
+      if (!markersLayer) return;
+      markersLayer.clearLayers();
+
+      buvettes.forEach((b) => {
+        const lat = Number(b.latitude);
+        const lng = Number(b.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+        const total45 = Number(b.total_45) || 0;
+        const rating = getGoogleStyleRating(total45);
+
+        const popupHtml = `
+          <strong>${escapeHtml(b.nom)}</strong><br/>
+          ${rating.html} <span style="color:#5c6b61;font-size:0.85em;">(${total45}/45)</span><br/>
+          <span style="color:#5c6b61">${escapeHtml(b.ville)}</span><br/>
+          ${b.point_positif ? `<div style="margin-top:4px;color:#1b6b3a">+ ${escapeHtml(b.point_positif)}</div>` : ''}
+          ${b.point_negatif ? `<div style="color:#b45309">- ${escapeHtml(b.point_negatif)}</div>` : ''}
+        `;
+        L.marker([lat, lng]).bindPopup(popupHtml).addTo(markersLayer);
+      });
+    }
+
+    window.focusOnMapFromBtn = function(btn) {
+      const lat = Number(btn.dataset.lat);
+      const lng = Number(btn.dataset.lng);
+      const nom = btn.dataset.nom || '';
+
+      document.querySelector('.nav-btn[data-view="map"]').click();
+      setTimeout(() => {
+        initMapIfNeeded();
+        mapInstance.invalidateSize();
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+          mapInstance.setView([lat, lng], 14);
+          L.popup()
+            .setLatLng([lat, lng])
+            .setContent(`<strong>${escapeHtml(nom)}</strong>`)
+            .openOn(mapInstance);
+        }
+      }, 100);
+    };
+
+    document.getElementById('locateBtn').addEventListener('click', () => {
+      const geoStatus = document.getElementById('geoStatus');
+      if (!navigator.geolocation) {
+        geoStatus.textContent = 'Géolocalisation non disponible sur ce navigateur.';
+        return;
+      }
+      geoStatus.textContent = 'Recherche de votre position...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          initMapIfNeeded();
+          const { latitude, longitude } = pos.coords;
+          mapInstance.setView([latitude, longitude], 12);
+          if (userMarker) mapInstance.removeLayer(userMarker);
+          userMarker = L.circleMarker([latitude, longitude], {
+            radius: 8,
+            color: '#1b6b3a',
+            fillColor: '#22c55e',
+            fillOpacity: 0.9
+          }).addTo(mapInstance).bindPopup('Vous êtes ici').openPopup();
+          geoStatus.textContent = 'Position centrée sur vous.';
+        },
+        () => {
+          geoStatus.textContent = 'Autorisation GPS refusée ou indisponible.';
+        }
+      );
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
+    loadBuvettes();
+  </script>
+</body>
+</html>
