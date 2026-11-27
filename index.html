@@ -220,6 +220,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      transition: box-shadow 0.2s ease, outline 0.2s ease;
+    }
+
+    .buvette-card.highlight-card {
+      outline: 3px solid var(--pitch);
+      box-shadow: 6px 6px 0 var(--pitch);
     }
 
     .card-header {
@@ -382,6 +388,20 @@
     .beer-badge.top-tier {
       background: var(--amber-soft);
       border-color: var(--rule);
+    }
+
+    .popup-card-btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--pitch);
+      color: var(--pitch-ink);
+      border: 1.5px solid var(--rule);
+      cursor: pointer;
     }
 
     .empty-box {
@@ -555,7 +575,7 @@
         return;
       }
 
-      homeList.innerHTML = buvettes.map((b) => {
+      homeList.innerHTML = buvettes.map((b, idx) => {
         const total45 = Number(b.total_45) || 0;
         const rating = getGoogleStyleRating(total45);
 
@@ -567,7 +587,7 @@
         `).join('');
 
         return `
-          <article class="buvette-card">
+          <article class="buvette-card" id="buvette-card-${idx}">
             <div>
               <div class="card-header">
                 <div>
@@ -607,8 +627,8 @@
     function initMapIfNeeded() {
       if (mapInstance) return;
       mapInstance = L.map('map').setView([47.2, -1.6], 7);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap France &copy; OpenStreetMap contributors'
       }).addTo(mapInstance);
       markersLayer = L.layerGroup().addTo(mapInstance);
       renderMarkers();
@@ -618,7 +638,7 @@
       if (!markersLayer) return;
       markersLayer.clearLayers();
 
-      buvettes.forEach((b) => {
+      buvettes.forEach((b, idx) => {
         const lat = Number(b.latitude);
         const lng = Number(b.longitude);
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
@@ -627,12 +647,15 @@
         const rating = getGoogleStyleRating(total45);
 
         const popupHtml = `
-          <div style="font-family: Inter, sans-serif; min-width: 170px;">
+          <div style="font-family: Inter, sans-serif; min-width: 175px;">
             <strong style="font-size: 1rem;">🍺 ${escapeHtml(b.nom)}</strong><br/>
             <span style="color:#4e5650;font-size:0.82rem;">${escapeHtml(b.ville)}</span><br/>
             <div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${total45}/45)</span></div>
             ${b.point_positif ? `<div style="margin-top:6px;font-size:0.8rem;color:#154734;"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}
             ${b.point_negatif ? `<div style="margin-top:3px;font-size:0.8rem;color:#9e2a2b;"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}
+            <button type="button" class="popup-card-btn" onclick="goToBuvetteCard(${idx})">
+              Voir la fiche →
+            </button>
           </div>
         `;
 
@@ -641,6 +664,17 @@
           .addTo(markersLayer);
       });
     }
+
+    window.goToBuvetteCard = function(idx) {
+      document.querySelector('.nav-btn[data-view="home"]').click();
+      setTimeout(() => {
+        const card = document.getElementById(`buvette-card-${idx}`);
+        if (!card) return;
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('highlight-card');
+        setTimeout(() => card.classList.remove('highlight-card'), 1800);
+      }, 60);
+    };
 
     window.focusOnMapFromBtn = function(btn) {
       const lat = Number(btn.dataset.lat);
