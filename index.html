@@ -69,9 +69,9 @@
     }
 
     .brand-logo {
-      height: 44px;
+      height: 88px;
       width: auto;
-      max-width: 72px;
+      max-width: 144px;
       object-fit: contain;
       border: 1.5px solid var(--rule);
       background: #fff;
@@ -434,7 +434,7 @@
         />
         <div>
           <div class="brand-title">FC Buvette</div>
-          <div class="brand-sub">Carnet des buvettes · Grand Ouest · /45</div>
+          <div class="brand-sub">Bienvenue dans le carnet d'adresse de la Formation Continue Buvette</div>
         </div>
       </div>
 
@@ -470,7 +470,7 @@
   <main>
     <section id="view-home" class="view active">
       <div class="section-bar">
-        <h2>Feuilles de match buvette</h2>
+        <h2>Feuilles de match des buvettes</h2>
         <button class="btn" id="refreshBtn">Mettre à jour</button>
       </div>
       <div id="homeList" class="buvette-grid"></div>
@@ -497,7 +497,7 @@
   ></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcCXCUA-HhHmiBsuY4Z6LWuWLkyFk0TtZPJeQGpexAyp6gtw/viewform?usp=header'; // Optionnel : collez ici l'URL de votre Google Form pour afficher "+ Proposer"
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcCXCUA-HhHmiBsuY4Z6LWuWLkyFk0TtZPJeQGpexAyp6gtw/viewform?usp=header';
 
     const CRITERIA = [
       { key: 'bonne_biere', label: 'Bière' },
@@ -526,6 +526,69 @@
     function parseCoord(val) {
       const n = Number(String(val ?? '').replace(',', '.').trim());
       return Number.isFinite(n) ? n : null;
+    }
+
+    function median(arr) {
+      if (!arr.length) return null;
+      const sorted = [...arr].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    }
+
+    function computeReferenceCenter(items) {
+      const rawPairs = items
+        .map((b) => [parseCoord(b.latitude), parseCoord(b.longitude)])
+        .filter(([a, b]) => a !== null && b !== null);
+
+      const firstVals = rawPairs.map(([a]) => a);
+      const secondVals = rawPairs.map(([, b]) => b);
+
+      const medFirst = median(firstVals);
+      const medSecond = median(secondVals);
+
+      // Si les deux colonnes ont une inversion globale évidente par rapport à l'Europe de l'Ouest
+      if (medFirst !== null && medSecond !== null && medFirst < 15 && medSecond > 35 && medSecond < 60) {
+        return { latCenter: medSecond, lngCenter: medFirst, swappedGlobally: true };
+      }
+
+      return {
+        latCenter: medFirst ?? 47.2,
+        lngCenter: medSecond ?? -1.6,
+        swappedGlobally: false
+      };
+    }
+
+    function parseLatLng(b, refCenter = null) {
+      const rawLat = parseCoord(b.latitude);
+      const rawLng = parseCoord(b.longitude);
+      if (rawLat === null || rawLng === null) return null;
+
+      let lat = rawLat;
+      let lng = rawLng;
+
+      if (refCenter && refCenter.swappedGlobally) {
+        lat = rawLng;
+        lng = rawLat;
+      } else if (Math.abs(lat) <= 15 && Math.abs(lng) >= 20 && Math.abs(lng) <= 75) {
+        // Détection d'inversion locale sur une ligne (ex. -1.6 et 47.2)
+        lat = rawLng;
+        lng = rawLat;
+      }
+
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+
+      // Écarte les points manifestement aberrants par rapport à la médiane du carnet
+      if (refCenter && Number.isFinite(refCenter.latCenter) && Number.isFinite(refCenter.lngCenter)) {
+        const distDeg = Math.hypot(lat - refCenter.latCenter, lng - refCenter.lngCenter);
+        if (distDeg > 12) return null;
+      }
+
+      return [lat, lng];
+    }
+
+    function getValidBuvetteCoords() {
+      const refCenter = computeReferenceCenter(buvettes);
+      return buvettes.map((b) => parseLatLng(b, refCenter)).filter(Boolean);
     }
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -619,11 +682,14 @@
         return;
       }
 
+      const refCenter = computeReferenceCenter(buvettes);
+
       homeList.innerHTML = buvettes.map((b, idx) => {
         const total45 = Number(b.total_45) || 0;
         const rating = getGoogleStyleRating(total45);
-        const lat = parseCoord(b.latitude);
-        const lng = parseCoord(b.longitude);
+        const coords = parseLatLng(b, refCenter);
+        const lat = coords ? coords[0] : '';
+        const lng = coords ? coords[1] : '';
 
         const rowsHtml = CRITERIA.map((c) => `
           <div class="crit-item">
@@ -658,8 +724,8 @@
 
             <button
               class="btn"
-              data-lat="${lat ?? ''}"
-              data-lng="${lng ?? ''}"
+              data-lat="${lat}"
+              data-lng="${lng}"
               data-nom="${escapeHtml(b.nom)}"
               onclick="focusOnMapFromBtn(this)"
             >
@@ -670,22 +736,13 @@
       }).join('');
     }
 
-    function getValidBuvetteCoords() {
-      return buvettes
-        .map((b) => {
-          const lat = parseCoord(b.latitude);
-          const lng = parseCoord(b.longitude);
-          return lat !== null && lng !== null ? [lat, lng] : null;
-        })
-        .filter(Boolean);
-    }
-
     function fitAllBuvettes() {
       if (!mapInstance) return;
+      const refCenter = computeReferenceCenter(buvettes);
       const coords = getValidBuvetteCoords();
 
       if (coords.length === 0) {
-        mapInstance.setView([47.2, -1.6], 7);
+        mapInstance.setView([refCenter.latCenter, refCenter.lngCenter], 7);
         return;
       }
 
@@ -702,8 +759,9 @@
 
     function initMapIfNeeded() {
       if (mapInstance) return;
+      const refCenter = computeReferenceCenter(buvettes);
       mapInstance = L.map('map', {
-        center: [47.2, -1.6],
+        center: [refCenter.latCenter, refCenter.lngCenter],
         zoom: 7,
         minZoom: 5,
         maxZoom: 18
@@ -720,11 +778,12 @@
     function renderMarkers() {
       if (!markersLayer) return;
       markersLayer.clearLayers();
+      const refCenter = computeReferenceCenter(buvettes);
 
       buvettes.forEach((b, idx) => {
-        const lat = parseCoord(b.latitude);
-        const lng = parseCoord(b.longitude);
-        if (lat === null || lng === null) return;
+        const coords = parseLatLng(b, refCenter);
+        if (!coords) return;
+        const [lat, lng] = coords;
 
         const total45 = Number(b.total_45) || 0;
         const rating = getGoogleStyleRating(total45);
