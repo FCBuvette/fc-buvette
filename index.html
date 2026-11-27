@@ -101,6 +101,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .counter-pill {
@@ -110,6 +111,13 @@
       padding: 5px 9px;
       border: 1.5px solid var(--rule);
       background: var(--paper);
+    }
+
+    .btn-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     nav {
@@ -431,6 +439,16 @@
       </div>
 
       <div class="header-meta">
+        <a
+          id="submitFormBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-link"
+          style="display: none;"
+        >
+          + Proposer
+        </a>
         <div class="counter-pill" id="countLabel">...</div>
       </div>
     </div>
@@ -465,6 +483,7 @@
       <div class="map-panel">
         <div class="map-bar">
           <button class="btn btn-pitch" id="locateBtn">Autour de moi</button>
+          <button class="btn" id="fitAllBtn">Toutes les buvettes</button>
           <span class="map-hint" id="geoStatus">🍺 = buvette validée · cliquez sur un badge pour le détail.</span>
         </div>
         <div id="map"></div>
@@ -478,6 +497,7 @@
   ></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
+    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcCXCUA-HhHmiBsuY4Z6LWuWLkyFk0TtZPJeQGpexAyp6gtw/viewform?usp=header'; // Optionnel : collez ici l'URL de votre Google Form pour afficher "+ Proposer"
 
     const CRITERIA = [
       { key: 'bonne_biere', label: 'Bière' },
@@ -495,6 +515,18 @@
     let mapInstance = null;
     let markersLayer = null;
     let userMarker = null;
+    let hasFittedOnce = false;
+
+    const submitFormBtn = document.getElementById('submitFormBtn');
+    if (FORM_URL && FORM_URL.trim()) {
+      submitFormBtn.href = FORM_URL.trim();
+      submitFormBtn.style.display = 'inline-flex';
+    }
+
+    function parseCoord(val) {
+      const n = Number(String(val ?? '').replace(',', '.').trim());
+      return Number.isFinite(n) ? n : null;
+    }
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -504,7 +536,13 @@
 
         if (target === 'map') {
           initMapIfNeeded();
-          setTimeout(() => mapInstance.invalidateSize(), 60);
+          setTimeout(() => {
+            mapInstance.invalidateSize();
+            if (!hasFittedOnce) {
+              fitAllBuvettes();
+              hasFittedOnce = true;
+            }
+          }, 60);
         }
       });
     });
@@ -562,6 +600,12 @@
         countLabel.textContent = `${buvettes.length} BUVETTE${buvettes.length > 1 ? 'S' : ''}`;
         renderHome();
         renderMarkers();
+
+        if (mapInstance && !hasFittedOnce) {
+          mapInstance.invalidateSize();
+          fitAllBuvettes();
+          hasFittedOnce = true;
+        }
       } catch (err) {
         homeList.innerHTML = '<div class="empty-box">Lecture impossible pour le moment.</div>';
         countLabel.textContent = 'HORS LIGNE';
@@ -578,6 +622,8 @@
       homeList.innerHTML = buvettes.map((b, idx) => {
         const total45 = Number(b.total_45) || 0;
         const rating = getGoogleStyleRating(total45);
+        const lat = parseCoord(b.latitude);
+        const lng = parseCoord(b.longitude);
 
         const rowsHtml = CRITERIA.map((c) => `
           <div class="crit-item">
@@ -612,8 +658,8 @@
 
             <button
               class="btn"
-              data-lat="${Number(b.latitude)}"
-              data-lng="${Number(b.longitude)}"
+              data-lat="${lat ?? ''}"
+              data-lng="${lng ?? ''}"
               data-nom="${escapeHtml(b.nom)}"
               onclick="focusOnMapFromBtn(this)"
             >
@@ -624,12 +670,49 @@
       }).join('');
     }
 
+    function getValidBuvetteCoords() {
+      return buvettes
+        .map((b) => {
+          const lat = parseCoord(b.latitude);
+          const lng = parseCoord(b.longitude);
+          return lat !== null && lng !== null ? [lat, lng] : null;
+        })
+        .filter(Boolean);
+    }
+
+    function fitAllBuvettes() {
+      if (!mapInstance) return;
+      const coords = getValidBuvetteCoords();
+
+      if (coords.length === 0) {
+        mapInstance.setView([47.2, -1.6], 7);
+        return;
+      }
+
+      if (coords.length === 1) {
+        mapInstance.setView(coords[0], 12);
+        return;
+      }
+
+      mapInstance.fitBounds(L.latLngBounds(coords), {
+        padding: [36, 36],
+        maxZoom: 13
+      });
+    }
+
     function initMapIfNeeded() {
       if (mapInstance) return;
-      mapInstance = L.map('map').setView([47.2, -1.6], 7);
+      mapInstance = L.map('map', {
+        center: [47.2, -1.6],
+        zoom: 7,
+        minZoom: 5,
+        maxZoom: 18
+      });
+
       L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap France &copy; OpenStreetMap contributors'
       }).addTo(mapInstance);
+
       markersLayer = L.layerGroup().addTo(mapInstance);
       renderMarkers();
     }
@@ -639,9 +722,9 @@
       markersLayer.clearLayers();
 
       buvettes.forEach((b, idx) => {
-        const lat = Number(b.latitude);
-        const lng = Number(b.longitude);
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+        const lat = parseCoord(b.latitude);
+        const lng = parseCoord(b.longitude);
+        if (lat === null || lng === null) return;
 
         const total45 = Number(b.total_45) || 0;
         const rating = getGoogleStyleRating(total45);
@@ -677,15 +760,16 @@
     };
 
     window.focusOnMapFromBtn = function(btn) {
-      const lat = Number(btn.dataset.lat);
-      const lng = Number(btn.dataset.lng);
+      const lat = parseCoord(btn.dataset.lat);
+      const lng = parseCoord(btn.dataset.lng);
       const nom = btn.dataset.nom || '';
 
       document.querySelector('.nav-btn[data-view="map"]').click();
       setTimeout(() => {
         initMapIfNeeded();
         mapInstance.invalidateSize();
-        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        hasFittedOnce = true;
+        if (lat !== null && lng !== null) {
           mapInstance.setView([lat, lng], 14);
           L.popup()
             .setLatLng([lat, lng])
@@ -694,6 +778,13 @@
         }
       }, 100);
     };
+
+    document.getElementById('fitAllBtn').addEventListener('click', () => {
+      initMapIfNeeded();
+      mapInstance.invalidateSize();
+      fitAllBuvettes();
+      hasFittedOnce = true;
+    });
 
     document.getElementById('locateBtn').addEventListener('click', () => {
       const geoStatus = document.getElementById('geoStatus');
@@ -705,6 +796,8 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           initMapIfNeeded();
+          mapInstance.invalidateSize();
+          hasFittedOnce = true;
           const { latitude, longitude } = pos.coords;
           mapInstance.setView([latitude, longitude], 12);
           if (userMarker) mapInstance.removeLayer(userMarker);
