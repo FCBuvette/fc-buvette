@@ -187,7 +187,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .search-box {
@@ -204,6 +204,29 @@
 
     .search-box::placeholder {
       color: var(--ink-soft);
+    }
+
+    .gps-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--rule);
+      background: var(--amber-soft);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--ink);
+    }
+
+    .gps-banner.is-error {
+      background: #f9d8d8;
+      border-color: var(--rust);
+      color: var(--rust);
+    }
+
+    .gps-banner.is-ok {
+      background: #dceee5;
+      border-color: var(--pitch);
+      color: var(--pitch);
     }
 
     .controls-group {
@@ -243,11 +266,11 @@
 
     .btn {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 8px 11px;
+      padding: 8px 10px;
       border: 1.5px solid var(--rule);
       background: var(--card);
       color: var(--ink);
@@ -261,12 +284,16 @@
       box-shadow: 0 0 0 var(--rule);
     }
 
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .btn-pitch {
       background: var(--pitch);
       color: var(--pitch-ink);
     }
 
-    /* Grille à hauteur homogène par ligne */
     .buvette-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
@@ -481,13 +508,9 @@
     .card-actions {
       flex-shrink: 0;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       padding-top: 4px;
-    }
-
-    .card-actions .full-span {
-      grid-column: 1 / -1;
     }
 
     .map-panel {
@@ -572,6 +595,128 @@
       font-size: 0.84rem;
       color: var(--ink-soft);
     }
+
+    /* Modale mini-formulaire de notation */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 23, 21, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 2px solid var(--rule);
+      box-shadow: 6px 6px 0 var(--rule);
+      padding: 16px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--rule);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+    }
+
+    .modal-sub {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--pitch);
+      margin-top: 2px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.85rem;
+      padding: 7px 9px;
+      border: 1.5px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule-light);
+    }
+
+    .live-total {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--rule);
+      padding: 5px 9px;
+    }
+
+    .modal-feedback {
+      margin-top: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--rust);
+    }
   </style>
 </head>
 <body>
@@ -586,21 +731,11 @@
         />
         <div>
           <div class="brand-title">FC Buvette</div>
-          <div class="brand-sub">Bienvenue dans la Formation Continue Buvette</div>
+          <div class="brand-sub">Carnet des buvettes · Grand Ouest · /45</div>
         </div>
       </div>
 
       <div class="header-meta">
-        <a
-          id="submitFormBtn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-link"
-          style="display: none;"
-        >
-          + Proposer / Noter
-        </a>
         <div class="counter-pill" id="countLabel">...</div>
       </div>
     </div>
@@ -638,13 +773,14 @@
           <label for="sortSelect" class="sort-label">Trier :</label>
           <select id="sortSelect" class="sort-select">
             <option value="date-desc" selected>Dernière notation</option>
-            <option value="note-desc">Note (/5) ↓</option>
-            <option value="note-asc">Note (/5) ↑</option>
+            <option value="note-desc">Note (/45) ↓</option>
+            <option value="note-asc">Note (/45) ↑</option>
             <option value="alpha-asc">Nom (A → Z)</option>
           </select>
         </div>
       </div>
 
+      <div id="gpsBanner" class="gps-banner" role="status"></div>
       <div id="homeList" class="buvette-grid"></div>
     </section>
 
@@ -663,40 +799,292 @@
     </section>
   </main>
 
+  <!-- Modale mini-formulaire de notation (< 100 m) -->
+  <div id="rateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="rateModalTitle" class="modal-title">Noter la buvette</h3>
+          <div id="rateModalGeoInfo" class="modal-sub">Position vérifiée (&lt; 100 m)</div>
+        </div>
+        <button type="button" class="btn" id="closeRateModalBtn">✕</button>
+      </div>
+
+      <form id="rateForm">
+        <div class="form-grid-2">
+          <div class="field-box">
+            <label class="field-label" for="crit_bonne_biere">Bière (0 à 5)</label>
+            <select id="crit_bonne_biere" class="field-select crit-input" data-crit="bonne_biere"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_pichets">Pichets</label>
+            <select id="crit_pichets" class="field-select crit-input" data-crit="pichets">
+              <option value="5">Oui (5)</option>
+              <option value="1">Non (1)</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_vin">Vin (0 à 5)</label>
+            <select id="crit_vin" class="field-select crit-input" data-crit="vin"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_sympathie">Sympathie (0 à 5)</label>
+            <select id="crit_sympathie" class="field-select crit-input" data-crit="sympathie"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_ambiance">Ambiance (0 à 5)</label>
+            <select id="crit_ambiance" class="field-select crit-input" data-crit="ambiance"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_pissotieres">Pissotières (0 à 5)</label>
+            <select id="crit_pissotieres" class="field-select crit-input" data-crit="pissotieres"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_paiement_carte">Paiement CB</label>
+            <select id="crit_paiement_carte" class="field-select crit-input" data-crit="paiement_carte">
+              <option value="5">Oui (5)</option>
+              <option value="1">Non (1)</option>
+            </select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_snacking">Snacking (0 à 5)</label>
+            <select id="crit_snacking" class="field-select crit-input" data-crit="snacking"></select>
+          </div>
+          <div class="field-box">
+            <label class="field-label" for="crit_praticite_pmr">Praticité PMR (0 à 5)</label>
+            <select id="crit_praticite_pmr" class="field-select crit-input" data-crit="praticite_pmr"></select>
+          </div>
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="point_positif">Point positif</label>
+          <input type="text" id="point_positif" class="field-input" maxlength="300" placeholder="Ex. Service rapide à la mi-temps" />
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="point_negatif">Point négatif</label>
+          <input type="text" id="point_negatif" class="field-input" maxlength="300" placeholder="Ex. File d'attente avant le coup d'envoi" />
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="commentaire">Commentaire / anecdote</label>
+          <textarea id="commentaire" class="field-textarea" maxlength="800" placeholder="Votre retour sur le passage du jour..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <div id="liveTotalBadge" class="live-total">Total : 32/45</div>
+          <button type="submit" id="submitRateBtn" class="btn btn-pitch">Envoyer la note</button>
+        </div>
+        <div id="rateModalFeedback" class="modal-feedback"></div>
+      </form>
+    </div>
+  </div>
+
   <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     crossorigin=""
   ></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcCXCUA-HhHmiBsuY4Z6LWuWLkyFk0TtZPJeQGpexAyp6gtw/viewform?usp=header';
-    const FORM_PREFILL_BUVETTE_ENTRY = '';
+    const MAX_DISTANCE_METERS = 100;
 
     const CRITERIA = [
-      { key: 'bonne_biere', label: 'Bière' },
-      { key: 'pichets', label: 'Pichets' },
-      { key: 'vin', label: 'Vin' },
-      { key: 'sympathie', label: 'Sympathie' },
-      { key: 'ambiance', label: 'Ambiance' },
-      { key: 'pissotieres', label: 'Pissotières' },
-      { key: 'paiement_carte', label: 'CB' },
-      { key: 'snacking', label: 'Snacking' },
-      { key: 'praticite_pmr', label: 'PMR' }
+      { key: 'bonne_biere', label: 'Bière', type: 'scale' },
+      { key: 'pichets', label: 'Pichets', type: 'bool' },
+      { key: 'vin', label: 'Vin', type: 'scale' },
+      { key: 'sympathie', label: 'Sympathie', type: 'scale' },
+      { key: 'ambiance', label: 'Ambiance', type: 'scale' },
+      { key: 'pissotieres', label: 'Pissotières', type: 'scale' },
+      { key: 'paiement_carte', label: 'CB', type: 'bool' },
+      { key: 'snacking', label: 'Snacking', type: 'scale' },
+      { key: 'praticite_pmr', label: 'PMR', type: 'scale' }
     ];
 
     let buvettes = [];
     let currentSort = 'date-desc';
     let searchQuery = '';
+    let activeRatingBuvette = null;
+    let activeRatingDistance = null;
     let mapInstance = null;
     let markersLayer = null;
     let userMarker = null;
     let hasFittedOnce = false;
 
-    const submitFormBtn = document.getElementById('submitFormBtn');
-    if (FORM_URL && FORM_URL.trim().startsWith('https://')) {
-      submitFormBtn.href = FORM_URL.trim();
-      submitFormBtn.style.display = 'inline-flex';
+    // Remplissage des options 0 à 5 pour les critères sur échelle
+    document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
+      const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
+      if (!critObj || critObj.type !== 'scale') return;
+      sel.innerHTML = [0, 1, 2, 3, 4, 5]
+        .map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}/5</option>`)
+        .join('');
+    });
+
+    function computeFormTotal() {
+      let sum = 0;
+      document.querySelectorAll('select.crit-input').forEach((sel) => {
+        sum += Number(sel.value) || 0;
+      });
+      document.getElementById('liveTotalBadge').textContent = `Total : ${sum}/45`;
+      return sum;
     }
+
+    document.querySelectorAll('select.crit-input').forEach((sel) => {
+      sel.addEventListener('change', computeFormTotal);
+    });
+
+    function setGpsBanner(message, state = '') {
+      const banner = document.getElementById('gpsBanner');
+      if (!message) {
+        banner.textContent = '';
+        banner.className = 'gps-banner';
+        return;
+      }
+      banner.textContent = message;
+      banner.className = `gps-banner ${state}`.trim();
+    }
+
+    function distanceMeters(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function openRatingModal(buvette, distMeters) {
+      activeRatingBuvette = buvette;
+      activeRatingDistance = Math.round(distMeters);
+      document.getElementById('rateForm').reset();
+      document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
+        const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
+        if (critObj && critObj.type === 'scale') sel.value = '3';
+      });
+      computeFormTotal();
+      document.getElementById('rateModalTitle').textContent = `Noter — ${buvette.nom}`;
+      document.getElementById('rateModalGeoInfo').textContent = `Position vérifiée : à ${activeRatingDistance} m (limite ${MAX_DISTANCE_METERS} m)`;
+      document.getElementById('rateModalFeedback').textContent = '';
+      document.getElementById('rateModal').classList.add('open');
+    }
+
+    function closeRatingModal() {
+      document.getElementById('rateModal').classList.remove('open');
+      activeRatingBuvette = null;
+      activeRatingDistance = null;
+    }
+
+    document.getElementById('closeRateModalBtn').addEventListener('click', closeRatingModal);
+    document.getElementById('rateModal').addEventListener('click', (e) => {
+      if (e.target.id === 'rateModal') closeRatingModal();
+    });
+
+    window.startRatingWithGeoCheck = function(btn) {
+      const lat = parseCoord(btn.dataset.lat);
+      const lng = parseCoord(btn.dataset.lng);
+      const nom = btn.dataset.nom || '';
+      const idBuv = btn.dataset.id || '';
+      const ville = btn.dataset.ville || '';
+
+      if (lat === null || lng === null) {
+        setGpsBanner('Coordonnées GPS manquantes pour cette buvette : vérification de proximité impossible.', 'is-error');
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        setGpsBanner('La géolocalisation n’est pas disponible sur cet appareil.', 'is-error');
+        return;
+      }
+
+      setGpsBanner(`Demande de localisation en cours pour vérifier votre présence à moins de ${MAX_DISTANCE_METERS} m de « ${nom} »...`);
+
+      // getCurrentPosition déclenche la demande d'autorisation si elle n'a pas encore été accordée
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
+          const rounded = Math.round(dist);
+          if (dist <= MAX_DISTANCE_METERS) {
+            setGpsBanner(`Position validée (${rounded} m de « ${nom} »).`, 'is-ok');
+            openRatingModal({ id_buvette: idBuv, nom, ville }, rounded);
+          } else {
+            setGpsBanner(
+              `Vous êtes à ${rounded} m de « ${nom} ». Il faut être à ${MAX_DISTANCE_METERS} m maximum pour noter cette buvette.`,
+              'is-error'
+            );
+          }
+        },
+        (err) => {
+          if (err.code === err.PERMISSION_DENIED) {
+            setGpsBanner(
+              'Localisation refusée ou désactivée. Activez la localisation dans les réglages de votre appareil/navigateur puis réessayez.',
+              'is-error'
+            );
+          } else {
+            setGpsBanner(
+              'Impossible d’obtenir votre position GPS pour le moment. Vérifiez que votre GPS est activé et réessayez.',
+              'is-error'
+            );
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    };
+
+    document.getElementById('rateForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeRatingBuvette) return;
+
+      if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
+        document.getElementById('rateModalFeedback').textContent = 'URL Apps Script non configurée dans API_URL.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitRateBtn');
+      const feedbackEl = document.getElementById('rateModalFeedback');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi...';
+      feedbackEl.textContent = '';
+
+      const criteriaPayload = {};
+      document.querySelectorAll('select.crit-input').forEach((sel) => {
+        criteriaPayload[sel.dataset.crit] = Number(sel.value) || 0;
+      });
+
+      const payload = {
+        id_buvette: activeRatingBuvette.id_buvette || '',
+        nom_buvette: activeRatingBuvette.nom || '',
+        ville: activeRatingBuvette.ville || '',
+        distance_m: activeRatingDistance,
+        criteria: criteriaPayload,
+        point_positif: document.getElementById('point_positif').value.trim(),
+        point_negatif: document.getElementById('point_negatif').value.trim(),
+        commentaire: document.getElementById('commentaire').value.trim()
+      };
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          throw new Error(data.error || 'Échec de l’envoi');
+        }
+        closeRatingModal();
+        setGpsBanner(
+          `Merci ! Votre note pour « ${payload.nom_buvette} » a été enregistrée en attente de validation.`,
+          'is-ok'
+        );
+      } catch (err) {
+        feedbackEl.textContent = `Erreur lors de l'envoi : ${err.message}`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer la note';
+      }
+    });
 
     function normalizeSearchText(str) {
       return String(str || '')
@@ -710,19 +1098,6 @@
       const cp = String(b.code_postal ?? b.cp ?? '').trim();
       const ville = String(b.ville ?? '').trim();
       return [cp, ville].filter(Boolean).join(' ');
-    }
-
-    function buildRateUrl(buvetteName) {
-      if (!FORM_URL || !FORM_URL.trim().startsWith('https://')) return '';
-      try {
-        const url = new URL(FORM_URL.trim());
-        if (FORM_PREFILL_BUVETTE_ENTRY && buvetteName) {
-          url.searchParams.set(FORM_PREFILL_BUVETTE_ENTRY.trim(), buvetteName);
-        }
-        return url.toString();
-      } catch (_) {
-        return FORM_URL.trim();
-      }
     }
 
     function buildDirectionsUrl(lat, lng, b) {
@@ -999,7 +1374,6 @@
         const lat = coords ? coords[0] : null;
         const lng = coords ? coords[1] : null;
         const dirUrl = buildDirectionsUrl(lat, lng, b);
-        const rateUrl = buildRateUrl(b.nom);
         const locText = formatLocationLine(b);
 
         const rowsHtml = CRITERIA.map((c) => `
@@ -1056,22 +1430,24 @@
                   rel="noopener noreferrer"
                   class="btn btn-link"
                 >
-                  🧭 Itinéraire
+                  🧭 Trajet
                 </a>
               ` : `
-                <button class="btn" disabled style="opacity:0.45;cursor:not-allowed;">🧭 Itinéraire</button>
+                <button class="btn" disabled>🧭 Trajet</button>
               `}
 
-              ${rateUrl ? `
-                <a
-                  href="${escapeHtml(rateUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-pitch btn-link full-span"
-                >
-                  + Noter cette buvette
-                </a>
-              ` : ''}
+              <button
+                type="button"
+                class="btn btn-pitch"
+                data-id="${escapeHtml(b.id_buvette || '')}"
+                data-nom="${escapeHtml(b.nom)}"
+                data-ville="${escapeHtml(b.ville || '')}"
+                data-lat="${lat ?? ''}"
+                data-lng="${lng ?? ''}"
+                onclick="startRatingWithGeoCheck(this)"
+              >
+                + Noter
+              </button>
             </div>
           </article>
         `;
