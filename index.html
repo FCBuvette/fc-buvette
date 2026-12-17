@@ -197,7 +197,7 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
 
     .search-box {
@@ -214,24 +214,6 @@
 
     .search-box::placeholder {
       color: var(--ink-soft);
-    }
-
-    .gps-banner {
-      display: none;
-      margin-bottom: 14px;
-      padding: 9px 12px;
-      border: 1.5px solid var(--rule);
-      background: var(--amber-soft);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.76rem;
-      color: var(--ink);
-    }
-
-    .gps-banner.is-ok {
-      display: block;
-      background: #dceee5;
-      border-color: var(--pitch);
-      color: var(--pitch);
     }
 
     .controls-group {
@@ -658,6 +640,10 @@
       color: var(--rust);
     }
 
+    .info-modal-title.is-success {
+      color: var(--pitch);
+    }
+
     .info-modal-text {
       margin: 0 0 16px;
       font-size: 0.88rem;
@@ -860,7 +846,6 @@
         </div>
       </div>
 
-      <div id="gpsBanner" class="gps-banner" role="status"></div>
       <div id="homeList" class="buvette-grid"></div>
     </section>
 
@@ -895,7 +880,7 @@
     </div>
   </footer>
 
-  <!-- Pop-up centrée d'information / blocage localisation -->
+  <!-- Pop-up centrée d'information / blocage localisation / confirmation d'envoi -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="info-modal-panel">
       <h3 id="infoModalTitle" class="info-modal-title">Action indisponible</h3>
@@ -1015,7 +1000,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
     const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/'; // Remplacez par l'URL exacte du compte Instagram FC Buvette
-    const MAX_DISTANCE_METERS = 10000;
+    const MAX_DISTANCE_METERS = 100;
 
     const RATE_UNAVAILABLE_MSG =
       'Pour noter une buvette, vous devez activer la localisation de votre appareil et vous trouver à moins de 100 m de celle-ci.';
@@ -1077,19 +1062,10 @@
       sel.addEventListener('change', computeFormTotal);
     });
 
-    function setSuccessBanner(message) {
-      const banner = document.getElementById('gpsBanner');
-      if (!message) {
-        banner.textContent = '';
-        banner.className = 'gps-banner';
-        return;
-      }
-      banner.textContent = message;
-      banner.className = 'gps-banner is-ok';
-    }
-
-    function openInfoModal(title, message) {
-      document.getElementById('infoModalTitle').textContent = title || 'Action indisponible';
+    function openInfoModal(title, message, isSuccess = false) {
+      const titleEl = document.getElementById('infoModalTitle');
+      titleEl.textContent = title || 'Action indisponible';
+      titleEl.classList.toggle('is-success', Boolean(isSuccess));
       document.getElementById('infoModalText').textContent = message || RATE_UNAVAILABLE_MSG;
       document.getElementById('infoModal').classList.add('open');
     }
@@ -1181,20 +1157,19 @@
 
     document.getElementById('newBuvetteBtn').addEventListener('click', () => {
       if (!('geolocation' in navigator) || !navigator.geolocation) {
-        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
+        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG, false);
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          setSuccessBanner('');
           openNewBuvetteModal({
             lat: pos.coords.latitude,
             lng: pos.coords.longitude
           });
         },
         () => {
-          openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
+          openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG, false);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
@@ -1208,7 +1183,7 @@
       const ville = btn.dataset.ville || '';
 
       if (lat === null || lng === null || !('geolocation' in navigator) || !navigator.geolocation) {
-        openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
+        openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG, false);
         return;
       }
 
@@ -1216,14 +1191,13 @@
         (pos) => {
           const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
           if (dist <= MAX_DISTANCE_METERS) {
-            setSuccessBanner('');
             openRatingModal({ id_buvette: idBuv, nom, ville }, dist);
           } else {
-            openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
+            openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG, false);
           }
         },
         () => {
-          openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
+          openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG, false);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
@@ -1243,7 +1217,7 @@
       const isNew = formMode === 'new';
       if (isNew && (!capturedCoords || !Number.isFinite(capturedCoords.lat) || !Number.isFinite(capturedCoords.lng))) {
         closeRatingModal();
-        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
+        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG, false);
         return;
       }
 
@@ -1296,10 +1270,12 @@
           throw new Error(data.error || 'Échec de l’envoi');
         }
         closeRatingModal();
-        setSuccessBanner(
+        openInfoModal(
+          isNew ? 'Buvette envoyée' : 'Note envoyée',
           isNew
-            ? 'Nouvelle buvette et note enregistrées en attente de validation.'
-            : 'Note enregistrée en attente de validation.'
+            ? 'Votre nouvelle buvette et votre première note ont bien été envoyées. Elles seront visibles après validation.'
+            : 'Votre note a bien été envoyée. Elle sera prise en compte après validation.',
+          true
         );
       } catch (err) {
         feedbackEl.textContent = `Erreur lors de l'envoi : ${err.message}`;
