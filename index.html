@@ -43,6 +43,9 @@
       background-size: 16px 16px;
       color: var(--ink);
       line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -106,6 +109,11 @@
       flex-wrap: wrap;
     }
 
+    .insta-btn {
+      background: var(--amber-soft);
+      color: var(--ink);
+    }
+
     .counter-pill {
       font-family: "IBM Plex Mono", monospace;
       font-size: 0.78rem;
@@ -163,8 +171,10 @@
     }
 
     main {
+      flex: 1 0 auto;
+      width: 100%;
       max-width: 1040px;
-      margin: 20px auto 48px;
+      margin: 20px auto 40px;
       padding: 0 16px;
     }
 
@@ -217,50 +227,8 @@
       color: var(--ink);
     }
 
-    .gps-banner.is-error {
-      background: #f9d8d8;
-      border-color: var(--rust);
-      color: var(--rust);
-    }
-
     .gps-banner.is-ok {
-      background: #dceee5;
-      border-color: var(--pitch);
-      color: var(--pitch);
-    }
-
-    .geo-toast {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      z-index: 2500;
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 12px 14px;
-      border: 2px solid var(--rule);
-      background: var(--card);
-      box-shadow: 4px 4px 0 var(--rule);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .geo-toast.open {
-      display: flex;
-    }
-
-    .geo-toast.is-error {
-      background: #f9d8d8;
-      border-color: var(--rust);
-      color: var(--rust);
-    }
-
-    .geo-toast.is-ok {
+      display: block;
       background: #dceee5;
       border-color: var(--pitch);
       color: var(--pitch);
@@ -633,6 +601,25 @@
       color: var(--ink-soft);
     }
 
+    footer {
+      border-top: 2px solid var(--rule);
+      background: var(--card);
+      padding: 12px 16px;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -646,6 +633,36 @@
 
     .modal-backdrop.open {
       display: flex;
+    }
+
+    #infoModal {
+      z-index: 2600;
+    }
+
+    .info-modal-panel {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 2px solid var(--rule);
+      box-shadow: 6px 6px 0 var(--rule);
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .info-modal-title {
+      margin: 0 0 8px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      color: var(--rust);
+    }
+
+    .info-modal-text {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--ink);
     }
 
     .modal-panel {
@@ -788,6 +805,16 @@
       </div>
 
       <div class="header-meta">
+        <a
+          id="headerInstaLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-link insta-btn"
+          style="display: none;"
+        >
+          📸 Instagram
+        </a>
         <button type="button" class="btn btn-pitch" id="newBuvetteBtn">+ Nouvelle buvette</button>
         <div class="counter-pill" id="countLabel">...</div>
       </div>
@@ -852,9 +879,31 @@
     </section>
   </main>
 
-  <div id="geoToast" class="geo-toast" role="alert" aria-live="assertive">
-    <span id="geoToastText"></span>
-    <button type="button" class="btn" id="closeGeoToastBtn">OK</button>
+  <footer>
+    <div class="footer-inner">
+      <span>FC Buvette · Carnet de terrain</span>
+      <a
+        id="footerInstaLink"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-link insta-btn"
+        style="display: none;"
+      >
+        📸 Suivre FC Buvette sur Instagram
+      </a>
+    </div>
+  </footer>
+
+  <!-- Pop-up centrée d'information / blocage localisation -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal-panel">
+      <h3 id="infoModalTitle" class="info-modal-title">Action indisponible</h3>
+      <p id="infoModalText" class="info-modal-text">
+        Pour noter ou ajouter une buvette, vous devez activer la localisation de votre appareil et vous trouver à moins de 100 m de la buvette.
+      </p>
+      <button type="button" class="btn btn-pitch" id="closeInfoModalBtn">Compris</button>
+    </div>
   </div>
 
   <!-- Modale mini-formulaire : notation existante (< 100 m) ou création d'une nouvelle buvette -->
@@ -965,8 +1014,13 @@
   ></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
+    const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/'; // Remplacez par l'URL exacte du compte Instagram FC Buvette
     const MAX_DISTANCE_METERS = 10000;
-    const UNAVAILABLE_MESSAGE = 'Notation indisponible.';
+
+    const RATE_UNAVAILABLE_MSG =
+      'Pour noter une buvette, vous devez activer la localisation de votre appareil et vous trouver à moins de 100 m de celle-ci.';
+    const NEW_BUVETTE_GEO_REQUIRED_MSG =
+      'Pour ajouter une nouvelle buvette, vous devez activer la localisation de votre appareil afin d’enregistrer sa position GPS sur place.';
 
     const CRITERIA = [
       { key: 'bonne_biere', label: 'Bière', type: 'scale' },
@@ -983,7 +1037,7 @@
     let buvettes = [];
     let currentSort = 'date-desc';
     let searchQuery = '';
-    let formMode = 'existing'; // 'existing' | 'new'
+    let formMode = 'existing';
     let activeRatingBuvette = null;
     let activeRatingDistance = null;
     let capturedCoords = null;
@@ -991,7 +1045,16 @@
     let markersLayer = null;
     let userMarker = null;
     let hasFittedOnce = false;
-    let geoToastTimer = null;
+
+    if (INSTAGRAM_URL && INSTAGRAM_URL.trim().startsWith('https://')) {
+      const cleanInsta = INSTAGRAM_URL.trim();
+      const headerInsta = document.getElementById('headerInstaLink');
+      const footerInsta = document.getElementById('footerInstaLink');
+      headerInsta.href = cleanInsta;
+      headerInsta.style.display = 'inline-flex';
+      footerInsta.href = cleanInsta;
+      footerInsta.style.display = 'inline-flex';
+    }
 
     document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
       const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
@@ -1014,33 +1077,31 @@
       sel.addEventListener('change', computeFormTotal);
     });
 
-    document.getElementById('closeGeoToastBtn').addEventListener('click', () => {
-      document.getElementById('geoToast').classList.remove('open');
-    });
-
-    function setGpsBanner(message, state = '') {
+    function setSuccessBanner(message) {
       const banner = document.getElementById('gpsBanner');
-      const toast = document.getElementById('geoToast');
-      const toastText = document.getElementById('geoToastText');
-
       if (!message) {
         banner.textContent = '';
         banner.className = 'gps-banner';
-        toast.classList.remove('open');
         return;
       }
-
       banner.textContent = message;
-      banner.className = `gps-banner ${state}`.trim();
-
-      toastText.textContent = message;
-      toast.className = `geo-toast open ${state}`.trim();
-
-      clearTimeout(geoToastTimer);
-      geoToastTimer = setTimeout(() => {
-        toast.classList.remove('open');
-      }, 6000);
+      banner.className = 'gps-banner is-ok';
     }
+
+    function openInfoModal(title, message) {
+      document.getElementById('infoModalTitle').textContent = title || 'Action indisponible';
+      document.getElementById('infoModalText').textContent = message || RATE_UNAVAILABLE_MSG;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+
+    document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') closeInfoModal();
+    });
 
     function distanceMeters(lat1, lng1, lat2, lng2) {
       const toRad = (deg) => (deg * Math.PI) / 180;
@@ -1100,9 +1161,7 @@
 
       resetCriteriaAndNotes();
       document.getElementById('rateModalTitle').textContent = 'Nouvelle buvette & note';
-      document.getElementById('rateModalGeoInfo').textContent = coords
-        ? `GPS capturé : ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`
-        : 'Position GPS non capturée';
+      document.getElementById('rateModalGeoInfo').textContent = `GPS capturé : ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
       document.getElementById('submitRateBtn').textContent = 'Créer et noter';
       document.getElementById('rateModalFeedback').textContent = '';
       document.getElementById('rateModal').classList.add('open');
@@ -1122,19 +1181,20 @@
 
     document.getElementById('newBuvetteBtn').addEventListener('click', () => {
       if (!('geolocation' in navigator) || !navigator.geolocation) {
-        openNewBuvetteModal(null);
+        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
+          setSuccessBanner('');
           openNewBuvetteModal({
             lat: pos.coords.latitude,
             lng: pos.coords.longitude
           });
         },
         () => {
-          openNewBuvetteModal(null);
+          openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
@@ -1148,7 +1208,7 @@
       const ville = btn.dataset.ville || '';
 
       if (lat === null || lng === null || !('geolocation' in navigator) || !navigator.geolocation) {
-        setGpsBanner(UNAVAILABLE_MESSAGE, 'is-error');
+        openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
         return;
       }
 
@@ -1156,14 +1216,14 @@
         (pos) => {
           const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
           if (dist <= MAX_DISTANCE_METERS) {
-            setGpsBanner('', '');
+            setSuccessBanner('');
             openRatingModal({ id_buvette: idBuv, nom, ville }, dist);
           } else {
-            setGpsBanner(UNAVAILABLE_MESSAGE, 'is-error');
+            openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
           }
         },
         () => {
-          setGpsBanner(UNAVAILABLE_MESSAGE, 'is-error');
+          openInfoModal('Notation indisponible', RATE_UNAVAILABLE_MSG);
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
@@ -1181,6 +1241,12 @@
       feedbackEl.textContent = '';
 
       const isNew = formMode === 'new';
+      if (isNew && (!capturedCoords || !Number.isFinite(capturedCoords.lat) || !Number.isFinite(capturedCoords.lng))) {
+        closeRatingModal();
+        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG);
+        return;
+      }
+
       const nomBuvette = isNew
         ? document.getElementById('new_nom').value.trim()
         : (activeRatingBuvette ? activeRatingBuvette.nom : '');
@@ -1230,11 +1296,10 @@
           throw new Error(data.error || 'Échec de l’envoi');
         }
         closeRatingModal();
-        setGpsBanner(
+        setSuccessBanner(
           isNew
             ? 'Nouvelle buvette et note enregistrées en attente de validation.'
-            : 'Note enregistrée en attente de validation.',
-          'is-ok'
+            : 'Note enregistrée en attente de validation.'
         );
       } catch (err) {
         feedbackEl.textContent = `Erreur lors de l'envoi : ${err.message}`;
