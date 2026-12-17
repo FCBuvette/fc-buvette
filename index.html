@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FC Buvette - Carnet d'adresse</title>
+  <title>FC Buvette — Carnet de terrain (/45)</title>
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -70,9 +71,9 @@
     }
 
     .brand-logo {
-      height: 88px;
+      height: 44px;
       width: auto;
-      max-width: 144px;
+      max-width: 72px;
       object-fit: contain;
       border: 1.5px solid var(--rule);
       background: #fff;
@@ -118,6 +119,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 5px;
     }
 
@@ -171,13 +173,39 @@
 
     .section-bar {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       padding-bottom: 10px;
       margin-bottom: 16px;
       border-bottom: 2px solid var(--rule);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sort-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .sort-select {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border: 1.5px solid var(--rule);
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--rule);
+      cursor: pointer;
     }
 
     h2 {
@@ -191,11 +219,11 @@
 
     .btn {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 8px 12px;
+      padding: 8px 11px;
       border: 1.5px solid var(--rule);
       background: var(--card);
       color: var(--ink);
@@ -216,8 +244,9 @@
 
     .buvette-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .buvette-card {
@@ -258,6 +287,13 @@
     .buvette-city {
       font-family: "IBM Plex Mono", monospace;
       font-size: 0.76rem;
+      color: var(--ink-soft);
+      margin-top: 4px;
+    }
+
+    .buvette-meta-date {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
       color: var(--ink-soft);
       margin-top: 4px;
     }
@@ -352,6 +388,74 @@
       color: var(--ink-soft);
     }
 
+    /* Historique des notations et commentaires */
+    .history-drawer {
+      border: 1px solid var(--rule-light);
+      background: var(--paper);
+      padding: 7px 9px;
+      font-size: 0.8rem;
+    }
+
+    .history-drawer summary {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      color: var(--pitch);
+    }
+
+    .history-list {
+      margin-top: 8px;
+      display: grid;
+      gap: 8px;
+      border-top: 1px dashed var(--rule-light);
+      padding-top: 8px;
+    }
+
+    .history-item {
+      background: var(--card);
+      border: 1px solid var(--rule-light);
+      padding: 7px 8px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .history-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .history-comment {
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    .history-subnote {
+      font-size: 0.76rem;
+      color: var(--ink-soft);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card-actions.has-rate-btn {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card-actions .full-span {
+      grid-column: 1 / -1;
+    }
+
     .map-panel {
       background: var(--card);
       border: 1.5px solid var(--rule);
@@ -399,18 +503,30 @@
       border-color: var(--rule);
     }
 
+    .popup-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
     .popup-card-btn {
       display: inline-block;
-      margin-top: 8px;
       padding: 5px 8px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
       background: var(--pitch);
       color: var(--pitch-ink);
       border: 1.5px solid var(--rule);
       cursor: pointer;
+      text-decoration: none;
+    }
+
+    .popup-card-btn.secondary {
+      background: var(--card);
+      color: var(--ink);
     }
 
     .empty-box {
@@ -435,7 +551,7 @@
         />
         <div>
           <div class="brand-title">FC Buvette</div>
-          <div class="brand-sub">Bienvenue dans le carnet d'adresse de la Formation Continue Buvette</div>
+          <div class="brand-sub">Carnet des buvettes · Grand Ouest · /45</div>
         </div>
       </div>
 
@@ -448,7 +564,7 @@
           class="btn btn-link"
           style="display: none;"
         >
-          + Proposer
+          + Proposer / Noter
         </a>
         <div class="counter-pill" id="countLabel">...</div>
       </div>
@@ -471,8 +587,17 @@
   <main>
     <section id="view-home" class="view active">
       <div class="section-bar">
-        <h2>Feuilles de match des buvettes</h2>
-        <button class="btn" id="refreshBtn">Mettre à jour</button>
+        <h2>Feuilles de match buvette</h2>
+        <div class="controls-group">
+          <label for="sortSelect" class="sort-label">Trier :</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="note-desc">Note (/45) ↓</option>
+            <option value="note-asc">Note (/45) ↑</option>
+            <option value="alpha-asc">Nom (A → Z)</option>
+            <option value="date-desc">Dernière notation</option>
+          </select>
+          <button class="btn" id="refreshBtn">Actualiser</button>
+        </div>
       </div>
       <div id="homeList" class="buvette-grid"></div>
     </section>
@@ -497,8 +622,9 @@
     crossorigin=""
   ></script>
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdcCXCUA-HhHmiBsuY4Z6LWuWLkyFk0TtZPJeQGpexAyp6gtw/viewform?usp=header';
+    const API_URL = 'COLLEZ_ICI_VOTRE_URL_APPS_SCRIPT';
+    const FORM_URL = ''; // Optionnel : collez ici l'URL de votre Google Form (ex: https://docs.google.com/forms/d/e/.../viewform)
+    const FORM_PREFILL_BUVETTE_ENTRY = ''; // Optionnel : ex. 'entry.123456789' pour pré-remplir le nom de la buvette dans le Form
 
     const CRITERIA = [
       { key: 'bonne_biere', label: 'Bière' },
@@ -513,15 +639,51 @@
     ];
 
     let buvettes = [];
+    let currentSort = 'note-desc';
     let mapInstance = null;
     let markersLayer = null;
     let userMarker = null;
     let hasFittedOnce = false;
 
     const submitFormBtn = document.getElementById('submitFormBtn');
-    if (FORM_URL && FORM_URL.trim()) {
+    if (FORM_URL && FORM_URL.trim().startsWith('https://')) {
       submitFormBtn.href = FORM_URL.trim();
       submitFormBtn.style.display = 'inline-flex';
+    }
+
+    function buildRateUrl(buvetteName) {
+      if (!FORM_URL || !FORM_URL.trim().startsWith('https://')) return '';
+      try {
+        const url = new URL(FORM_URL.trim());
+        if (FORM_PREFILL_BUVETTE_ENTRY && buvetteName) {
+          url.searchParams.set(FORM_PREFILL_BUVETTE_ENTRY.trim(), buvetteName);
+        }
+        return url.toString();
+      } catch (_) {
+        return FORM_URL.trim();
+      }
+    }
+
+    function buildDirectionsUrl(lat, lng, adresse, nom, ville) {
+      if (lat !== null && lng !== null) {
+        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
+      }
+      const fallbackQuery = [adresse, nom, ville].filter(Boolean).join(', ');
+      if (!fallbackQuery) return '';
+      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fallbackQuery)}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      const str = String(isoDate || '').trim();
+      const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) return str || 'Date inconnue';
+      return `${match[3]}/${match[2]}/${match[1]}`;
+    }
+
+    function formatScore(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '0';
+      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', ',');
     }
 
     function parseCoord(val) {
@@ -547,7 +709,6 @@
       const medFirst = median(firstVals);
       const medSecond = median(secondVals);
 
-      // Si les deux colonnes ont une inversion globale évidente par rapport à l'Europe de l'Ouest
       if (medFirst !== null && medSecond !== null && medFirst < 15 && medSecond > 35 && medSecond < 60) {
         return { latCenter: medSecond, lngCenter: medFirst, swappedGlobally: true };
       }
@@ -571,14 +732,12 @@
         lat = rawLng;
         lng = rawLat;
       } else if (Math.abs(lat) <= 15 && Math.abs(lng) >= 20 && Math.abs(lng) <= 75) {
-        // Détection d'inversion locale sur une ligne (ex. -1.6 et 47.2)
         lat = rawLng;
         lng = rawLat;
       }
 
       if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
 
-      // Écarte les points manifestement aberrants par rapport à la médiane du carnet
       if (refCenter && Number.isFinite(refCenter.latCenter) && Number.isFinite(refCenter.lngCenter)) {
         const distDeg = Math.hypot(lat - refCenter.latCenter, lng - refCenter.lngCenter);
         if (distDeg > 12) return null;
@@ -591,6 +750,26 @@
       const refCenter = computeReferenceCenter(buvettes);
       return buvettes.map((b) => parseLatLng(b, refCenter)).filter(Boolean);
     }
+
+    function getSortedBuvettes() {
+      const list = [...buvettes];
+      switch (currentSort) {
+        case 'note-asc':
+          return list.sort((a, b) => (Number(a.total_45) || 0) - (Number(b.total_45) || 0));
+        case 'alpha-asc':
+          return list.sort((a, b) => String(a.nom || '').localeCompare(String(b.nom || ''), 'fr', { sensitivity: 'base' }));
+        case 'date-desc':
+          return list.sort((a, b) => String(b.derniere_date || '').localeCompare(String(a.derniere_date || '')));
+        case 'note-desc':
+        default:
+          return list.sort((a, b) => (Number(b.total_45) || 0) - (Number(a.total_45) || 0));
+      }
+    }
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentSort = e.target.value;
+      renderHome();
+    });
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -676,39 +855,77 @@
       }
     }
 
+    function renderHistoryHtml(historique) {
+      if (!Array.isArray(historique) || !historique.length) return '';
+      const count = historique.length;
+      const label = count > 1
+        ? `Voir les ${count} notations & commentaires`
+        : `Voir le détail & commentaire (1 passage)`;
+
+      const itemsHtml = historique.map((h) => `
+        <div class="history-item">
+          <div class="history-item-head">
+            <span>📅 ${escapeHtml(formatDisplayDate(h.date))}</span>
+            <span>${formatScore(h.total_45)}/45</span>
+          </div>
+          ${h.commentaire ? `<div class="history-comment">« ${escapeHtml(h.commentaire)} »</div>` : ''}
+          ${h.point_positif ? `<div class="history-subnote"><strong>+</strong> ${escapeHtml(h.point_positif)}</div>` : ''}
+          ${h.point_negatif ? `<div class="history-subnote"><strong>−</strong> ${escapeHtml(h.point_negatif)}</div>` : ''}
+        </div>
+      `).join('');
+
+      return `
+        <details class="history-drawer">
+          <summary>${label}</summary>
+          <div class="history-list">
+            ${itemsHtml}
+          </div>
+        </details>
+      `;
+    }
+
     function renderHome() {
       const homeList = document.getElementById('homeList');
-      if (!buvettes.length) {
+      const sorted = getSortedBuvettes();
+
+      if (!sorted.length) {
         homeList.innerHTML = '<div class="empty-box">Aucune buvette validée dans la feuille pour l’instant.</div>';
         return;
       }
 
       const refCenter = computeReferenceCenter(buvettes);
 
-      homeList.innerHTML = buvettes.map((b, idx) => {
+      homeList.innerHTML = sorted.map((b) => {
+        const cardKey = escapeHtml(b.id_buvette || b.nom);
         const total45 = Number(b.total_45) || 0;
+        const nbNotations = Number(b.nb_notations) || (Array.isArray(b.historique) ? b.historique.length : 1);
         const rating = getGoogleStyleRating(total45);
         const coords = parseLatLng(b, refCenter);
-        const lat = coords ? coords[0] : '';
-        const lng = coords ? coords[1] : '';
+        const lat = coords ? coords[0] : null;
+        const lng = coords ? coords[1] : null;
+        const dirUrl = buildDirectionsUrl(lat, lng, b.adresse, b.nom, b.ville);
+        const rateUrl = buildRateUrl(b.nom);
 
         const rowsHtml = CRITERIA.map((c) => `
           <div class="crit-item">
             <span class="crit-label">${c.label}</span>
-            <span class="crit-val">${Number(b[c.key] ?? 0)}/5</span>
+            <span class="crit-val">${formatScore(b[c.key] ?? 0)}/5</span>
           </div>
         `).join('');
 
         return `
-          <article class="buvette-card" id="buvette-card-${idx}">
+          <article class="buvette-card" data-card-key="${cardKey}">
             <div>
               <div class="card-header">
                 <div>
                   <h3 class="buvette-name">🍺 ${escapeHtml(b.nom)}</h3>
                   <div class="buvette-city">${escapeHtml(b.ville)}</div>
+                  <div class="buvette-meta-date">
+                    ${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis
+                  </div>
                 </div>
                 <div class="score-block">
-                  <div class="score-45">${total45}/45</div>
+                  <div class="score-45">${formatScore(total45)}/45</div>
                   <div>${rating.html}</div>
                 </div>
               </div>
@@ -723,15 +940,41 @@
               </div>
             </div>
 
-            <button
-              class="btn"
-              data-lat="${lat}"
-              data-lng="${lng}"
-              data-nom="${escapeHtml(b.nom)}"
-              onclick="focusOnMapFromBtn(this)"
-            >
-              📍 Voir sur la carte
-            </button>
+            ${renderHistoryHtml(b.historique)}
+
+            <div class="card-actions">
+              <button
+                class="btn"
+                data-lat="${lat ?? ''}"
+                data-lng="${lng ?? ''}"
+                data-nom="${escapeHtml(b.nom)}"
+                onclick="focusOnMapFromBtn(this)"
+              >
+                📍 Carte
+              </button>
+
+              ${dirUrl ? `
+                <a
+                  href="${escapeHtml(dirUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-link"
+                >
+                  🧭 Itinéraire
+                </a>
+              ` : ''}
+
+              ${rateUrl ? `
+                <a
+                  href="${escapeHtml(rateUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-pitch btn-link full-span"
+                >
+                  + Noter cette buvette
+                </a>
+              ` : ''}
+            </div>
           </article>
         `;
       }).join('');
@@ -781,24 +1024,31 @@
       markersLayer.clearLayers();
       const refCenter = computeReferenceCenter(buvettes);
 
-      buvettes.forEach((b, idx) => {
+      buvettes.forEach((b) => {
         const coords = parseLatLng(b, refCenter);
         if (!coords) return;
         const [lat, lng] = coords;
 
+        const cardKey = b.id_buvette || b.nom;
         const total45 = Number(b.total_45) || 0;
+        const nbNotations = Number(b.nb_notations) || 1;
         const rating = getGoogleStyleRating(total45);
+        const dirUrl = buildDirectionsUrl(lat, lng, b.adresse, b.nom, b.ville);
 
         const popupHtml = `
-          <div style="font-family: Inter, sans-serif; min-width: 175px;">
+          <div style="font-family: Inter, sans-serif; min-width: 190px;">
             <strong style="font-size: 1rem;">🍺 ${escapeHtml(b.nom)}</strong><br/>
             <span style="color:#4e5650;font-size:0.82rem;">${escapeHtml(b.ville)}</span><br/>
-            <div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${total45}/45)</span></div>
+            <div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${formatScore(total45)}/45 · ${nbNotations} avis)</span></div>
+            ${b.derniere_date ? `<div style="margin-top:3px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#4e5650;">Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))}</div>` : ''}
             ${b.point_positif ? `<div style="margin-top:6px;font-size:0.8rem;color:#154734;"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}
             ${b.point_negatif ? `<div style="margin-top:3px;font-size:0.8rem;color:#9e2a2b;"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}
-            <button type="button" class="popup-card-btn" onclick="goToBuvetteCard(${idx})">
-              Voir la fiche →
-            </button>
+            <div class="popup-actions">
+              <button type="button" class="popup-card-btn" data-target-key="${escapeHtml(cardKey)}" onclick="goToBuvetteCard(this.dataset.targetKey)">
+                Fiche →
+              </button>
+              ${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="popup-card-btn secondary">🧭 Itinéraire</a>` : ''}
+            </div>
           </div>
         `;
 
@@ -808,10 +1058,11 @@
       });
     }
 
-    window.goToBuvetteCard = function(idx) {
+    window.goToBuvetteCard = function(cardKey) {
       document.querySelector('.nav-btn[data-view="home"]').click();
       setTimeout(() => {
-        const card = document.getElementById(`buvette-card-${idx}`);
+        const cards = Array.from(document.querySelectorAll('.buvette-card'));
+        const card = cards.find((el) => el.dataset.cardKey === cardKey);
         if (!card) return;
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.add('highlight-card');
