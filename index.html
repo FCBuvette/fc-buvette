@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FC Buvette — Carnet de terrain (/45)</title>
+  <title>FC Buvette</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -182,6 +182,24 @@
       padding: 0 16px;
     }
 
+    .geo-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--rule);
+      box-shadow: 3px 3px 0 var(--rule);
+      font-size: 0.82rem;
+    }
+
+    .geo-banner.open {
+      display: flex;
+    }
+
     .view { display: none; }
     .view.active { display: block; }
 
@@ -310,6 +328,11 @@
       cursor: pointer;
       box-shadow: 2px 2px 0 var(--rule);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 0.7rem;
     }
 
     .btn:active {
@@ -679,6 +702,19 @@
       color: var(--ink-soft);
     }
 
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -700,7 +736,7 @@
 
     .info-modal-panel {
       width: 100%;
-      max-width: 400px;
+      max-width: 440px;
       background: var(--card);
       border: 2px solid var(--rule);
       box-shadow: 6px 6px 0 var(--rule);
@@ -726,6 +762,18 @@
       font-size: 0.88rem;
       line-height: 1.45;
       color: var(--ink);
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .legal-list {
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--ink);
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .modal-panel {
@@ -870,7 +918,7 @@
         />
         <div>
           <div class="brand-title" id="brandTitleText">FC Buvette</div>
-          <div class="brand-sub" id="brandSubText">Carnet des buvettes · Grand Ouest · /45</div>
+          <div class="brand-sub" id="brandSubText">La Formation Continue Buvette est là pour vous guider</div>
         </div>
       </div>
 
@@ -905,6 +953,11 @@
   </header>
 
   <main>
+    <div id="geoBanner" class="geo-banner" role="status">
+      <span id="geoBannerText">Localisation bloquée pour ce site. La consultation reste active, mais l’ajout et la notation exigent le GPS.</span>
+      <button type="button" class="btn btn-sm" id="geoBannerHelpBtn">Comment activer</button>
+    </div>
+
     <section id="view-home" class="view active">
       <div class="section-bar">
         <h2 id="sectionHeading">Feuilles de match buvette</h2>
@@ -923,8 +976,8 @@
           <label for="sortSelect" class="sort-label">Trier :</label>
           <select id="sortSelect" class="sort-select">
             <option value="date-desc" selected>Dernière notation</option>
-            <option value="note-desc">Note (/45) ↓</option>
-            <option value="note-asc">Note (/45) ↑</option>
+            <option value="note-desc">Note ↓</option>
+            <option value="note-asc">Note ↑</option>
             <option value="alpha-asc">Nom (A → Z)</option>
           </select>
         </div>
@@ -958,19 +1011,49 @@
 
   <footer>
     <div class="footer-inner">
-      <span>FC Buvette · Carnet de terrain</span>
-      <a
-        id="footerInstaLink"
-        href="#"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-link insta-btn"
-        style="display: none;"
-      >
-        📸 Suivre FC Buvette sur Instagram
-      </a>
+      <div class="footer-left">
+        <span id="copyrightText">© 2025–2026 FC Buvette · Tous droits réservés</span>
+        <span>Cartes : Leaflet &amp; OpenStreetMap France · L’abus d’alcool est dangereux pour la santé.</span>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-sm" id="legalBtn">Mentions &amp; droits</button>
+        <a
+          id="footerInstaLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-link insta-btn"
+          style="display: none;"
+        >
+          📸 Suivre FC Buvette sur Instagram
+        </a>
+      </div>
     </div>
   </footer>
+
+  <!-- Modale Mentions légales, droits & confidentialité GPS -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h3 id="legalModalTitle" class="modal-title">Mentions, droits &amp; localisation</h3>
+          <div class="modal-sub">FC Buvette · Information pratique</div>
+        </div>
+        <button type="button" class="btn" id="closeLegalModalBtn">✕</button>
+      </div>
+      <div class="legal-list">
+        <div><strong>Droit d’auteur :</strong> le code, la mise en page, les textes et visuels originaux de FC Buvette sont protégés par le droit d’auteur (© 2025–2027). Toute reproduction ou réutilisation non autorisée est interdite.</div>
+        <div><strong>Marque &amp; logo :</strong> la mention © ne remplace pas un dépôt de marque (ex. INPI en France) pour interdire l’usage commercial du nom ou du logo par des tiers.</div>
+        <div><strong>Contributions &amp; modération :</strong> les propositions, notes et commentaires restent soumis à validation avant publication. N’ajoutez pas de données personnelles sensibles.</div>
+        <div><strong>Géolocalisation :</strong> la position GPS sert uniquement à vérifier votre proximité lors d’une notation ou d’un ajout, et n’est pas affichée publiquement à l’identique.</div>
+        <div><strong>Cartographie :</strong> tuiles Leaflet / OpenStreetMap France.</div>
+      </div>
+      <div class="modal-footer">
+        <span class="map-hint">Prévention : à consommer avec modération.</span>
+        <button type="button" class="btn btn-pitch" id="okLegalModalBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Pop-up centrée d'information / blocage localisation / confirmation d'envoi -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
@@ -999,7 +1082,7 @@
           <div class="field-box" id="newTypeRow" style="display: none;">
             <label class="field-label" for="new_type">Type de lieu *</label>
             <select id="new_type" class="field-select">
-              <option value="buvette">🍺 Buvette de stade</option>
+              <option value="buvette">🍺 Buvette</option>
               <option value="bar">🍷 Bar</option>
             </select>
           </div>
@@ -1050,8 +1133,8 @@
           <div class="field-box">
             <label class="field-label" for="crit_pichets">Pichets</label>
             <select id="crit_pichets" class="field-select crit-input" data-crit="pichets">
-              <option value="5">Oui (5)</option>
-              <option value="1">Non (1)</option>
+              <option value="5">Oui</option>
+              <option value="0">Non</option>
             </select>
           </div>
           <div class="field-box">
@@ -1073,8 +1156,8 @@
           <div class="field-box">
             <label class="field-label" for="crit_paiement_carte">Paiement CB</label>
             <select id="crit_paiement_carte" class="field-select crit-input" data-crit="paiement_carte">
-              <option value="5">Oui (5)</option>
-              <option value="1">Non (1)</option>
+              <option value="5">Oui</option>
+              <option value="0">Non</option>
             </select>
           </div>
           <div class="field-box">
@@ -1116,8 +1199,8 @@
     crossorigin=""
   ></script>
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/';
+    const API_URL = '';
+    const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvet/';
     const MAX_DISTANCE_METERS = 10000;
 
     const RATE_UNAVAILABLE_MSG =
@@ -1127,11 +1210,38 @@
     const LOCATE_UNAVAILABLE_MSG =
       'Pour centrer la carte autour de vous, activez la localisation de votre appareil et autorisez l’accès GPS pour ce site.';
     const GEO_DENIED_MSG =
-      'Localisation refusée ou bloquée. Activez-la dans les réglages de votre navigateur ou de votre téléphone puis réessayez.';
+      'Localisation refusée ou bloquée pour ce site.';
     const GEO_UNAVAILABLE_MSG =
       'Position GPS introuvable. Vérifiez que la localisation est activée sur votre appareil puis réessayez.';
     const GEO_TIMEOUT_MSG =
       'La recherche GPS a pris trop de temps. Réessayez à découvert ou vérifiez votre localisation.';
+
+    function getBrowserGeoGuide() {
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua);
+      const isInApp = /Instagram|FBAN|FBAV|Line|TikTok/i.test(ua);
+
+      if (isInApp) {
+        return 'Vous êtes dans un navigateur intégré (ex. Instagram). Ouvrez le lien dans Safari ou Chrome, puis autorisez la position.';
+      }
+      if (isIOS) {
+        return 'Sur iPhone/iPad : touchez aA (ou l’icône à gauche de l’URL) > Réglages du site web > Position > Autoriser, puis rechargez.';
+      }
+      if (/Android/i.test(ua)) {
+        return 'Sur Android : touchez le cadenas/réglages à gauche de l’URL > Autorisations > Position > Autoriser, puis rechargez.';
+      }
+      return 'Vérifiez l’icône de sécurité à gauche de l’URL et autorisez la position pour ce site, puis rechargez.';
+    }
+
+    function buildGeoModalMessage(err, fallbackMsg) {
+      const base = err && err.message === 'UNSUPPORTED'
+        ? GEO_UNAVAILABLE_MSG
+        : getGeoErrorMessage(err, fallbackMsg);
+      const guide = (!err || err.code === 1 || err.message === 'UNSUPPORTED')
+        ? `\n\n${getBrowserGeoGuide()}`
+        : '';
+      return base + guide;
+    }
 
     function getRateTooFarMessage(distanceM, nom) {
       const rounded = Math.round(distanceM);
@@ -1210,7 +1320,7 @@
         newBtn.textContent = '+ Nouveau lieu';
         navHomeIcon.textContent = '🍺';
       } else {
-        sectionHeading.textContent = 'Feuilles de match buvette';
+        sectionHeading.textContent = 'Carnet des buvettes';
         mapHeading.textContent = 'Carte des buvettes';
         newBtn.textContent = '+ Nouvelle buvette';
         navHomeIcon.textContent = '🍺';
@@ -1319,6 +1429,40 @@
       if (e.target.id === 'infoModal') closeInfoModal();
     });
 
+    function openLegalModal() {
+      document.getElementById('legalModal').classList.add('open');
+    }
+
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.remove('open');
+    }
+
+    document.getElementById('legalBtn').addEventListener('click', openLegalModal);
+    document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
+    document.getElementById('okLegalModalBtn').addEventListener('click', closeLegalModal);
+    document.getElementById('legalModal').addEventListener('click', (e) => {
+      if (e.target.id === 'legalModal') closeLegalModal();
+    });
+
+    document.getElementById('geoBannerHelpBtn').addEventListener('click', () => {
+      openInfoModal('Localisation désactivée', `${GEO_DENIED_MSG}\n\n${getBrowserGeoGuide()}`, false);
+    });
+
+    (async function checkGeoPermissionBanner() {
+      const banner = document.getElementById('geoBanner');
+      if (!('geolocation' in navigator)) {
+        banner.classList.add('open');
+        return;
+      }
+      if (!navigator.permissions || !navigator.permissions.query) return;
+      try {
+        const status = await navigator.permissions.query({ name: 'geolocation' });
+        const syncBanner = () => banner.classList.toggle('open', status.state === 'denied');
+        syncBanner();
+        status.addEventListener('change', syncBanner);
+      } catch (_) {}
+    })();
+
     function getCurrentPositionAsync(options) {
       return new Promise((resolve, reject) => {
         if (!('geolocation' in navigator) || !navigator.geolocation) {
@@ -1327,6 +1471,23 @@
         }
         navigator.geolocation.getCurrentPosition(resolve, reject, options);
       });
+    }
+
+    async function getPositionWithFallback(highAccuracyTimeout = 9000) {
+      try {
+        return await getCurrentPositionAsync({
+          enableHighAccuracy: true,
+          timeout: highAccuracyTimeout,
+          maximumAge: 15000
+        });
+      } catch (err) {
+        if (err && (err.code === 1 || err.message === 'UNSUPPORTED')) throw err;
+        return await getCurrentPositionAsync({
+          enableHighAccuracy: false,
+          timeout: 15000,
+          maximumAge: 60000
+        });
+      }
     }
 
     function distanceMeters(lat1, lng1, lat2, lng2) {
@@ -1424,20 +1585,13 @@
 
     document.getElementById('newBuvetteBtn').addEventListener('click', async () => {
       try {
-        const pos = await getCurrentPositionAsync({
-          enableHighAccuracy: true,
-          timeout: 12000,
-          maximumAge: 30000
-        });
+        const pos = await getPositionWithFallback(9000);
         openNewBuvetteModal({
           lat: pos.coords.latitude,
           lng: pos.coords.longitude
         });
       } catch (err) {
-        const msg = err && err.message === 'UNSUPPORTED'
-          ? GEO_UNAVAILABLE_MSG
-          : getGeoErrorMessage(err, NEW_BUVETTE_GEO_REQUIRED_MSG);
-        openInfoModal('Localisation requise', msg, false);
+        openInfoModal('Localisation requise', buildGeoModalMessage(err, NEW_BUVETTE_GEO_REQUIRED_MSG), false);
       }
     });
 
@@ -1450,18 +1604,14 @@
       const placeType = normalizePlaceType(btn.dataset.type);
 
       if (lat === null || lng === null) {
-        openInfoModal('Notation indisponible', GEO_UNAVAILABLE_MSG, false);
+        openInfoModal('Notation indisponible', `${GEO_UNAVAILABLE_MSG}\n\n${getBrowserGeoGuide()}`, false);
         return;
       }
 
       const existingObj = buvettes.find((item) => (item.id_buvette || item.nom) === (idBuv || nom)) || {};
 
       try {
-        const pos = await getCurrentPositionAsync({
-          enableHighAccuracy: true,
-          timeout: 12000,
-          maximumAge: 15000
-        });
+        const pos = await getPositionWithFallback(9000);
         const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
         if (dist <= MAX_DISTANCE_METERS) {
           openRatingModal({
@@ -1477,10 +1627,7 @@
           openInfoModal('Trop loin du lieu', getRateTooFarMessage(dist, nom), false);
         }
       } catch (err) {
-        const msg = err && err.message === 'UNSUPPORTED'
-          ? GEO_UNAVAILABLE_MSG
-          : getGeoErrorMessage(err, RATE_UNAVAILABLE_MSG);
-        openInfoModal('Localisation indisponible', msg, false);
+        openInfoModal('Localisation indisponible', buildGeoModalMessage(err, RATE_UNAVAILABLE_MSG), false);
       }
     };
 
@@ -1498,7 +1645,7 @@
       const isNew = formMode === 'new';
       if (isNew && (!capturedCoords || !Number.isFinite(capturedCoords.lat) || !Number.isFinite(capturedCoords.lng))) {
         closeRatingModal();
-        openInfoModal('Localisation requise', NEW_BUVETTE_GEO_REQUIRED_MSG, false);
+        openInfoModal('Localisation requise', `${NEW_BUVETTE_GEO_REQUIRED_MSG}\n\n${getBrowserGeoGuide()}`, false);
         return;
       }
 
@@ -1564,7 +1711,7 @@
         openInfoModal(
           isNew ? (isBar ? 'Bar envoyé' : 'Buvette envoyée') : 'Note envoyée',
           isNew
-            ? 'Votre proposition et votre première note ont bien été envoyées. Elles seront visibles après validation.'
+            ? 'Votre proposition a bien été envoyée. Elle sera visible après validation.'
             : 'Votre note a bien été envoyée. Elle sera prise en compte après validation.',
           true
         );
@@ -2110,11 +2257,7 @@
       const geoStatus = document.getElementById('geoStatus');
       geoStatus.textContent = 'Recherche GPS...';
       try {
-        const pos = await getCurrentPositionAsync({
-          enableHighAccuracy: false,
-          timeout: 15000,
-          maximumAge: 60000
-        });
+        const pos = await getPositionWithFallback(9000);
         initMapIfNeeded();
         mapInstance.invalidateSize();
         hasFittedOnce = true;
@@ -2131,12 +2274,20 @@
         geoStatus.textContent = 'Position centrée sur vous.';
       } catch (err) {
         geoStatus.textContent = 'GPS refusé ou indisponible.';
-        const msg = err && err.message === 'UNSUPPORTED'
-          ? GEO_UNAVAILABLE_MSG
-          : getGeoErrorMessage(err, LOCATE_UNAVAILABLE_MSG);
-        openInfoModal('Localisation requise', msg, false);
+        openInfoModal('Localisation requise', buildGeoModalMessage(err, LOCATE_UNAVAILABLE_MSG), false);
       }
     });
+
+    (function syncCopyrightYear() {
+      const startYear = 2025;
+      const currentYear = new Date().getFullYear();
+      const displayYear = Math.max(startYear, currentYear);
+      const el = document.getElementById('copyrightText');
+      if (el) {
+        const label = displayYear > startYear ? `${startYear}–${displayYear}` : `${startYear}`;
+        el.textContent = `© ${label} FC Buvette · Tous droits réservés`;
+      }
+    })();
 
     document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
     loadBuvettes();
