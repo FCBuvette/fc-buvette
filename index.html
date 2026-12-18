@@ -745,6 +745,10 @@
       z-index: 2700;
     }
 
+    #barWarningModal {
+      z-index: 2800;
+    }
+
     .info-modal-panel {
       width: 100%;
       max-width: 440px;
@@ -753,6 +757,42 @@
       box-shadow: 6px 6px 0 var(--rule);
       padding: 18px 16px;
       text-align: center;
+    }
+
+    .bar-warning-panel {
+      max-width: 430px;
+      border-top: 5px solid var(--wine);
+    }
+
+    .bar-warning-kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+
+    .bar-warning-check {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--wine-soft);
+      border: 1.5px solid var(--wine);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bar-warning-check input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--wine);
+      cursor: pointer;
     }
 
     .parody-panel {
@@ -1159,6 +1199,27 @@
     </div>
   </div>
 
+  <!-- Modale Warning déverrouillage partie Bar -->
+  <div id="barWarningModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="barWarningTitle">
+    <div class="info-modal-panel bar-warning-panel">
+      <div class="bar-warning-kicker">⚠️ Alerte comptoir · Zone non réglementée</div>
+      <h3 id="barWarningTitle" class="info-modal-title">Tu arrives du côté obscur</h3>
+      <p class="info-modal-text" style="text-align: center;">
+        Ici, les taverniers sont là pour se faire de la maille sur ton dos : pintes à tarif mercato, happy hours incertains et additions qui s’alourdissent après la 80e.
+      </p>
+
+      <label class="bar-warning-check">
+        <input type="checkbox" id="barWarningCheckbox" />
+        <span>J’accepte les risques</span>
+      </label>
+
+      <div class="parody-actions" style="margin-top: 14px; margin-bottom: 0;">
+        <button type="button" class="btn" id="barWarningBackBtn">Retour arrière</button>
+        <button type="button" class="btn btn-pitch" id="barWarningProceedBtn" disabled>Poursuivre</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modale Mentions légales, droits & confidentialité GPS -->
   <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
     <div class="modal-panel">
@@ -1403,6 +1464,7 @@
     let searchQuery = '';
     let activeTypeFilter = 'buvette'; // 'buvette' par défaut | 'bar' | 'all'
     let secretUnlocked = false;
+    let pendingBarUnlockType = 'bar';
     let formMode = 'existing';
     let activeRatingBuvette = null;
     let activeRatingDistance = null;
@@ -1429,7 +1491,68 @@
       document.getElementById('newTypeRow').style.display = 'flex';
       if (initialType && ['buvette', 'bar', 'all'].includes(initialType)) {
         setTypeFilter(initialType);
+      } else {
+        syncBeerSortOption();
       }
+    }
+
+    function requestBarModeUnlock(targetType = 'bar') {
+      if (secretUnlocked) {
+        setTypeFilter(targetType);
+        return;
+      }
+      pendingBarUnlockType = ['bar', 'all'].includes(targetType) ? targetType : 'bar';
+      const modal = document.getElementById('barWarningModal');
+      const checkbox = document.getElementById('barWarningCheckbox');
+      const proceedBtn = document.getElementById('barWarningProceedBtn');
+      checkbox.checked = false;
+      proceedBtn.disabled = true;
+      modal.classList.add('open');
+    }
+
+    function cancelBarModeUnlock() {
+      document.getElementById('barWarningModal').classList.remove('open');
+      document.getElementById('barWarningCheckbox').checked = false;
+      document.getElementById('barWarningProceedBtn').disabled = true;
+      setTypeFilter('buvette');
+    }
+
+    function syncBeerSortOption() {
+      const select = document.getElementById('sortSelect');
+      const showBeerSort = activeTypeFilter === 'bar';
+      let opt = select.querySelector('option[value="beer-asc"]');
+
+      if (showBeerSort && !opt) {
+        opt = document.createElement('option');
+        opt.value = 'beer-asc';
+        opt.textContent = 'Bière la moins chère (€ ↑)';
+        select.appendChild(opt);
+      } else if (!showBeerSort && opt) {
+        opt.remove();
+        if (currentSort === 'beer-asc') {
+          currentSort = 'date-desc';
+          select.value = 'date-desc';
+        }
+      }
+    }
+
+    function extractBeerPriceEur(b) {
+      if (normalizePlaceType(b.type) !== 'bar') return null;
+
+      if (b.prix_biere_eur !== undefined && b.prix_biere_eur !== null && b.prix_biere_eur !== '') {
+        const direct = Number(String(b.prix_biere_eur).replace(',', '.'));
+        if (Number.isFinite(direct) && direct > 0) return direct;
+      }
+
+      const raw = String(b.prix_consos || '');
+      if (!raw.trim()) return null;
+
+      const targeted = raw.match(/(?:pinte|bi[eè]re|demi)[^0-9]{0,14}(\d+(?:[.,]\d{1,2})?)\s*€?/i);
+      const match = targeted || raw.match(/(\d+(?:[.,]\d{1,2})?)\s*€/);
+      if (!match) return null;
+
+      const price = Number(match[1].replace(',', '.'));
+      return Number.isFinite(price) && price > 0 ? price : null;
     }
 
     function setTypeFilter(type) {
@@ -1460,6 +1583,7 @@
         navHomeIcon.textContent = '🍺';
       }
 
+      syncBeerSortOption();
       renderHome();
       renderMarkers();
       if (mapInstance && document.getElementById('view-map').classList.contains('active')) {
@@ -1471,6 +1595,29 @@
       btn.addEventListener('click', () => setTypeFilter(btn.dataset.type));
     });
 
+    (function initBarWarningModal() {
+      const modal = document.getElementById('barWarningModal');
+      const checkbox = document.getElementById('barWarningCheckbox');
+      const backBtn = document.getElementById('barWarningBackBtn');
+      const proceedBtn = document.getElementById('barWarningProceedBtn');
+      if (!modal || !checkbox || !backBtn || !proceedBtn) return;
+
+      checkbox.addEventListener('change', () => {
+        proceedBtn.disabled = !checkbox.checked;
+      });
+
+      backBtn.addEventListener('click', cancelBarModeUnlock);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) cancelBarModeUnlock();
+      });
+
+      proceedBtn.addEventListener('click', () => {
+        if (!checkbox.checked) return;
+        modal.classList.remove('open');
+        unlockSecretModes(pendingBarUnlockType);
+      });
+    })();
+
     // Déverrouillage discret par 5 clics rapides sur le logo/titre ou via ?mode=bars / ?mode=all
     (function initSecretAccess() {
       const params = new URLSearchParams(window.location.search);
@@ -1479,9 +1626,9 @@
       try { wasUnlocked = sessionStorage.getItem('fcb_bars_unlocked') === '1'; } catch (_) {}
 
       if (urlMode === 'bars' || urlMode === 'bar') {
-        unlockSecretModes('bar');
+        requestBarModeUnlock('bar');
       } else if (urlMode === 'all' || urlMode === 'both') {
-        unlockSecretModes('all');
+        requestBarModeUnlock('all');
       } else if (wasUnlocked) {
         unlockSecretModes('buvette');
       }
@@ -1495,7 +1642,7 @@
         if (tapCount >= 5) {
           tapCount = 0;
           if (!secretUnlocked) {
-            unlockSecretModes('bar');
+            requestBarModeUnlock('bar');
           } else {
             setTypeFilter(activeTypeFilter === 'buvette' ? 'bar' : 'buvette');
           }
@@ -1722,7 +1869,8 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (document.getElementById('parodyAdModal').classList.contains('open')) closeParodyAdModal();
+      if (document.getElementById('barWarningModal').classList.contains('open')) cancelBarModeUnlock();
+      else if (document.getElementById('parodyAdModal').classList.contains('open')) closeParodyAdModal();
       else if (document.getElementById('infoModal').classList.contains('open')) closeInfoModal();
       else if (document.getElementById('legalModal').classList.contains('open')) closeLegalModal();
       else if (document.getElementById('rateModal').classList.contains('open')) closeRatingModal();
@@ -2132,6 +2280,17 @@
         : byType;
 
       switch (currentSort) {
+        case 'beer-asc':
+          return filtered.sort((a, b) => {
+            const pa = extractBeerPriceEur(a);
+            const pb = extractBeerPriceEur(b);
+            if (pa === null && pb === null) {
+              return String(b.derniere_date || '').localeCompare(String(a.derniere_date || ''));
+            }
+            if (pa === null) return 1;
+            if (pb === null) return -1;
+            return pa - pb;
+          });
         case 'note-asc':
           return filtered.sort((a, b) => (Number(a.total_45) || 0) - (Number(b.total_45) || 0));
         case 'note-desc':
@@ -2329,6 +2488,10 @@
         const lng = coords ? coords[1] : null;
         const dirUrl = buildDirectionsUrl(lat, lng, b);
         const locText = formatLocationLine(b);
+        const beerPrice = isBar ? extractBeerPriceEur(b) : null;
+        const beerPriceBadge = beerPrice !== null
+          ? ` · 🍺 ~${beerPrice.toFixed(2).replace('.', ',')} €`
+          : '';
 
         const rowsHtml = CRITERIA.map((c) => `
           <div class="crit-item">
@@ -2345,7 +2508,7 @@
                   <h3 class="buvette-name">${iconEmoji} ${escapeHtml(b.nom)}</h3>
                   <div class="buvette-city">${escapeHtml(locText)}</div>
                   <div class="buvette-meta-date">
-                    ${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis
+                    ${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis${escapeHtml(beerPriceBadge)}
                   </div>
                 </div>
                 <div class="score-block">
