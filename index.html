@@ -75,6 +75,7 @@
       gap: 12px;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
     }
 
     .brand-logo {
@@ -1636,6 +1637,7 @@
       let tapCount = 0;
       let tapTimer = null;
       document.getElementById('brandSecretTrigger').addEventListener('click', () => {
+        if (e.detail >= 2) e.preventDefault();
         tapCount += 1;
         clearTimeout(tapTimer);
         tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
