@@ -174,11 +174,23 @@
       color: var(--pitch-ink);
     }
 
+    .secret-bar-wrap {
+      display: none;
+      max-width: 1040px;
+      width: 100%;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .secret-bar-wrap.unlocked {
+      display: block;
+    }
+
     main {
       flex: 1 0 auto;
       width: 100%;
       max-width: 1040px;
-      margin: 20px auto 40px;
+      margin: 16px auto 40px;
       padding: 0 16px;
     }
 
@@ -219,22 +231,17 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .secret-type-bar {
-      display: none;
+      display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
       padding: 8px 10px;
       background: var(--card);
       border: 1.5px dashed var(--rule);
-    }
-
-    .secret-type-bar.unlocked {
-      display: flex;
     }
 
     .type-pill-btn {
@@ -1037,6 +1044,16 @@
     </nav>
   </header>
 
+  <!-- Sélecteur commun (Accueil + Carte), caché par défaut (5 clics logo/titre ou ?mode=bars / ?mode=all) -->
+  <div id="secretBarWrap" class="secret-bar-wrap">
+    <div id="secretTypeBar" class="secret-type-bar" aria-label="Mode carnet">
+      <span class="sort-label">Carnet :</span>
+      <button type="button" class="type-pill-btn active" data-type="buvette">🍺 Buvettes</button>
+      <button type="button" class="type-pill-btn" data-type="bar">🍷 Bars</button>
+      <button type="button" class="type-pill-btn" data-type="all">🍺 + 🍷 Les deux</button>
+    </div>
+  </div>
+
   <main>
     <div id="geoBanner" class="geo-banner" role="status">
       <span id="geoBannerText">Localisation bloquée pour ce site. La consultation reste active, mais l’ajout et la notation exigent le GPS.</span>
@@ -1066,14 +1083,6 @@
             <option value="alpha-asc">Nom (A → Z)</option>
           </select>
         </div>
-      </div>
-
-      <!-- Sélecteur caché par défaut (5 clics sur le logo/titre ou ?mode=bars / ?mode=all) -->
-      <div id="secretTypeBar" class="secret-type-bar" aria-label="Mode carnet">
-        <span class="sort-label">Carnet :</span>
-        <button type="button" class="type-pill-btn active" data-type="buvette">🍺 Buvettes</button>
-        <button type="button" class="type-pill-btn" data-type="bar">🍷 Bars</button>
-        <button type="button" class="type-pill-btn" data-type="all">🍺 + 🍷 Les deux</button>
       </div>
 
       <div id="homeList" class="buvette-grid"></div>
@@ -1320,7 +1329,7 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
     const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/';
-    const MAX_DISTANCE_METERS = 10000;
+    const MAX_DISTANCE_METERS = 200;
     const ENABLE_PARODY_ADS = true; // Passez à false pour couper toutes les fausses pubs
 
     const RATE_UNAVAILABLE_MSG =
@@ -1416,7 +1425,7 @@
     function unlockSecretModes(initialType = null) {
       secretUnlocked = true;
       try { sessionStorage.setItem('fcb_bars_unlocked', '1'); } catch (_) {}
-      document.getElementById('secretTypeBar').classList.add('unlocked');
+      document.getElementById('secretBarWrap').classList.add('unlocked');
       document.getElementById('newTypeRow').style.display = 'flex';
       if (initialType && ['buvette', 'bar', 'all'].includes(initialType)) {
         setTypeFilter(initialType);
@@ -1453,6 +1462,9 @@
 
       renderHome();
       renderMarkers();
+      if (mapInstance && document.getElementById('view-map').classList.contains('active')) {
+        mapInstance.invalidateSize();
+      }
     }
 
     document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => {
