@@ -253,11 +253,67 @@ function ensureModalDom() {
   return modal;
 }
 
+function createSkyTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 32;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#14364d');
+  grad.addColorStop(0.55, '#3b7a96');
+  grad.addColorStop(1, '#d9b578');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 32, 256);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createMarkerTexture(meters) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 192;
+  canvas.height = 96;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#faf8f3';
+  ctx.fillRect(0, 0, 192, 96);
+  ctx.strokeStyle = '#141715';
+  ctx.lineWidth = 8;
+  ctx.strokeRect(4, 4, 184, 88);
+  ctx.fillStyle = '#154734';
+  ctx.fillRect(4, 4, 184, 24);
+  ctx.fillStyle = '#faf8f3';
+  ctx.font = 'bold 16px monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('FC BUVETTE', 96, 22);
+  ctx.fillStyle = '#141715';
+  ctx.font = 'bold 36px monospace';
+  ctx.fillText(`${meters} m`, 96, 70);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createBlobShadowTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createRadialGradient(64, 64, 10, 64, 64, 62);
+  grad.addColorStop(0, 'rgba(10, 16, 14, 0.58)');
+  grad.addColorStop(1, 'rgba(10, 16, 14, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function createSharedAssets() {
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.72 });
   const marcelMat = new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.85 });
   const beardMat = new THREE.MeshStandardMaterial({ color: 0x3f2a1d, roughness: 0.92 });
   const shortsMat = new THREE.MeshStandardMaterial({ color: 0x154734, roughness: 0.8 });
+  const apronMat = new THREE.MeshStandardMaterial({ color: 0x263238, roughness: 0.75 });
   const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
   const woodMat = new THREE.MeshStandardMaterial({ color: 0x854d27, roughness: 0.8 });
   const signMat = new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.45 });
@@ -276,14 +332,18 @@ function createSharedAssets() {
     new THREE.MeshStandardMaterial({ color: 0x6b1d2f, roughness: 0.7 })
   ];
 
+  const shadowTex = createBlobShadowTexture();
+  const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+
   const geos = {
-    torso: new THREE.BoxGeometry(0.72, 1.05, 0.44),
-    strap: new THREE.BoxGeometry(0.18, 0.25, 0.46),
-    head: new THREE.SphereGeometry(0.31, 12, 12),
-    beard: new THREE.ConeGeometry(0.31, 0.42, 10),
+    torso: new THREE.BoxGeometry(0.76, 1.08, 0.48),
+    apron: new THREE.BoxGeometry(0.78, 0.52, 0.5),
+    strap: new THREE.BoxGeometry(0.18, 0.25, 0.48),
+    head: new THREE.SphereGeometry(0.32, 12, 12),
+    beard: new THREE.ConeGeometry(0.33, 0.45, 10),
     leg: new THREE.BoxGeometry(0.25, 0.78, 0.28),
-    shorts: new THREE.BoxGeometry(0.76, 0.42, 0.46),
-    arm: new THREE.BoxGeometry(0.95, 0.24, 0.24),
+    shorts: new THREE.BoxGeometry(0.78, 0.42, 0.48),
+    arm: new THREE.BoxGeometry(0.98, 0.24, 0.24),
     personTorso: new THREE.BoxGeometry(0.55, 0.85, 0.34),
     personHead: new THREE.SphereGeometry(0.24, 8, 8),
     personLeg: new THREE.BoxGeometry(0.2, 0.65, 0.22),
@@ -300,47 +360,51 @@ function createSharedAssets() {
     pitcherBeer: new THREE.CylinderGeometry(0.49, 0.42, 1.05, 12),
     pitcherFoam: new THREE.CylinderGeometry(0.54, 0.51, 0.32, 12),
     currentRing: new THREE.TorusGeometry(1.45, 0.14, 8, 20),
-    particle: new THREE.SphereGeometry(0.18, 6, 6),
     wave: new THREE.RingGeometry(0.5, 0.9, 20),
     recordPole: new THREE.CylinderGeometry(0.08, 0.08, 4.2, 8),
     recordPennant: new THREE.BoxGeometry(1.7, 0.72, 0.08),
-    markerPost: new THREE.BoxGeometry(0.18, 2.2, 0.18)
+    markerPost: new THREE.BoxGeometry(0.18, 2.3, 0.18),
+    markerBoard: new THREE.PlaneGeometry(3.6, 1.8),
+    shadowPlane: new THREE.PlaneGeometry(1, 1),
+    foamSphere: new THREE.SphereGeometry(0.32, 8, 8),
+    horizonTree: new THREE.ConeGeometry(2.6, 8.5, 6)
   };
 
   const mats = {
-    skinMat, marcelMat, beardMat, shortsMat, pantsMat, woodMat, signMat,
-    roofGreenMat, roofWineMat, canopyRedMat, poleMat, flagPoleMat, shirtPalette,
+    skinMat, marcelMat, beardMat, shortsMat, apronMat, pantsMat, woodMat, signMat,
+    roofGreenMat, roofWineMat, canopyRedMat, poleMat, flagPoleMat, shirtPalette, shadowMat,
     pitcherGlass: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }),
     pitcherBeer: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 }),
     pitcherFoam: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 }),
     currentRing: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 }),
-    particleGold: new THREE.MeshBasicMaterial({ color: 0xfde047 }),
-    particleFoam: new THREE.MeshBasicMaterial({ color: 0xf8fafc }),
-    particleBlue: new THREE.MeshBasicMaterial({ color: 0x38bdf8 }),
-    particleGrass: new THREE.MeshBasicMaterial({ color: 0x65a30d }),
+    foamPool: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.9 }),
     recordPole: new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.6 }),
-    recordPennant: new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.5 })
+    recordPennant: new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.5 }),
+    horizonTree: new THREE.MeshStandardMaterial({ color: 0x1c462b, roughness: 0.92 })
   };
 
-  return { geos, mats };
+  return { geos, mats, shadowTex };
 }
 
 function buildThrowerMesh(assets) {
   const { geos, mats } = assets;
   const group = new THREE.Group();
 
+  const bodyPivot = new THREE.Group();
   const torso = new THREE.Mesh(geos.torso, mats.marcelMat);
   torso.position.y = 1.25;
+  const apron = new THREE.Mesh(geos.apron, mats.apronMat);
+  apron.position.y = 0.98;
   const strapL = new THREE.Mesh(geos.strap, mats.marcelMat);
-  strapL.position.set(-0.22, 1.82, 0);
+  strapL.position.set(-0.22, 1.84, 0);
   const strapR = new THREE.Mesh(geos.strap, mats.marcelMat);
-  strapR.position.set(0.22, 1.82, 0);
+  strapR.position.set(0.22, 1.84, 0);
 
   const head = new THREE.Mesh(geos.head, mats.skinMat);
-  head.position.y = 2.15;
+  head.position.y = 2.18;
   const beard = new THREE.Mesh(geos.beard, mats.beardMat);
   beard.rotation.x = Math.PI;
-  beard.position.set(0.11, 1.93, 0);
+  beard.position.set(0.13, 1.94, 0);
 
   const legL = new THREE.Mesh(geos.leg, mats.skinMat);
   legL.position.set(-0.18, 0.42, 0);
@@ -350,17 +414,25 @@ function buildThrowerMesh(assets) {
   shorts.position.y = 0.72;
 
   const armPivot = new THREE.Group();
-  armPivot.position.set(0.25, 1.62, 0.24);
+  armPivot.position.set(0.25, 1.62, 0.26);
   const arm = new THREE.Mesh(geos.arm, mats.skinMat);
   arm.position.set(0.45, 0, 0);
   armPivot.add(arm);
 
-  group.add(torso, strapL, strapR, head, beard, legL, legR, shorts, armPivot);
-  return { group, armPivot };
+  bodyPivot.add(torso, apron, strapL, strapR, head, beard, legL, legR, shorts, armPivot);
+  group.add(bodyPivot);
+
+  const shadow = new THREE.Mesh(geos.shadowPlane, mats.shadowMat);
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(0, 0.04, 0);
+  shadow.scale.set(2.3, 1.3, 1);
+  group.add(shadow);
+
+  return { group, bodyPivot, armPivot };
 }
 
 function buildKegMesh(assets) {
-  const { mats } = assets;
+  const { geos, mats } = assets;
   const group = new THREE.Group();
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.75, roughness: 0.28 });
   const bandMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.6 });
@@ -381,7 +453,12 @@ function buildKegMesh(assets) {
   stripe.rotation.z = Math.PI / 2;
   group.add(stripe);
 
-  return { group, disposables: [cyl.geometry, bodyMat, bandMat, goldMat] };
+  const shadow = new THREE.Mesh(geos.shadowPlane, mats.shadowMat);
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.scale.set(2.4, 1.2, 1);
+  group.add(shadow);
+
+  return { group, shadow, disposables: [cyl.geometry, bodyMat, bandMat, goldMat] };
 }
 
 function buildSideBuvetteMesh(assets, variant = 0) {
@@ -506,18 +583,23 @@ function createRuntime(apiUrl, escapeHtml) {
 
   const assets = createSharedAssets();
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x28566b);
-  scene.fog = new THREE.Fog(0x28566b, 65, 235);
+  const skyTex = createSkyTexture();
+  scene.background = skyTex;
+  scene.fog = new THREE.Fog(0x5288a1, 75, 250);
 
   const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 380);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.06;
   stage.appendChild(renderer.domElement);
 
-  const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x1e4d2b, 1.05);
-  const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
+  const hemi = new THREE.HemisphereLight(0xeef8ff, 0x1e4d2b, 1.15);
+  const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.5);
   dirLight.position.set(14, 28, 18);
-  scene.add(hemi, dirLight);
+  const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+  rimLight.position.set(-18, 14, -22);
+  scene.add(hemi, dirLight, rimLight);
 
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(1800, 150),
@@ -542,6 +624,20 @@ function createRuntime(apiUrl, escapeHtml) {
   touchLine.position.set(0, 0.03, 0);
   scene.add(touchLine);
 
+  // Horizon d'arbres/chapiteaux en InstancedMesh
+  const horizonCount = 70;
+  const horizonMesh = new THREE.InstancedMesh(assets.geos.horizonTree, assets.mats.horizonTree, horizonCount);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < horizonCount; i++) {
+    dummy.position.set(-80 + i * 16, 4.2, -48 - (i % 3) * 8);
+    const s = 0.8 + (i % 4) * 0.25;
+    dummy.scale.set(s, s, s);
+    dummy.updateMatrix();
+    horizonMesh.setMatrixAt(i, dummy.matrix);
+  }
+  horizonMesh.instanceMatrix.needsUpdate = true;
+  scene.add(horizonMesh);
+
   const thrower = buildThrowerMesh(assets);
   thrower.group.position.set(-2.2, 0, 0);
   scene.add(thrower.group);
@@ -549,6 +645,16 @@ function createRuntime(apiUrl, escapeHtml) {
   const kegBuilt = buildKegMesh(assets);
   const kegMesh = kegBuilt.group;
   scene.add(kegMesh);
+
+  // Pool recyclé de mousse derrière le fût
+  const foamPool = [];
+  for (let i = 0; i < 18; i++) {
+    const mesh = new THREE.Mesh(assets.geos.foamSphere, assets.mats.foamPool);
+    mesh.visible = false;
+    scene.add(mesh);
+    foamPool.push({ mesh, active: false, life: 0, maxLife: 0.45, vx: 0, vy: 0 });
+  }
+  let foamCursor = 0;
 
   const recordFlag = new THREE.Group();
   const recordPole = new THREE.Mesh(assets.geos.recordPole, assets.mats.recordPole);
@@ -573,7 +679,7 @@ function createRuntime(apiUrl, escapeHtml) {
     phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
     boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
     maxDistM: 0, bestDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
-    stopTimer: 0, impactKick: 0, throwAnim: 0, animClock: 0,
+    stopTimer: 0, impactKick: 0, throwAnim: 0, foamSpawnAcc: 0, animClock: 0,
     camPos: new THREE.Vector3(2.5, 6.8, 34), camLook: new THREE.Vector3(4.8, 3.4, 0),
     objects: [], sceneryChunks: [], crowd: [], runners: [], particles: [], waves: [],
     nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
@@ -617,17 +723,21 @@ function createRuntime(apiUrl, escapeHtml) {
     state.runners = [];
     state.particles = [];
     state.waves = [];
+    for (const f of foamPool) {
+      f.active = false;
+      f.mesh.visible = false;
+    }
   }
 
   function pruneBehind(minX) {
     while (state.sceneryChunks.length > 0 && state.sceneryChunks[0].x < minX) {
       const chunk = state.sceneryChunks.shift();
-      worldGroup.remove(chunk.group);
+      if (chunk && chunk.group) worldGroup.remove(chunk.group);
     }
-    state.crowd = state.crowd.filter((c) => c.mesh.position.x >= minX);
+    state.crowd = state.crowd.filter((c) => c && c.mesh && c.mesh.position && c.mesh.position.x >= minX);
     state.objects = state.objects.filter((obj) => {
-      if (obj.x < minX) {
-        worldGroup.remove(obj.mesh);
+      if (!obj || obj.x < minX) {
+        if (obj && obj.mesh) worldGroup.remove(obj.mesh);
         return false;
       }
       return true;
@@ -640,17 +750,24 @@ function createRuntime(apiUrl, escapeHtml) {
     recordFlag.position.set(x, 0, -3.5);
   }
 
-  function pickParticleMat(color) {
-    if (color === 0xf8fafc) return assets.mats.particleFoam;
-    if (color === 0x38bdf8) return assets.mats.particleBlue;
-    if (color === 0x65a30d) return assets.mats.particleGrass;
-    return assets.mats.particleGold;
+  function emitFoamTrail(x, y, vx, vy, boost = 1) {
+    const item = foamPool[foamCursor % foamPool.length];
+    foamCursor += 1;
+    item.active = true;
+    item.maxLife = 0.42 * boost;
+    item.life = item.maxLife;
+    item.vx = -vx * 0.14 + (Math.random() - 0.5) * 1.4;
+    item.vy = -vy * 0.08 + 0.8 + Math.random() * 1.2;
+    item.mesh.position.set(x - 0.7, y, (Math.random() - 0.5) * 0.6);
+    item.mesh.scale.setScalar(0.75 * boost);
+    item.mesh.visible = true;
   }
 
   function spawnBurst(x, y, color, count = 12) {
-    const mat = pickParticleMat(color);
+    const mat = new THREE.MeshBasicMaterial({ color });
     for (let i = 0; i < count; i++) {
-      const mesh = new THREE.Mesh(assets.geos.particle, mat);
+      const mesh = new THREE.Mesh(assets.geos.foamSphere, mat);
+      mesh.scale.setScalar(0.55);
       mesh.position.set(x, y, (Math.random() - 0.5) * 1.4);
       const a = Math.random() * Math.PI * 2;
       const spd = 2.5 + Math.random() * 7.5;
@@ -705,8 +822,12 @@ function createRuntime(apiUrl, escapeHtml) {
       while (state.nextMarkerM * (PX_PER_METER * 0.28) <= x + 11) {
         const mx = state.nextMarkerM * (PX_PER_METER * 0.28);
         const post = new THREE.Mesh(assets.geos.markerPost, assets.mats.recordPole);
-        post.position.set(mx, 1.1, -5.2);
-        chunk.add(post);
+        post.position.set(mx, 1.15, -5.2);
+        const tex = createMarkerTexture(state.nextMarkerM);
+        const boardMat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide });
+        const board = new THREE.Mesh(assets.geos.markerBoard, boardMat);
+        board.position.set(mx, 2.75, -5.2);
+        chunk.add(post, board);
         state.nextMarkerM += 50;
       }
 
@@ -801,15 +922,17 @@ function createRuntime(apiUrl, escapeHtml) {
       phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
       boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
       maxDistM: 0, bestDistM: savedBest, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
-      stopTimer: 0, impactKick: 0, throwAnim: 0, nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
+      stopTimer: 0, impactKick: 0, throwAnim: 0, foamSpawnAcc: 0, nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
     });
 
     thrower.group.visible = true;
     thrower.group.position.set(-2.2, 0, 0);
+    thrower.bodyPivot.rotation.z = 0;
     thrower.armPivot.rotation.z = 0.6;
     kegMesh.visible = true;
     kegMesh.position.set(state.x, state.y, 0);
     kegMesh.rotation.z = 0;
+    kegBuilt.shadow.position.set(0, -state.y + 0.04, 0);
 
     generateSceneryUpTo(180);
     initRunners();
@@ -876,8 +999,9 @@ function createRuntime(apiUrl, escapeHtml) {
       aimPoints.visible = false;
       primaryBtn.textContent = 'Coup de pression (mousse)';
       hintEl.textContent = 'En vol : Clic / Tap / Espace pour un coup de mousse';
-      spawnBurst(state.x, state.y, 0xfefce8, 16);
+      spawnBurst(state.x, state.y, 0xfefce8, 14);
       spawnWave(state.x, state.y, 0xfde047);
+      emitFoamTrail(state.x, state.y, state.vx, state.vy, 1.4);
       updateHud();
       return;
     }
@@ -886,8 +1010,9 @@ function createRuntime(apiUrl, escapeHtml) {
       state.vy = Math.max(state.vy, 2.5) + 8.5;
       state.vx *= 1.07;
       state.vRotZ -= 3.2;
-      spawnBurst(state.x, state.y, 0xf8fafc, 16);
+      spawnBurst(state.x, state.y, 0xf8fafc, 14);
       spawnWave(state.x, state.y, 0xf8fafc);
+      emitFoamTrail(state.x, state.y, state.vx, state.vy, 1.6);
       showToast('💨 Coup de mousse !');
       updateHud();
     }
@@ -901,11 +1026,13 @@ function createRuntime(apiUrl, escapeHtml) {
       if (state.angleDeg >= 72) { state.angleDeg = 72; state.angleDir = -1; }
       if (state.angleDeg <= 16) { state.angleDeg = 16; state.angleDir = 1; }
       thrower.armPivot.rotation.z = (state.angleDeg * Math.PI) / 180;
+      thrower.bodyPivot.rotation.z = -0.06;
       updateAimCurve();
     } else if (state.phase === 'power') {
       state.power += state.powerDir * 1.15 * dt;
       if (state.power >= 1) { state.power = 1; state.powerDir = -1; }
       if (state.power <= 0.1) { state.power = 0.1; state.powerDir = 1; }
+      thrower.bodyPivot.rotation.z = -state.power * 0.22;
       updateAimCurve();
     } else if (state.phase === 'flight') {
       state.vy -= GRAVITY * dt;
@@ -914,6 +1041,12 @@ function createRuntime(apiUrl, escapeHtml) {
       state.y += state.vy * dt;
       state.rotZ += state.vRotZ * dt;
 
+      state.foamSpawnAcc += dt;
+      if (state.foamSpawnAcc >= 0.08 && Math.hypot(state.vx, state.vy) > 6) {
+        state.foamSpawnAcc = 0;
+        emitFoamTrail(state.x, state.y, state.vx, state.vy, 1);
+      }
+
       const distM = Math.max(0, state.x / (PX_PER_METER * 0.28));
       if (distM > state.maxDistM) state.maxDistM = distM;
       generateSceneryUpTo(state.x + 160);
@@ -921,6 +1054,7 @@ function createRuntime(apiUrl, escapeHtml) {
       pruneBehind(state.x - 85);
 
       for (const obj of state.objects) {
+        if (!obj || !obj.mesh) continue;
         if (obj.cooldown > 0) obj.cooldown -= dt;
         if (obj.type === 'tonnelle') {
           if (obj.bounce > 0) {
@@ -935,7 +1069,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.combo = Math.min(5, state.combo + 1);
             obj.cooldown = 0.5;
             obj.bounce = 1;
-            spawnBurst(state.x, obj.y, 0xfde047, 14);
+            spawnBurst(state.x, obj.y, 0xfde047, 12);
             spawnWave(state.x, obj.y, 0xf5b700);
             showToast(`🎪 Tonnelle x${state.combo}`);
           }
@@ -951,7 +1085,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.pichets += 1;
             state.combo = Math.min(5, state.combo + 1);
             state.maxDistM += 25;
-            spawnBurst(obj.x, obj.y, 0xfde047, 16);
+            spawnBurst(obj.x, obj.y, 0xfde047, 14);
             spawnWave(obj.x, obj.y, 0xeab308);
             showToast(`🍺 Pichet x${state.combo}`);
           }
@@ -965,7 +1099,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.vx *= 1.12;
             state.currentsHit += 1;
             state.combo = Math.min(5, state.combo + 1);
-            spawnBurst(obj.x, obj.y, 0x38bdf8, 16);
+            spawnBurst(obj.x, obj.y, 0x38bdf8, 14);
             spawnWave(obj.x, obj.y, 0x38bdf8);
             showToast(`⚡ Courant x${state.combo}`);
           }
@@ -996,15 +1130,19 @@ function createRuntime(apiUrl, escapeHtml) {
 
     if (state.throwAnim > 0) {
       state.throwAnim = Math.max(0, state.throwAnim - dt * 2.8);
-      thrower.armPivot.rotation.z = (state.angleDeg * Math.PI) / 180 + (1 - state.throwAnim) * 0.9;
+      const t = 1 - state.throwAnim;
+      thrower.armPivot.rotation.z = (state.angleDeg * Math.PI) / 180 + t * 0.9;
+      thrower.bodyPivot.rotation.z = THREE.MathUtils.lerp(-0.22, 0.16, t);
     }
 
     for (const c of state.crowd) {
+      if (!c || !c.mesh || !c.mesh.position) continue;
       c.mesh.position.y = c.baseY + Math.max(0, Math.sin(state.animClock * 5 + c.phase)) * 0.25;
     }
 
     const chaseSpeed = state.phase === 'flight' ? Math.max(6, state.vx * 0.78) : 0;
     for (const r of state.runners) {
+      if (!r || !r.mesh || !r.legL || !r.legR) continue;
       const targetX = state.x + r.offsetX * r.speedFactor;
       if (state.phase === 'flight') {
         r.mesh.position.x += (targetX - r.mesh.position.x) * Math.min(1, dt * 2.5) + chaseSpeed * dt * 0.15;
@@ -1019,8 +1157,26 @@ function createRuntime(apiUrl, escapeHtml) {
       }
     }
 
+    for (const f of foamPool) {
+      if (!f.active) continue;
+      f.life -= dt;
+      f.vy -= GRAVITY * 0.25 * dt;
+      f.mesh.position.x += f.vx * dt;
+      f.mesh.position.y += f.vy * dt;
+      const ratio = Math.max(0, f.life / f.maxLife);
+      f.mesh.scale.setScalar(Math.max(0.05, ratio * 1.1));
+      if (f.life <= 0) {
+        f.active = false;
+        f.mesh.visible = false;
+      }
+    }
+
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
+      if (!p || !p.mesh) {
+        state.particles.splice(i, 1);
+        continue;
+      }
       p.life -= dt;
       p.vy -= GRAVITY * 0.6 * dt;
       p.mesh.position.x += p.vx * dt;
@@ -1034,6 +1190,10 @@ function createRuntime(apiUrl, escapeHtml) {
 
     for (let i = state.waves.length - 1; i >= 0; i--) {
       const w = state.waves[i];
+      if (!w || !w.mesh) {
+        state.waves.splice(i, 1);
+        continue;
+      }
       w.life -= dt;
       const scale = 1 + (0.35 - w.life) * 8;
       w.mesh.scale.set(scale, scale, 1);
@@ -1059,10 +1219,16 @@ function createRuntime(apiUrl, escapeHtml) {
 
     kegMesh.position.set(state.x, state.y, 0);
     kegMesh.rotation.z = state.rotZ;
+    const shadowScale = THREE.MathUtils.clamp(1 - state.y / 28, 0.25, 1);
+    kegBuilt.shadow.position.set(0, -state.y + 0.04, 0);
+    kegBuilt.shadow.rotation.z = -state.rotZ;
+    kegBuilt.shadow.scale.set(2.4 * shadowScale, 1.2 * shadowScale, 1);
+
     ground.position.x = state.x;
     trackBack.position.x = state.x;
     trackFront.position.x = state.x;
     touchLine.position.x = state.x;
+    horizonMesh.position.x = state.x * 0.85;
     dirLight.position.set(state.x + 14, 28, 18);
     dirLight.target.position.set(state.x, 0, 0);
     dirLight.target.updateMatrixWorld();
@@ -1108,11 +1274,15 @@ function createRuntime(apiUrl, escapeHtml) {
       rafId = null;
       return;
     }
-    if (!lastTime) lastTime = ts;
-    const dt = Math.min(0.05, (ts - lastTime) / 1000);
-    lastTime = ts;
-    updateGame(dt);
-    if (resizeRenderer()) renderer.render(scene, camera);
+    try {
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTime) / 1000));
+      lastTime = ts;
+      updateGame(dt);
+      if (resizeRenderer()) renderer.render(scene, camera);
+    } catch (err) {
+      console.error('[lancer-de-fut] loop error:', err);
+    }
     rafId = requestAnimationFrame(loop);
   }
 
@@ -1135,10 +1305,10 @@ function createRuntime(apiUrl, escapeHtml) {
     handlePrimaryAction();
   });
   stage.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
     lastPointerTs = performance.now();
     handlePrimaryAction();
-  }, { passive: false });
+  });
   stage.addEventListener('click', (e) => {
     if (performance.now() - lastPointerTs < 300) return;
     e.preventDefault();
@@ -1185,13 +1355,16 @@ function createRuntime(apiUrl, escapeHtml) {
   function open() {
     modal.classList.add('open');
     try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
+    window.removeEventListener('keydown', onKeyDown);
     window.addEventListener('keydown', onKeyDown);
-    requestAnimationFrame(() => {
-      resetGame();
-      fetchLeaderboard();
-      lastTime = 0;
-      if (!rafId) rafId = requestAnimationFrame(loop);
-    });
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTime = 0;
+    resetGame();
+    fetchLeaderboard();
+    rafId = requestAnimationFrame(loop);
   }
 
   function close() {
