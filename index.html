@@ -165,14 +165,8 @@
       gap: 7px;
     }
 
-    .nav-btn:last-child {
-      border-right: 0;
-    }
-
-    .nav-btn.active {
-      background: var(--pitch);
-      color: var(--pitch-ink);
-    }
+    .nav-btn:last-child { border-right: 0; }
+    .nav-btn.active { background: var(--pitch); color: var(--pitch-ink); }
 
     .secret-bar-wrap {
       display: none;
@@ -182,9 +176,7 @@
       padding: 0 16px;
     }
 
-    .secret-bar-wrap.unlocked {
-      display: block;
-    }
+    .secret-bar-wrap.unlocked { display: block; }
 
     main {
       flex: 1 0 auto;
@@ -208,9 +200,7 @@
       font-size: 0.82rem;
     }
 
-    .geo-banner.open {
-      display: flex;
-    }
+    .geo-banner.open { display: flex; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -256,20 +246,9 @@
       cursor: pointer;
     }
 
-    .type-pill-btn.active[data-type="buvette"] {
-      background: var(--pitch);
-      color: var(--pitch-ink);
-    }
-
-    .type-pill-btn.active[data-type="bar"] {
-      background: var(--wine);
-      color: #fff;
-    }
-
-    .type-pill-btn.active[data-type="all"] {
-      background: var(--ink);
-      color: #fff;
-    }
+    .type-pill-btn.active[data-type="buvette"] { background: var(--pitch); color: var(--pitch-ink); }
+    .type-pill-btn.active[data-type="bar"] { background: var(--wine); color: #fff; }
+    .type-pill-btn.active[data-type="all"] { background: var(--ink); color: #fff; }
 
     .search-box {
       flex: 1 1 240px;
@@ -283,9 +262,7 @@
       box-shadow: 2px 2px 0 var(--rule);
     }
 
-    .search-box::placeholder {
-      color: var(--ink-soft);
-    }
+    .search-box::placeholder { color: var(--ink-soft); }
 
     .controls-group {
       display: flex;
@@ -337,25 +314,10 @@
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .btn-sm {
-      padding: 5px 8px;
-      font-size: 0.7rem;
-    }
-
-    .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0 0 0 var(--rule);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-pitch {
-      background: var(--pitch);
-      color: var(--pitch-ink);
-    }
+    .btn-sm { padding: 5px 8px; font-size: 0.7rem; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--rule); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-pitch { background: var(--pitch); color: var(--pitch-ink); }
 
     .buvette-grid {
       display: grid;
@@ -378,14 +340,8 @@
       transition: box-shadow 0.2s ease, outline 0.2s ease;
     }
 
-    .buvette-card.is-bar-card {
-      border-top: 4px solid var(--wine);
-    }
-
-    .buvette-card.highlight-card {
-      outline: 3px solid var(--pitch);
-      box-shadow: 6px 6px 0 var(--pitch);
-    }
+    .buvette-card.is-bar-card { border-top: 4px solid var(--wine); }
+    .buvette-card.highlight-card { outline: 3px solid var(--pitch); box-shadow: 6px 6px 0 var(--pitch); }
 
     .card-body-scroll {
       flex: 1 1 auto;
@@ -415,19 +371,15 @@
       text-transform: uppercase;
     }
 
-    .buvette-city {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.76rem;
-      color: var(--ink-soft);
-      margin-top: 4px;
-    }
-
+    .buvette-city,
     .buvette-meta-date {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
       color: var(--ink-soft);
       margin-top: 3px;
     }
+
+    .buvette-city { font-size: 0.76rem; }
+    .buvette-meta-date { font-size: 0.7rem; }
 
     .bar-infos-box {
       background: var(--wine-soft);
@@ -439,10 +391,6 @@
       color: var(--ink);
     }
 
-    .bar-info-row {
-      line-height: 1.35;
-    }
-
     .bar-info-label {
       font-family: "IBM Plex Mono", monospace;
       font-size: 0.71rem;
@@ -451,10 +399,7 @@
       text-transform: uppercase;
     }
 
-    .score-block {
-      text-align: right;
-      flex-shrink: 0;
-    }
+    .score-block { text-align: right; flex-shrink: 0; }
 
     .score-45 {
       display: inline-block;
@@ -467,18 +412,8 @@
       padding: 2px 7px;
     }
 
-    .google-rating {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-    }
-
-    .rating-val {
-      font-family: "IBM Plex Mono", monospace;
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
+    .google-rating { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
+    .rating-val { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.82rem; }
 
     .stars-meter {
       --percent: 0%;
@@ -503,132 +438,28 @@
       border-bottom: 1px dashed var(--rule-light);
     }
 
-    .crit-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
+    .crit-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .crit-label { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .crit-val { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 0.77rem; }
 
-    .crit-label {
-      color: var(--ink-soft);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
+    .verdict { display: grid; gap: 5px; font-size: 0.82rem; }
+    .verdict-pos { border-left: 3px solid var(--pitch); padding-left: 8px; color: var(--ink); }
+    .verdict-neg { border-left: 3px solid var(--rust); padding-left: 8px; color: var(--ink-soft); }
 
-    .crit-val {
-      font-family: "IBM Plex Mono", monospace;
-      font-weight: 700;
-      font-size: 0.77rem;
-    }
+    .history-drawer { border: 1px solid var(--rule-light); background: var(--paper); padding: 6px 8px; font-size: 0.79rem; }
+    .history-drawer summary { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; cursor: pointer; color: var(--pitch); }
+    .history-list { margin-top: 7px; display: grid; gap: 7px; border-top: 1px dashed var(--rule-light); padding-top: 7px; }
+    .history-item { background: var(--card); border: 1px solid var(--rule-light); padding: 6px 8px; display: grid; gap: 3px; }
+    .history-item-head { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 0.71rem; font-weight: 700; }
+    .history-comment { font-size: 0.79rem; font-style: italic; }
+    .history-subnote { font-size: 0.75rem; color: var(--ink-soft); }
 
-    .verdict {
-      display: grid;
-      gap: 5px;
-      font-size: 0.82rem;
-    }
+    .card-actions { flex-shrink: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 4px; }
 
-    .verdict-pos {
-      border-left: 3px solid var(--pitch);
-      padding-left: 8px;
-      color: var(--ink);
-    }
-
-    .verdict-neg {
-      border-left: 3px solid var(--rust);
-      padding-left: 8px;
-      color: var(--ink-soft);
-    }
-
-    .history-drawer {
-      border: 1px solid var(--rule-light);
-      background: var(--paper);
-      padding: 6px 8px;
-      font-size: 0.79rem;
-    }
-
-    .history-drawer summary {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      cursor: pointer;
-      user-select: none;
-      color: var(--pitch);
-    }
-
-    .history-list {
-      margin-top: 7px;
-      display: grid;
-      gap: 7px;
-      border-top: 1px dashed var(--rule-light);
-      padding-top: 7px;
-    }
-
-    .history-item {
-      background: var(--card);
-      border: 1px solid var(--rule-light);
-      padding: 6px 8px;
-      display: grid;
-      gap: 3px;
-    }
-
-    .history-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.71rem;
-      font-weight: 700;
-    }
-
-    .history-comment {
-      font-size: 0.79rem;
-      color: var(--ink);
-      font-style: italic;
-    }
-
-    .history-subnote {
-      font-size: 0.75rem;
-      color: var(--ink-soft);
-    }
-
-    .card-actions {
-      flex-shrink: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      padding-top: 4px;
-    }
-
-    .map-panel {
-      background: var(--card);
-      border: 1.5px solid var(--rule);
-      box-shadow: 4px 4px 0 var(--rule);
-      padding: 12px;
-    }
-
-    .map-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .map-hint {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.76rem;
-      color: var(--ink-soft);
-    }
-
-    #map {
-      height: 460px;
-      width: 100%;
-      border: 1.5px solid var(--rule);
-      z-index: 1;
-    }
+    .map-panel { background: var(--card); border: 1.5px solid var(--rule); box-shadow: 4px 4px 0 var(--rule); padding: 12px; }
+    .map-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .map-hint { font-family: "IBM Plex Mono", monospace; font-size: 0.76rem; color: var(--ink-soft); }
+    #map { height: 460px; width: 100%; border: 1.5px solid var(--rule); z-index: 1; }
 
     .beer-badge {
       display: flex;
@@ -644,23 +475,10 @@
       transform: translate(-17px, -17px);
     }
 
-    .beer-badge.top-tier {
-      background: var(--amber-soft);
-      border-color: var(--rule);
-    }
+    .beer-badge.top-tier { background: var(--amber-soft); }
+    .beer-badge.is-bar-pin { background: var(--wine-soft); border-color: var(--wine); }
 
-    .beer-badge.is-bar-pin {
-      background: var(--wine-soft);
-      border-color: var(--wine);
-    }
-
-    .popup-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
+    .popup-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
     .popup-card-btn {
       display: inline-block;
       padding: 5px 8px;
@@ -675,10 +493,7 @@
       text-decoration: none;
     }
 
-    .popup-card-btn.secondary {
-      background: var(--card);
-      color: var(--ink);
-    }
+    .popup-card-btn.secondary { background: var(--card); color: var(--ink); }
 
     .empty-box {
       grid-column: 1 / -1;
@@ -690,60 +505,25 @@
       color: var(--ink-soft);
     }
 
-    footer {
-      border-top: 2px solid var(--rule);
-      background: var(--card);
-      padding: 12px 16px;
-    }
+    footer { border-top: 2px solid var(--rule); background: var(--card); padding: 12px 16px; }
+    .footer-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--ink-soft); }
+    .footer-left { display: flex; flex-direction: column; gap: 3px; }
+    .footer-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .footer-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--ink-soft);
-    }
-
-    .footer-left {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Accès secret Lancer de fût tout en bas */
-    .site-footer-secret {
-      display: flex;
-      justify-content: center;
-      padding: 20px 16px 26px;
-    }
-
+    .site-footer-secret { display: flex; justify-content: center; padding: 14px 16px 24px; }
     .secret-fut-link {
-      background: transparent;
-      border: none;
-      color: rgba(20, 23, 21, 0.16);
-      font-size: 22px;
-      line-height: 1;
+      background: var(--card);
+      border: 1.5px solid var(--rule);
+      box-shadow: 2px 2px 0 var(--rule);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
-      padding: 6px 14px;
-      transition: color 0.2s ease;
+      padding: 6px 12px;
     }
-
     .secret-fut-link:hover,
-    .secret-fut-link:focus-visible {
-      color: var(--pitch);
-    }
+    .secret-fut-link:focus-visible { background: var(--amber-soft); color: var(--pitch); }
 
     .modal-backdrop {
       position: fixed;
@@ -756,38 +536,24 @@
       padding: 14px;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     #infoModal { z-index: 2600; }
     #parodyAdModal { z-index: 2700; }
     #barWarningModal { z-index: 2800; }
     #secretGameModal { z-index: 3200; }
 
-    .info-modal-panel {
+    .info-modal-panel,
+    .modal-panel {
       width: 100%;
-      max-width: 440px;
       background: var(--card);
       border: 2px solid var(--rule);
       box-shadow: 6px 6px 0 var(--rule);
-      padding: 18px 16px;
-      text-align: center;
     }
 
-    .bar-warning-panel {
-      max-width: 430px;
-      border-top: 5px solid var(--wine);
-    }
-
-    .bar-warning-kicker {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--wine);
-      margin-bottom: 4px;
-    }
+    .info-modal-panel { max-width: 440px; padding: 18px 16px; text-align: center; }
+    .modal-panel { max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 16px; }
+    .bar-warning-panel { max-width: 430px; border-top: 5px solid var(--wine); }
+    .bar-warning-kicker { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--wine); margin-bottom: 4px; }
 
     .bar-warning-check {
       display: flex;
@@ -801,248 +567,63 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      user-select: none;
     }
 
-    .bar-warning-check input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--wine);
-      cursor: pointer;
-    }
+    .bar-warning-check input { width: 16px; height: 16px; accent-color: var(--wine); }
 
-    .parody-panel {
-      position: relative;
-      max-width: 440px;
-      border-top: 5px solid var(--rust);
-      text-align: center;
-    }
-
-    .parody-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .parody-badge {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--rust);
-      text-align: left;
-    }
+    .parody-panel { position: relative; max-width: 440px; border-top: 5px solid var(--rust); text-align: center; }
+    .parody-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .parody-badge { font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--rust); }
 
     .parody-media {
-      position: relative;
       margin: 10px 0 12px;
       border: 1.5px solid var(--rule);
       background: var(--amber-soft);
-      overflow: hidden;
       min-height: 130px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .parody-img {
-      display: block;
-      width: 100%;
-      max-height: 190px;
-      object-fit: cover;
-    }
-
-    .parody-fallback {
-      display: none;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      gap: 8px;
-      align-items: center;
-      padding: 18px 12px;
-    }
-
+    .parody-img { display: block; width: 100%; max-height: 190px; object-fit: cover; }
+    .parody-fallback { display: none; font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; font-weight: 700; padding: 18px 12px; }
     .parody-media.is-fallback .parody-img { display: none; }
     .parody-media.is-fallback .parody-fallback { display: flex; }
 
-    .parody-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .parody-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+    .parody-mute-row { border-top: 1px dashed var(--rule-light); padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--ink-soft); }
 
-    .parody-mute-row {
-      border-top: 1px dashed var(--rule-light);
-      padding-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.68rem;
-      color: var(--ink-soft);
-    }
-
-    .info-modal-title {
-      margin: 0 0 8px;
-      font-family: "Barlow Condensed", sans-serif;
-      font-weight: 800;
-      font-size: 1.5rem;
-      text-transform: uppercase;
-      color: var(--rust);
-    }
-
+    .info-modal-title { margin: 0 0 8px; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: var(--rust); }
     .info-modal-title.is-success { color: var(--pitch); }
+    .info-modal-text { margin: 0 0 16px; font-size: 0.88rem; white-space: pre-line; text-align: left; }
+    .legal-list { text-align: left; font-size: 0.85rem; display: grid; gap: 10px; margin-bottom: 14px; }
 
-    .info-modal-text {
-      margin: 0 0 16px;
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--ink);
-      white-space: pre-line;
-      text-align: left;
-    }
-
-    .legal-list {
-      text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      color: var(--ink);
-      display: grid;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 2px solid var(--rule);
-      box-shadow: 6px 6px 0 var(--rule);
-      padding: 16px;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1.5px solid var(--rule);
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-family: "Barlow Condensed", sans-serif;
-      font-weight: 800;
-      font-size: 1.4rem;
-      text-transform: uppercase;
-    }
-
-    .modal-sub {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--pitch);
-      margin-top: 2px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding-bottom: 10px; border-bottom: 1.5px solid var(--rule); margin-bottom: 12px; }
+    .modal-title { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.4rem; text-transform: uppercase; }
+    .modal-sub { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; color: var(--pitch); margin-top: 2px; }
 
     .new-buvette-fields,
-    .bar-extra-fields {
-      display: none;
-      padding: 10px;
-      margin-bottom: 12px;
-      background: var(--paper);
-      border: 1.5px solid var(--rule);
-    }
-
+    .bar-extra-fields { display: none; padding: 10px; margin-bottom: 12px; background: var(--paper); border: 1.5px solid var(--rule); }
     .new-buvette-fields.open,
     .bar-extra-fields.open { display: block; }
+    .bar-extra-fields { background: var(--wine-soft); border-color: var(--wine); }
 
-    .bar-extra-fields {
-      background: var(--wine-soft);
-      border-color: var(--wine);
-    }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 520px) { .form-grid-2 { grid-template-columns: 1fr; } }
 
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .form-grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .field-box {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
-
+    .field-box { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .field-box:last-child { margin-bottom: 0; }
+    .field-label { font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+    .field-input, .field-select, .field-textarea { width: 100%; font-family: "Inter", system-ui, sans-serif; font-size: 0.85rem; padding: 7px 9px; border: 1.5px solid var(--rule); background: #fff; color: var(--ink); }
+    .field-textarea { min-height: 64px; resize: vertical; }
 
-    .field-label {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
+    .modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 10px; border-top: 1px dashed var(--rule-light); }
+    .live-total { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; font-weight: 700; background: var(--amber-soft); border: 1.5px solid var(--rule); padding: 5px 9px; }
+    .modal-feedback { margin-top: 8px; font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: var(--rust); }
 
-    .field-input,
-    .field-select,
-    .field-textarea {
-      width: 100%;
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 0.85rem;
-      padding: 7px 9px;
-      border: 1.5px solid var(--rule);
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .field-textarea {
-      min-height: 64px;
-      resize: vertical;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 10px;
-      border-top: 1px dashed var(--rule-light);
-    }
-
-    .live-total {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      background: var(--amber-soft);
-      border: 1.5px solid var(--rule);
-      padding: 5px 9px;
-    }
-
-    .modal-feedback {
-      margin-top: 8px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.75rem;
-      color: var(--rust);
-    }
-
-    /* Styles modale Lancer de fût (accordés à la charte FC Buvette) */
+    /* Conteneur modale monté par lancer-de-fut.js */
     .fut-modal-card {
-      width: min(760px, 100%);
+      width: min(820px, 100%);
       max-height: 92dvh;
       overflow-y: auto;
       background: var(--card);
@@ -1051,195 +632,13 @@
       box-shadow: 6px 6px 0 var(--rule);
       padding: 14px;
     }
-
-    .fut-hud {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .fut-stat {
-      background: var(--paper);
-      border: 1.5px solid var(--rule);
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .fut-stat span {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .fut-stat strong {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.9rem;
-    }
-
-    .fut-stage-wrap {
-      position: relative;
-      border: 2px solid var(--rule);
-      background: #0f202e;
-      overflow: hidden;
-    }
-
-    #futCanvas {
-      display: block;
-      width: 100%;
-      height: 300px;
-      touch-action: none;
-      cursor: pointer;
-    }
-
-    .fut-hint {
-      position: absolute;
-      left: 10px;
-      bottom: 10px;
-      background: rgba(20, 23, 21, 0.85);
-      color: #ffe082;
-      border: 1px solid rgba(255, 224, 130, 0.45);
-      padding: 4px 10px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.72rem;
-      pointer-events: none;
-    }
-
-    .fut-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .fut-finish {
-      margin-top: 12px;
-      background: var(--amber-soft);
-      border: 1.5px solid var(--rule);
-      padding: 12px;
-    }
-
-    .fut-finish.hidden { display: none; }
-
-    .fut-finish-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .fut-grade {
-      font-family: "Barlow Condensed", sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
-      text-transform: uppercase;
-      color: var(--pitch);
-    }
-
-    .fut-breakdown {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.74rem;
-      color: var(--ink-soft);
-    }
-
-    .fut-final-score {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .fut-form {
-      display: flex;
-      gap: 8px;
-    }
-
-    .fut-form input {
-      flex: 1;
-      min-width: 0;
-      font-family: "Inter", system-ui, sans-serif;
-      font-size: 0.88rem;
-      padding: 8px 10px;
-      border: 1.5px solid var(--rule);
-      background: #fff;
-      color: var(--ink);
-    }
-
-    .fut-status {
-      margin-top: 6px;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.74rem;
-      color: var(--ink);
-      min-height: 16px;
-    }
-
-    .fut-board-wrap { margin-top: 12px; }
-
-    .fut-board-title {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: 6px;
-    }
-
-    .fut-table-scroll {
-      overflow-x: auto;
-      border: 1.5px solid var(--rule);
-      background: #fff;
-    }
-
-    .fut-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    .fut-table th,
-    .fut-table td {
-      padding: 6px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--rule-light);
-    }
-
-    .fut-table th {
-      background: var(--paper);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-    }
-
-    .fut-table tr.is-player {
-      background: var(--amber-soft);
-      font-weight: 700;
-    }
-
-    .fut-empty {
-      text-align: center !important;
-      color: var(--ink-soft);
-      font-family: "IBM Plex Mono", monospace;
-    }
-
-    @media (max-width: 560px) {
-      .fut-hud { grid-template-columns: repeat(2, 1fr); }
-      .fut-form { flex-direction: column; }
-    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
       <div class="brand-group" id="brandSecretTrigger" title="FC Buvette">
-        <img
-          src="logo.png"
-          alt="Logo FC Buvette"
-          class="brand-logo"
-          onerror="this.style.display='none'"
-        />
+        <img src="logo.png" alt="Logo FC Buvette" class="brand-logo" onerror="this.style.display='none'" />
         <div>
           <div class="brand-title" id="brandTitleText">FC Buvette</div>
           <div class="brand-sub" id="brandSubText">La Formation Continue Buvette est là pour vous guider</div>
@@ -1247,16 +646,7 @@
       </div>
 
       <div class="header-meta">
-        <a
-          id="headerInstaLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-link insta-btn"
-          style="display: none;"
-        >
-          📸 Instagram
-        </a>
+        <a id="headerInstaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-link insta-btn" style="display: none;">📸 Instagram</a>
         <button type="button" class="btn btn-pitch" id="newBuvetteBtn">+ Nouvelle buvette</button>
         <div class="counter-pill" id="countLabel">...</div>
       </div>
@@ -1264,14 +654,8 @@
 
     <nav aria-label="Navigation principale">
       <div class="nav-inner">
-        <button class="nav-btn active" data-view="home">
-          <span>🍺</span>
-          <span>Accueil</span>
-        </button>
-        <button class="nav-btn" data-view="map">
-          <span>📍</span>
-          <span>Carte</span>
-        </button>
+        <button class="nav-btn active" data-view="home"><span>🍺</span><span>Accueil</span></button>
+        <button class="nav-btn" data-view="map"><span>📍</span><span>Carte</span></button>
       </div>
     </nav>
   </header>
@@ -1298,13 +682,7 @@
       </div>
 
       <div class="filter-bar">
-        <input
-          type="search"
-          id="searchInput"
-          class="search-box"
-          placeholder="Rechercher par nom, ville ou code postal..."
-          aria-label="Rechercher par nom, ville ou code postal"
-        />
+        <input type="search" id="searchInput" class="search-box" placeholder="Rechercher par nom, ville ou code postal..." aria-label="Rechercher par nom, ville ou code postal" />
         <div class="controls-group">
           <label for="sortSelect" class="sort-label">Trier :</label>
           <select id="sortSelect" class="sort-select">
@@ -1342,121 +720,30 @@
       </div>
       <div class="footer-actions">
         <button type="button" class="btn btn-sm" id="legalBtn">Mentions &amp; droits</button>
-        <a
-          id="footerInstaLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-link insta-btn"
-          style="display: none;"
-        >
-          📸 Suivre FC Buvette sur Instagram
-        </a>
+        <a id="footerInstaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-link insta-btn" style="display: none;">📸 Suivre FC Buvette sur Instagram</a>
       </div>
     </div>
   </footer>
 
-  <!-- Accès caché tout en bas de page -->
   <div class="site-footer-secret">
-    <button
-      type="button"
-      id="secretFutTrigger"
-      class="secret-fut-link"
-      aria-label="Accès réservé"
-      title="Lancer de fût"
-    >Lancer de fût</button>
+    <button type="button" id="secretFutTrigger" class="secret-fut-link" aria-label="Ouvrir le mini-jeu Lancer de fût">
+      🛢️ Lancer de fût
+    </button>
   </div>
 
-  <!-- Modale Lancer de fût -->
-  <div id="secretGameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="futModalTitle">
-    <div class="fut-modal-card">
-      <div class="modal-head">
-        <div>
-          <div class="bar-warning-kicker">Feuille de match secrète · 1 lancer</div>
-          <h3 id="futModalTitle" class="modal-title">Lancer de fût</h3>
-        </div>
-        <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
-      </div>
-
-      <div class="fut-hud">
-        <div class="fut-stat"><span>Distance</span><strong id="futHudDist">0 m</strong></div>
-        <div class="fut-stat"><span>Score</span><strong id="futHudScore">0</strong></div>
-        <div class="fut-stat"><span>Pression</span><strong id="futHudBoost">3/3</strong></div>
-        <div class="fut-stat"><span>Phase</span><strong id="futHudPhase">Angle</strong></div>
-      </div>
-
-      <div class="fut-stage-wrap">
-        <canvas id="futCanvas"></canvas>
-        <div id="futActionHint" class="fut-hint">Tape / Clique pour fixer l’angle</div>
-      </div>
-
-      <div class="fut-controls">
-        <button type="button" id="futPrimaryBtn" class="btn btn-pitch">Fixer l’angle</button>
-        <button type="button" id="futResetBtn" class="btn">Nouvelle partie</button>
-        <button type="button" id="futRefreshTopBtn" class="btn">Voir le Top</button>
-      </div>
-
-      <div id="futFinishPanel" class="fut-finish hidden">
-        <div class="fut-finish-summary">
-          <div>
-            <div class="fut-grade" id="futGradeLabel">Demi tiède</div>
-            <div class="fut-breakdown" id="futBreakdownLabel">0 m · 0 pichets · 0 tonnelles</div>
-          </div>
-          <div class="fut-final-score" id="futFinalScore">0 pts</div>
-        </div>
-
-        <form id="futScoreForm" class="fut-form">
-          <input
-            type="text"
-            id="futPseudoInput"
-            maxlength="18"
-            placeholder="Ton pseudo (ex. Dédé 85)"
-            autocomplete="nickname"
-          />
-          <button type="submit" id="futSubmitBtn" class="btn btn-pitch">Envoyer au Top</button>
-        </form>
-        <div id="futScoreStatus" class="fut-status"></div>
-      </div>
-
-      <div class="fut-board-wrap">
-        <div class="fut-board-title">Top 10 — Tableau d’honneur du comptoir</div>
-        <div class="fut-table-scroll">
-          <table class="fut-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Pseudo</th>
-                <th>Score</th>
-                <th>Dist.</th>
-                <th>Grade</th>
-              </tr>
-            </thead>
-            <tbody id="futLeaderboardBody">
-              <tr><td colspan="5" class="fut-empty">Chargement…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modale Fausse pub parodique -->
+  <!-- Modales existantes -->
   <div id="parodyAdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parodyAdTitle">
     <div class="info-modal-panel parody-panel">
       <div class="parody-top-bar">
         <span id="parodyAdBadge" class="parody-badge">🚨 Flash mercato · Parodie</span>
         <button type="button" class="btn btn-sm" id="closeParodyAdXBtn" aria-label="Fermer">✕</button>
       </div>
-      <h3 id="parodyAdTitle" class="info-modal-title" style="color: var(--ink);">
-        Les buvettes les plus chaudes de ta zone
-      </h3>
+      <h3 id="parodyAdTitle" class="info-modal-title" style="color: var(--ink);">Les buvettes les plus chaudes de ta zone</h3>
       <div id="parodyAdMedia" class="parody-media is-fallback">
         <img id="parodyAdImg" src="" alt="Visuel parodique FC Buvette" class="parody-img" loading="lazy" />
         <div id="parodyAdFallback" class="parody-fallback">🔥🍺🌭 VISUEL MERCATO À AJOUTER</div>
       </div>
-      <p id="parodyAdText" class="info-modal-text" style="text-align: center;">
-        Des pichets frais, des merguez qui crépitent et un arbitre compréhensif avant le coup de sifflet final.
-      </p>
+      <p id="parodyAdText" class="info-modal-text" style="text-align: center;">Des pichets frais, des merguez qui crépitent et un arbitre compréhensif avant le coup de sifflet final.</p>
       <div class="parody-actions">
         <button type="button" class="btn btn-pitch" id="parodyAdCtaBtn">Voir le top /45</button>
         <button type="button" class="btn" id="closeParodyAdBtn">Fermer</button>
@@ -1468,14 +755,11 @@
     </div>
   </div>
 
-  <!-- Modale Warning déverrouillage partie Bar -->
   <div id="barWarningModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="barWarningTitle">
     <div class="info-modal-panel bar-warning-panel">
       <div class="bar-warning-kicker">⚠️ Alerte comptoir · Zone non réglementée</div>
       <h3 id="barWarningTitle" class="info-modal-title">Tu arrives du côté obscur</h3>
-      <p class="info-modal-text" style="text-align: center;">
-        Ici, les taverniers sont là pour se faire de la maille sur ton dos : pintes au prix d'un abonnement fibre, happy hours incertains et un vigile qui vérifie si t'as pas l'air trop content.
-      </p>
+      <p class="info-modal-text" style="text-align: center;">Ici, les taverniers sont là pour se faire de la maille sur ton dos : pintes au prix d'un abonnement fibre, happy hours incertains et un vigile qui vérifie si t'as pas l'air trop content.</p>
       <label class="bar-warning-check">
         <input type="checkbox" id="barWarningCheckbox" />
         <span>J’accepte les risques</span>
@@ -1487,7 +771,6 @@
     </div>
   </div>
 
-  <!-- Modale Mentions légales -->
   <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -1498,10 +781,10 @@
         <button type="button" class="btn" id="closeLegalModalBtn">✕</button>
       </div>
       <div class="legal-list">
-        <div><strong>Droit d’auteur :</strong> le code, la mise en page, les textes et visuels originaux de FC Buvette sont protégés par le droit d’auteur (© 2025–2027). Toute reproduction ou réutilisation non autorisée est interdite.</div>
-        <div><strong>Marque &amp; logo :</strong> la mention © ne remplace pas un dépôt de marque (ex. INPI en France) pour interdire l’usage commercial du nom ou du logo par des tiers.</div>
-        <div><strong>Contributions &amp; modération :</strong> les propositions, notes et commentaires restent soumis à validation avant publication. N’ajoutez pas de données personnelles sensibles.</div>
-        <div><strong>Géolocalisation :</strong> la position GPS sert uniquement à vérifier votre proximité lors d’une notation ou d’un ajout, et n’est pas affichée publiquement à l’identique.</div>
+        <div><strong>Droit d’auteur :</strong> le code, la mise en page, les textes et visuels originaux de FC Buvette sont protégés par le droit d’auteur (© 2025–2027).</div>
+        <div><strong>Marque &amp; logo :</strong> la mention © ne remplace pas un dépôt de marque.</div>
+        <div><strong>Contributions &amp; modération :</strong> les propositions, notes et commentaires restent soumis à validation avant publication.</div>
+        <div><strong>Géolocalisation :</strong> la position GPS sert uniquement à vérifier votre proximité lors d’une notation ou d’un ajout.</div>
         <div><strong>Cartographie :</strong> tuiles Leaflet / OpenStreetMap France.</div>
       </div>
       <div class="modal-footer">
@@ -1511,18 +794,14 @@
     </div>
   </div>
 
-  <!-- Pop-up centrée d'information -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="info-modal-panel">
       <h3 id="infoModalTitle" class="info-modal-title">Action indisponible</h3>
-      <p id="infoModalText" class="info-modal-text">
-        Pour noter ou ajouter un lieu, activez la localisation de votre appareil et placez-vous à moins de 100 m.
-      </p>
+      <p id="infoModalText" class="info-modal-text">Pour noter ou ajouter un lieu, activez la localisation de votre appareil et placez-vous à moins de 100 m.</p>
       <button type="button" class="btn btn-pitch" id="closeInfoModalBtn">Compris</button>
     </div>
   </div>
 
-  <!-- Modale mini-formulaire -->
   <div id="rateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -1542,39 +821,18 @@
               <option value="bar">🍷 Bar</option>
             </select>
           </div>
-          <div class="field-box">
-            <label class="field-label" for="new_nom" id="newNomLabel">Nom de la buvette / du stade *</label>
-            <input type="text" id="new_nom" class="field-input" maxlength="140" placeholder="Ex. Buvette du Stade Municipal" />
-          </div>
+          <div class="field-box"><label class="field-label" for="new_nom" id="newNomLabel">Nom de la buvette / du stade *</label><input type="text" id="new_nom" class="field-input" maxlength="140" /></div>
           <div class="form-grid-2">
-            <div class="field-box">
-              <label class="field-label" for="new_ville">Ville *</label>
-              <input type="text" id="new_ville" class="field-input" maxlength="100" placeholder="Ex. Benet" />
-            </div>
-            <div class="field-box">
-              <label class="field-label" for="new_code_postal">Code postal</label>
-              <input type="text" id="new_code_postal" class="field-input" maxlength="15" placeholder="Ex. 85490" />
-            </div>
+            <div class="field-box"><label class="field-label" for="new_ville">Ville *</label><input type="text" id="new_ville" class="field-input" maxlength="100" /></div>
+            <div class="field-box"><label class="field-label" for="new_code_postal">Code postal</label><input type="text" id="new_code_postal" class="field-input" maxlength="15" /></div>
           </div>
-          <div class="field-box">
-            <label class="field-label" for="new_adresse">Adresse / repère</label>
-            <input type="text" id="new_adresse" class="field-input" maxlength="250" placeholder="Ex. Rue du Stade" />
-          </div>
+          <div class="field-box"><label class="field-label" for="new_adresse">Adresse / repère</label><input type="text" id="new_adresse" class="field-input" maxlength="250" /></div>
         </div>
 
         <div id="barExtraFields" class="bar-extra-fields">
-          <div class="field-box">
-            <label class="field-label" for="bar_horaires">🕒 Horaires d'ouverture</label>
-            <input type="text" id="bar_horaires" class="field-input" maxlength="220" placeholder="Ex. Mar-Sam 17h-01h · Dim 11h-20h" />
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="bar_happy_hour">🍻 Horaires Happy Hour</label>
-            <input type="text" id="bar_happy_hour" class="field-input" maxlength="220" placeholder="Ex. 18h-20h (Pinte 4,50 €)" />
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="bar_prix_consos">💶 Prix de quelques consos</label>
-            <textarea id="bar_prix_consos" class="field-textarea" maxlength="400" placeholder="Ex. Demi 3 € · Pinte 5,50 € · Verre de vin 3,50 € · Soft 2,50 €"></textarea>
-          </div>
+          <div class="field-box"><label class="field-label" for="bar_horaires">🕒 Horaires d'ouverture</label><input type="text" id="bar_horaires" class="field-input" maxlength="220" /></div>
+          <div class="field-box"><label class="field-label" for="bar_happy_hour">🍻 Horaires Happy Hour</label><input type="text" id="bar_happy_hour" class="field-input" maxlength="220" /></div>
+          <div class="field-box"><label class="field-label" for="bar_prix_consos">💶 Prix de quelques consos</label><textarea id="bar_prix_consos" class="field-textarea" maxlength="400"></textarea></div>
         </div>
 
         <div class="form-grid-2">
@@ -1589,9 +847,9 @@
           <div class="field-box"><label class="field-label" for="crit_praticite_pmr">Praticité PMR (0 à 5)</label><select id="crit_praticite_pmr" class="field-select crit-input" data-crit="praticite_pmr"></select></div>
         </div>
 
-        <div class="field-box"><label class="field-label" for="point_positif">Point positif</label><input type="text" id="point_positif" class="field-input" maxlength="300" placeholder="Ex. Service rapide à la mi-temps" /></div>
-        <div class="field-box"><label class="field-label" for="point_negatif">Point négatif</label><input type="text" id="point_negatif" class="field-input" maxlength="300" placeholder="Ex. File d'attente avant le coup d'envoi" /></div>
-        <div class="field-box"><label class="field-label" for="commentaire">Commentaire / anecdote</label><textarea id="commentaire" class="field-textarea" maxlength="800" placeholder="Votre retour sur le passage du jour..."></textarea></div>
+        <div class="field-box"><label class="field-label" for="point_positif">Point positif</label><input type="text" id="point_positif" class="field-input" maxlength="300" /></div>
+        <div class="field-box"><label class="field-label" for="point_negatif">Point négatif</label><input type="text" id="point_negatif" class="field-input" maxlength="300" /></div>
+        <div class="field-box"><label class="field-label" for="commentaire">Commentaire / anecdote</label><textarea id="commentaire" class="field-textarea" maxlength="800"></textarea></div>
 
         <div class="modal-footer">
           <div id="liveTotalBadge" class="live-total">Total : 32/45</div>
@@ -1608,6 +866,7 @@
     const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/';
     const MAX_DISTANCE_METERS = 200;
     const ENABLE_PARODY_ADS = false;
+    const FUT_SCRIPT_VERSION = '1.0.0';
 
     const RATE_UNAVAILABLE_MSG = 'Pour noter ce lieu, activez la localisation de votre appareil et placez-vous à moins de 100 m.';
     const NEW_BUVETTE_GEO_REQUIRED_MSG = 'Pour ajouter un nouveau lieu, activez la localisation de votre appareil afin d’enregistrer sa position GPS sur place.';
@@ -1618,32 +877,19 @@
 
     function getBrowserGeoGuide() {
       const ua = navigator.userAgent || '';
-      const isIOS = /iPad|iPhone|iPod/.test(ua);
-      const isInApp = /Instagram|FBAN|FBAV|Line|TikTok/i.test(ua);
-      if (isInApp) return 'Vous êtes dans un navigateur intégré (ex. Instagram). Ouvrez le lien dans Safari ou Chrome, puis autorisez la position.';
-      if (isIOS) return 'Sur iPhone/iPad : touchez aA (ou l’icône à gauche de l’URL) > Réglages du site web > Position > Autoriser, puis rechargez.';
-      if (/Android/i.test(ua)) return 'Sur Android : touchez le cadenas/réglages à gauche de l’URL > Autorisations > Position > Autoriser, puis rechargez.';
+      if (/Instagram|FBAN|FBAV|Line|TikTok/i.test(ua)) return 'Ouvrez le lien dans Safari ou Chrome, puis autorisez la position.';
+      if (/iPad|iPhone|iPod/.test(ua)) return 'Sur iPhone/iPad : touchez aA > Réglages du site web > Position > Autoriser, puis rechargez.';
+      if (/Android/i.test(ua)) return 'Sur Android : touchez le cadenas/réglages > Autorisations > Position > Autoriser, puis rechargez.';
       return 'Vérifiez l’icône de sécurité à gauche de l’URL et autorisez la position pour ce site, puis rechargez.';
     }
 
     function buildGeoModalMessage(err, fallbackMsg) {
-      const base = err && err.message === 'UNSUPPORTED' ? GEO_UNAVAILABLE_MSG : getGeoErrorMessage(err, fallbackMsg);
-      const guide = (!err || err.code === 1 || err.message === 'UNSUPPORTED') ? `\n\n${getBrowserGeoGuide()}` : '';
-      return base + guide;
+      const base = err && err.message === 'UNSUPPORTED' ? GEO_UNAVAILABLE_MSG : (err && err.code === 1 ? GEO_DENIED_MSG : (err && err.code === 3 ? GEO_TIMEOUT_MSG : fallbackMsg));
+      return (!err || err.code === 1 || err.message === 'UNSUPPORTED') ? `${base}\n\n${getBrowserGeoGuide()}` : base;
     }
 
     function getRateTooFarMessage(distanceM, nom) {
-      const rounded = Math.round(distanceM);
-      const label = nom ? ` de « ${nom} »` : '';
-      return `Vous êtes trop loin${label} (${rounded} m). Il faut être à moins de ${MAX_DISTANCE_METERS} m pour noter.`;
-    }
-
-    function getGeoErrorMessage(err, fallbackMsg) {
-      if (!err || typeof err.code !== 'number') return fallbackMsg;
-      if (err.code === 1) return GEO_DENIED_MSG;
-      if (err.code === 2) return GEO_UNAVAILABLE_MSG;
-      if (err.code === 3) return GEO_TIMEOUT_MSG;
-      return fallbackMsg;
+      return `Vous êtes trop loin${nom ? ` de « ${nom} »` : ''} (${Math.round(distanceM)} m). Il faut être à moins de ${MAX_DISTANCE_METERS} m pour noter.`;
     }
 
     const CRITERIA = [
@@ -1658,56 +904,34 @@
       { key: 'praticite_pmr', label: 'PMR', type: 'scale' }
     ];
 
-    let buvettes = [];
-    let currentSort = 'date-desc';
-    let searchQuery = '';
-    let activeTypeFilter = 'buvette';
-    let secretUnlocked = false;
-    let pendingBarUnlockType = 'bar';
-    let formMode = 'existing';
-    let activeRatingBuvette = null;
-    let activeRatingDistance = null;
-    let capturedCoords = null;
-    let mapInstance = null;
-    let markersLayer = null;
-    let userMarker = null;
-    let hasFittedOnce = false;
-    let activeParodyAction = null;
+    let buvettes = [], currentSort = 'date-desc', searchQuery = '', activeTypeFilter = 'buvette';
+    let secretUnlocked = false, pendingBarUnlockType = 'bar', formMode = 'existing';
+    let activeRatingBuvette = null, activeRatingDistance = null, capturedCoords = null;
+    let mapInstance = null, markersLayer = null, userMarker = null, hasFittedOnce = false, activeParodyAction = null;
+    let futModulePromise = null;
 
-    function normalizePlaceType(raw) {
-      const val = String(raw || '').trim().toLowerCase();
-      return val === 'bar' || val === 'bars' ? 'bar' : 'buvette';
-    }
-
-    function isBarModeActive() {
-      return Boolean(secretUnlocked) && (activeTypeFilter === 'bar' || activeTypeFilter === 'all');
-    }
+    function normalizePlaceType(raw) { const v = String(raw || '').trim().toLowerCase(); return v === 'bar' || v === 'bars' ? 'bar' : 'buvette'; }
+    function isBarModeActive() { return Boolean(secretUnlocked) && (activeTypeFilter === 'bar' || activeTypeFilter === 'all'); }
 
     function unlockSecretModes(initialType = null) {
       secretUnlocked = true;
       try { sessionStorage.setItem('fcb_bars_unlocked', '1'); } catch (_) {}
       document.getElementById('secretBarWrap').classList.add('unlocked');
       document.getElementById('newTypeRow').style.display = 'flex';
-      if (initialType && ['buvette', 'bar', 'all'].includes(initialType)) {
-        setTypeFilter(initialType);
-      } else {
-        syncBeerSortOption();
-      }
+      if (initialType && ['buvette', 'bar', 'all'].includes(initialType)) setTypeFilter(initialType);
+      else syncBeerSortOption();
     }
 
     function requestBarModeUnlock(targetType = 'bar') {
       if (secretUnlocked) { setTypeFilter(targetType); return; }
       pendingBarUnlockType = ['bar', 'all'].includes(targetType) ? targetType : 'bar';
-      const modal = document.getElementById('barWarningModal');
       document.getElementById('barWarningCheckbox').checked = false;
       document.getElementById('barWarningProceedBtn').disabled = true;
-      modal.classList.add('open');
+      document.getElementById('barWarningModal').classList.add('open');
     }
 
     function cancelBarModeUnlock() {
       document.getElementById('barWarningModal').classList.remove('open');
-      document.getElementById('barWarningCheckbox').checked = false;
-      document.getElementById('barWarningProceedBtn').disabled = true;
       setTypeFilter('buvette');
     }
 
@@ -1716,10 +940,7 @@
       const showBeerSort = activeTypeFilter === 'bar';
       let opt = select.querySelector('option[value="beer-asc"]');
       if (showBeerSort && !opt) {
-        opt = document.createElement('option');
-        opt.value = 'beer-asc';
-        opt.textContent = 'Bière la moins chère (€ ↑)';
-        select.appendChild(opt);
+        opt = document.createElement('option'); opt.value = 'beer-asc'; opt.textContent = 'Bière la moins chère (€ ↑)'; select.appendChild(opt);
       } else if (!showBeerSort && opt) {
         opt.remove();
         if (currentSort === 'beer-asc') { currentSort = 'date-desc'; select.value = 'date-desc'; }
@@ -1728,69 +949,26 @@
 
     function extractBeerPriceEur(b) {
       if (normalizePlaceType(b.type) !== 'bar') return null;
-      if (b.prix_biere_eur !== undefined && b.prix_biere_eur !== null && b.prix_biere_eur !== '') {
-        const direct = Number(String(b.prix_biere_eur).replace(',', '.'));
-        if (Number.isFinite(direct) && direct > 0) return direct;
-      }
       const raw = String(b.prix_consos || '');
-      if (!raw.trim()) return null;
-      const targeted = raw.match(/(?:pinte|bi[eè]re|demi)[^0-9]{0,14}(\d+(?:[.,]\d{1,2})?)\s*€?/i);
-      const match = targeted || raw.match(/(\d+(?:[.,]\d{1,2})?)\s*€/);
-      if (!match) return null;
-      const price = Number(match[1].replace(',', '.'));
-      return Number.isFinite(price) && price > 0 ? price : null;
+      const m = raw.match(/(?:pinte|bi[eè]re|demi)[^0-9]{0,14}(\d+(?:[.,]\d{1,2})?)\s*€?/i) || raw.match(/(\d+(?:[.,]\d{1,2})?)\s*€/);
+      const p = m ? Number(m[1].replace(',', '.')) : NaN;
+      return Number.isFinite(p) && p > 0 ? p : null;
     }
 
     function setTypeFilter(type) {
       activeTypeFilter = type;
-      document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.type === type);
-      });
-      const sectionHeading = document.getElementById('sectionHeading');
-      const mapHeading = document.getElementById('mapHeading');
-      const newBtn = document.getElementById('newBuvetteBtn');
-      const navHomeIcon = document.querySelector('.nav-btn[data-view="home"] span:first-child');
-      if (type === 'bar') {
-        sectionHeading.textContent = 'Carnet des bars';
-        mapHeading.textContent = 'Carte des bars';
-        newBtn.textContent = '+ Nouveau bar';
-        navHomeIcon.textContent = '🍷';
-      } else if (type === 'all') {
-        sectionHeading.textContent = 'Buvettes & Bars';
-        mapHeading.textContent = 'Carte buvettes & bars';
-        newBtn.textContent = '+ Nouveau lieu';
-        navHomeIcon.textContent = '🍺';
-      } else {
-        sectionHeading.textContent = 'Carnet des buvettes';
-        mapHeading.textContent = 'Carte des buvettes';
-        newBtn.textContent = '+ Nouvelle buvette';
-        navHomeIcon.textContent = '🍺';
-      }
-      syncBeerSortOption();
-      renderHome();
-      renderMarkers();
+      document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.type === type));
+      document.getElementById('sectionHeading').textContent = type === 'bar' ? 'Carnet des bars' : type === 'all' ? 'Buvettes & Bars' : 'Carnet des buvettes';
+      document.getElementById('mapHeading').textContent = type === 'bar' ? 'Carte des bars' : type === 'all' ? 'Carte buvettes & bars' : 'Carte des buvettes';
+      document.getElementById('newBuvetteBtn').textContent = type === 'bar' ? '+ Nouveau bar' : type === 'all' ? '+ Nouveau lieu' : '+ Nouvelle buvette';
+      syncBeerSortOption(); renderHome(); renderMarkers();
       if (mapInstance && document.getElementById('view-map').classList.contains('active')) mapInstance.invalidateSize();
     }
 
-    document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setTypeFilter(btn.dataset.type));
-    });
-
-    (function initBarWarningModal() {
-      const modal = document.getElementById('barWarningModal');
-      const checkbox = document.getElementById('barWarningCheckbox');
-      const backBtn = document.getElementById('barWarningBackBtn');
-      const proceedBtn = document.getElementById('barWarningProceedBtn');
-      if (!modal || !checkbox || !backBtn || !proceedBtn) return;
-      checkbox.addEventListener('change', () => { proceedBtn.disabled = !checkbox.checked; });
-      backBtn.addEventListener('click', cancelBarModeUnlock);
-      modal.addEventListener('click', (e) => { if (e.target === modal) cancelBarModeUnlock(); });
-      proceedBtn.addEventListener('click', () => {
-        if (!checkbox.checked) return;
-        modal.classList.remove('open');
-        unlockSecretModes(pendingBarUnlockType);
-      });
-    })();
+    document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => btn.addEventListener('click', () => setTypeFilter(btn.dataset.type)));
+    document.getElementById('barWarningCheckbox').addEventListener('change', (e) => { document.getElementById('barWarningProceedBtn').disabled = !e.target.checked; });
+    document.getElementById('barWarningBackBtn').addEventListener('click', cancelBarModeUnlock);
+    document.getElementById('barWarningProceedBtn').addEventListener('click', () => { document.getElementById('barWarningModal').classList.remove('open'); unlockSecretModes(pendingBarUnlockType); });
 
     (function initSecretAccess() {
       const params = new URLSearchParams(window.location.search);
@@ -1801,98 +979,22 @@
       else if (urlMode === 'all' || urlMode === 'both') requestBarModeUnlock('all');
       else if (wasUnlocked) unlockSecretModes('buvette');
 
-      let tapCount = 0;
-      let tapTimer = null;
+      let tapCount = 0, tapTimer = null;
       document.getElementById('brandSecretTrigger').addEventListener('click', () => {
-        tapCount += 1;
-        clearTimeout(tapTimer);
-        tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
-        if (tapCount >= 5) {
-          tapCount = 0;
-          if (!secretUnlocked) requestBarModeUnlock('bar');
-          else setTypeFilter(activeTypeFilter === 'buvette' ? 'bar' : 'buvette');
-        }
+        tapCount += 1; clearTimeout(tapTimer); tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
+        if (tapCount >= 5) { tapCount = 0; if (!secretUnlocked) requestBarModeUnlock('bar'); else setTypeFilter(activeTypeFilter === 'buvette' ? 'bar' : 'buvette'); }
       });
     })();
 
-    const PARODY_ADS = [
-      {
-        id: 'hot-buvettes', requiresBarMode: false, badge: '🚨 Flash mercato · Sponsorisé par personne',
-        title: 'Les buvettes les plus chaudes de ta zone',
-        text: 'Des pichets frais, des merguez qui crépitent et un arbitre compréhensif avant le coup de sifflet final.',
-        img: 'pub-buvette-chaude.png', fallback: '🔥🍺🌭 VISUEL MERCATO À AJOUTER', ctaLabel: 'Voir le top /45',
-        action: () => { currentSort = 'note-desc'; document.getElementById('sortSelect').value = 'note-desc'; document.querySelector('.nav-btn[data-view="home"]').click(); renderHome(); }
-      },
-      {
-        id: 'bar-cb', requiresBarMode: true, badge: '💳 Communiqué officiel · Commission CB Bars',
-        title: 'Il accepte vraiment la carte sans minimum ?',
-        text: 'Spécial carnet 🍷 : ne perdez plus un quart d’heure à chercher un distributeur pendant la tournée.',
-        img: 'pub-cb.png', fallback: '💳🍷 VISUEL CB BAR À AJOUTER', ctaLabel: 'Filtrer les bars',
-        action: () => { if (secretUnlocked) setTypeFilter('bar'); document.querySelector('.nav-btn[data-view="home"]').click(); renderHome(); }
-      },
-      {
-        id: 'var-vestiaires', requiresBarMode: false, badge: '📺 Décision de la VAR · Vestiaires',
-        title: 'Repérez les terrains à risque avant l’échauffement',
-        text: 'Ouvrez la carte pour vérifier les badges et préparer votre repli tactique.',
-        img: 'pub-var.png', fallback: '📺📍 VISUEL VAR À AJOUTER', ctaLabel: 'Ouvrir la carte',
-        action: () => { document.querySelector('.nav-btn[data-view="map"]').click(); }
-      }
-    ];
-
-    function isParodyAdsMutedByUser() { try { return localStorage.getItem('fcb_hide_parody_ads') === '1'; } catch (_) { return false; } }
-    function syncReEnableAdsButton() { const btn = document.getElementById('reEnableAdsBtn'); if (btn) btn.style.display = (ENABLE_PARODY_ADS && isParodyAdsMutedByUser()) ? 'inline-flex' : 'none'; }
-    function pickNextParodyAd() {
-      const pool = PARODY_ADS.filter((ad) => !ad.requiresBarMode || isBarModeActive());
-      const eligible = pool.length ? pool : PARODY_ADS.filter((ad) => !ad.requiresBarMode);
-      let lastId = '';
-      try { lastId = sessionStorage.getItem('fcb_last_ad_id') || ''; } catch (_) {}
-      const candidates = eligible.length > 1 ? eligible.filter((ad) => ad.id !== lastId) : eligible;
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      try { sessionStorage.setItem('fcb_last_ad_id', chosen.id); } catch (_) {}
-      return chosen;
-    }
-    function openParodyAdModal(force = false) {
-      if (!ENABLE_PARODY_ADS || (!force && isParodyAdsMutedByUser())) return;
-      const ad = pickNextParodyAd();
-      const mediaEl = document.getElementById('parodyAdMedia');
-      const imgEl = document.getElementById('parodyAdImg');
-      document.getElementById('parodyAdBadge').textContent = ad.badge;
-      document.getElementById('parodyAdTitle').textContent = ad.title;
-      document.getElementById('parodyAdText').textContent = ad.text;
-      document.getElementById('parodyAdCtaBtn').textContent = ad.ctaLabel;
-      document.getElementById('parodyAdFallback').textContent = ad.fallback;
-      activeParodyAction = ad.action;
-      mediaEl.classList.add('is-fallback');
-      imgEl.onload = () => mediaEl.classList.remove('is-fallback');
-      imgEl.onerror = () => mediaEl.classList.add('is-fallback');
-      imgEl.src = ad.img;
-      document.getElementById('parodyAdModal').classList.add('open');
-    }
-    function closeParodyAdModal() { document.getElementById('parodyAdModal').classList.remove('open'); activeParodyAction = null; }
-
-    (function initParodyAdControls() {
-      document.getElementById('closeParodyAdBtn').addEventListener('click', closeParodyAdModal);
-      document.getElementById('closeParodyAdXBtn').addEventListener('click', closeParodyAdModal);
-      document.getElementById('parodyAdModal').addEventListener('click', (e) => { if (e.target.id === 'parodyAdModal') closeParodyAdModal(); });
-      document.getElementById('parodyAdCtaBtn').addEventListener('click', () => { const fn = activeParodyAction; closeParodyAdModal(); if (typeof fn === 'function') fn(); });
-      document.getElementById('muteParodyAdsBtn').addEventListener('click', () => { try { localStorage.setItem('fcb_hide_parody_ads', '1'); } catch (_) {} closeParodyAdModal(); syncReEnableAdsButton(); });
-      document.getElementById('reEnableAdsBtn').addEventListener('click', () => { try { localStorage.removeItem('fcb_hide_parody_ads'); } catch (_) {} syncReEnableAdsButton(); closeLegalModal(); openParodyAdModal(true); });
-      const params = new URLSearchParams(window.location.search);
-      if (ENABLE_PARODY_ADS && params.get('pub') === '1') setTimeout(() => openParodyAdModal(params.get('force') === '1'), 700);
-    })();
-
-    if (INSTAGRAM_URL && INSTAGRAM_URL.trim().startsWith('https://')) {
+    if (INSTAGRAM_URL.trim().startsWith('https://')) {
       const cleanInsta = INSTAGRAM_URL.trim();
-      document.getElementById('headerInstaLink').href = cleanInsta;
-      document.getElementById('headerInstaLink').style.display = 'inline-flex';
-      document.getElementById('footerInstaLink').href = cleanInsta;
-      document.getElementById('footerInstaLink').style.display = 'inline-flex';
+      document.getElementById('headerInstaLink').href = cleanInsta; document.getElementById('headerInstaLink').style.display = 'inline-flex';
+      document.getElementById('footerInstaLink').href = cleanInsta; document.getElementById('footerInstaLink').style.display = 'inline-flex';
     }
 
     document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
-      const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
-      if (!critObj || critObj.type !== 'scale') return;
-      sel.innerHTML = [0, 1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}/5</option>`).join('');
+      const crit = CRITERIA.find((c) => c.key === sel.dataset.crit);
+      if (crit && crit.type === 'scale') sel.innerHTML = [0, 1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}/5</option>`).join('');
     });
 
     function computeFormTotal() {
@@ -1901,431 +1003,147 @@
       document.getElementById('liveTotalBadge').textContent = `Total : ${sum}/45`;
       return sum;
     }
-
     document.querySelectorAll('select.crit-input').forEach((sel) => sel.addEventListener('change', computeFormTotal));
 
     function syncModalTypeFields(placeType) {
       const isBar = normalizePlaceType(placeType) === 'bar';
       document.getElementById('barExtraFields').classList.toggle('open', isBar);
       document.getElementById('newNomLabel').textContent = isBar ? 'Nom du bar *' : 'Nom de la buvette / du stade *';
-      document.getElementById('new_nom').placeholder = isBar ? 'Ex. Le Café des Sports' : 'Ex. Buvette du Stade Municipal';
     }
-
     document.getElementById('new_type').addEventListener('change', (e) => syncModalTypeFields(e.target.value));
 
     function openInfoModal(title, message, isSuccess = false) {
-      const titleEl = document.getElementById('infoModalTitle');
-      titleEl.textContent = title || 'Action indisponible';
-      titleEl.classList.toggle('is-success', Boolean(isSuccess));
-      document.getElementById('infoModalText').textContent = message || RATE_UNAVAILABLE_MSG;
+      const el = document.getElementById('infoModalTitle');
+      el.textContent = title; el.classList.toggle('is-success', Boolean(isSuccess));
+      document.getElementById('infoModalText').textContent = message;
       document.getElementById('infoModal').classList.add('open');
     }
-    function closeInfoModal() { document.getElementById('infoModal').classList.remove('open'); }
-    document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
-    document.getElementById('infoModal').addEventListener('click', (e) => { if (e.target.id === 'infoModal') closeInfoModal(); });
+    document.getElementById('closeInfoModalBtn').addEventListener('click', () => document.getElementById('infoModal').classList.remove('open'));
+    document.getElementById('legalBtn').addEventListener('click', () => document.getElementById('legalModal').classList.add('open'));
+    document.getElementById('closeLegalModalBtn').addEventListener('click', () => document.getElementById('legalModal').classList.remove('open'));
+    document.getElementById('okLegalModalBtn').addEventListener('click', () => document.getElementById('legalModal').classList.remove('open'));
+    document.getElementById('closeRateModalBtn').addEventListener('click', () => document.getElementById('rateModal').classList.remove('open'));
 
-    function openLegalModal() { syncReEnableAdsButton(); document.getElementById('legalModal').classList.add('open'); }
-    function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
-    document.getElementById('legalBtn').addEventListener('click', openLegalModal);
-    document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
-    document.getElementById('okLegalModalBtn').addEventListener('click', closeLegalModal);
-    document.getElementById('legalModal').addEventListener('click', (e) => { if (e.target.id === 'legalModal') closeLegalModal(); });
-
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', async (e) => {
       if (e.key !== 'Escape') return;
-      if (document.getElementById('secretGameModal').classList.contains('open')) window.closeFutModal?.();
-      else if (document.getElementById('barWarningModal').classList.contains('open')) cancelBarModeUnlock();
-      else if (document.getElementById('parodyAdModal').classList.contains('open')) closeParodyAdModal();
-      else if (document.getElementById('infoModal').classList.contains('open')) closeInfoModal();
-      else if (document.getElementById('legalModal').classList.contains('open')) closeLegalModal();
-      else if (document.getElementById('rateModal').classList.contains('open')) closeRatingModal();
+      if (futModulePromise) {
+        const mod = await futModulePromise;
+        if (mod && typeof mod.closeFutModal === 'function') mod.closeFutModal();
+      }
+      ['barWarningModal', 'parodyAdModal', 'infoModal', 'legalModal', 'rateModal'].forEach((id) => document.getElementById(id).classList.remove('open'));
     });
-
-    document.getElementById('geoBannerHelpBtn').addEventListener('click', () => {
-      openInfoModal('Localisation désactivée', `${GEO_DENIED_MSG}\n\n${getBrowserGeoGuide()}`, false);
-    });
-
-    (async function checkGeoPermissionBanner() {
-      const banner = document.getElementById('geoBanner');
-      if (!('geolocation' in navigator)) { banner.classList.add('open'); return; }
-      if (!navigator.permissions || !navigator.permissions.query) return;
-      try {
-        const status = await navigator.permissions.query({ name: 'geolocation' });
-        const syncBanner = () => banner.classList.toggle('open', status.state === 'denied');
-        syncBanner();
-        status.addEventListener('change', syncBanner);
-      } catch (_) {}
-    })();
 
     function getCurrentPositionAsync(options) {
       return new Promise((resolve, reject) => {
-        if (!('geolocation' in navigator) || !navigator.geolocation) { reject(new Error('UNSUPPORTED')); return; }
+        if (!('geolocation' in navigator)) return reject(new Error('UNSUPPORTED'));
         navigator.geolocation.getCurrentPosition(resolve, reject, options);
       });
     }
-
-    async function getPositionWithFallback(highAccuracyTimeout = 9000) {
-      try {
-        return await getCurrentPositionAsync({ enableHighAccuracy: true, timeout: highAccuracyTimeout, maximumAge: 15000 });
-      } catch (err) {
-        if (err && (err.code === 1 || err.message === 'UNSUPPORTED')) throw err;
-        return await getCurrentPositionAsync({ enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
-      }
+    async function getPositionWithFallback(timeout = 9000) {
+      try { return await getCurrentPositionAsync({ enableHighAccuracy: true, timeout, maximumAge: 15000 }); }
+      catch (err) { if (err && (err.code === 1 || err.message === 'UNSUPPORTED')) throw err; return getCurrentPositionAsync({ enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }); }
     }
-
     function distanceMeters(lat1, lng1, lat2, lng2) {
-      const toRad = (deg) => (deg * Math.PI) / 180;
-      const R = 6371000;
-      const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
+      const r = (d) => (d * Math.PI) / 180, R = 6371000;
+      const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lng2 - lng1) / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function resetCriteriaAndNotes() {
-      document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
-        const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
-        if (critObj && critObj.type === 'scale') sel.value = '3';
-        if (critObj && critObj.type === 'bool') sel.value = '5';
-      });
-      document.getElementById('point_positif').value = '';
-      document.getElementById('point_negatif').value = '';
-      document.getElementById('commentaire').value = '';
-      document.getElementById('bar_horaires').value = '';
-      document.getElementById('bar_happy_hour').value = '';
-      document.getElementById('bar_prix_consos').value = '';
-      computeFormTotal();
-    }
-
     function openRatingModal(buvette, distMeters) {
-      formMode = 'existing';
-      activeRatingBuvette = buvette;
-      activeRatingDistance = Math.round(distMeters);
-      capturedCoords = null;
-      const placeType = normalizePlaceType(buvette.type);
+      formMode = 'existing'; activeRatingBuvette = buvette; activeRatingDistance = Math.round(distMeters); capturedCoords = null;
       document.getElementById('newBuvetteFields').classList.remove('open');
-      document.getElementById('new_nom').required = false;
-      document.getElementById('new_ville').required = false;
-      resetCriteriaAndNotes();
-      syncModalTypeFields(placeType);
-      if (placeType === 'bar') {
-        document.getElementById('bar_horaires').value = buvette.horaires || '';
-        document.getElementById('bar_happy_hour').value = buvette.happy_hour || '';
-        document.getElementById('bar_prix_consos').value = buvette.prix_consos || '';
-      }
+      syncModalTypeFields(buvette.type);
       document.getElementById('rateModalTitle').textContent = `Noter — ${buvette.nom}`;
       document.getElementById('rateModalGeoInfo').textContent = `Position vérifiée : à ${activeRatingDistance} m`;
       document.getElementById('submitRateBtn').textContent = 'Envoyer la note';
-      document.getElementById('rateModalFeedback').textContent = '';
       document.getElementById('rateModal').classList.add('open');
     }
 
     function openNewBuvetteModal(coords) {
-      formMode = 'new';
-      activeRatingBuvette = null;
-      activeRatingDistance = null;
-      capturedCoords = coords;
-      const defaultType = activeTypeFilter === 'bar' ? 'bar' : 'buvette';
-      document.getElementById('new_type').value = defaultType;
-      document.getElementById('new_nom').value = '';
-      document.getElementById('new_ville').value = '';
-      document.getElementById('new_code_postal').value = '';
-      document.getElementById('new_adresse').value = '';
+      formMode = 'new'; activeRatingBuvette = null; activeRatingDistance = null; capturedCoords = coords;
+      const t = activeTypeFilter === 'bar' ? 'bar' : 'buvette';
+      document.getElementById('new_type').value = t;
       document.getElementById('newBuvetteFields').classList.add('open');
-      document.getElementById('new_nom').required = true;
-      document.getElementById('new_ville').required = true;
-      resetCriteriaAndNotes();
-      syncModalTypeFields(defaultType);
-      document.getElementById('rateModalTitle').textContent = defaultType === 'bar' ? 'Nouveau bar & note' : 'Nouvelle buvette & note';
+      syncModalTypeFields(t);
+      document.getElementById('rateModalTitle').textContent = t === 'bar' ? 'Nouveau bar & note' : 'Nouvelle buvette & note';
       document.getElementById('rateModalGeoInfo').textContent = `GPS capturé : ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
       document.getElementById('submitRateBtn').textContent = 'Créer et noter';
-      document.getElementById('rateModalFeedback').textContent = '';
       document.getElementById('rateModal').classList.add('open');
     }
 
-    function closeRatingModal() {
-      document.getElementById('rateModal').classList.remove('open');
-      activeRatingBuvette = null;
-      activeRatingDistance = null;
-      capturedCoords = null;
-    }
-
-    document.getElementById('closeRateModalBtn').addEventListener('click', closeRatingModal);
-    document.getElementById('rateModal').addEventListener('click', (e) => { if (e.target.id === 'rateModal') closeRatingModal(); });
-
     document.getElementById('newBuvetteBtn').addEventListener('click', async () => {
-      try {
-        const pos = await getPositionWithFallback(9000);
-        openNewBuvetteModal({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-      } catch (err) {
-        openInfoModal('Localisation requise', buildGeoModalMessage(err, NEW_BUVETTE_GEO_REQUIRED_MSG), false);
-      }
+      try { const p = await getPositionWithFallback(); openNewBuvetteModal({ lat: p.coords.latitude, lng: p.coords.longitude }); }
+      catch (err) { openInfoModal('Localisation requise', buildGeoModalMessage(err, NEW_BUVETTE_GEO_REQUIRED_MSG), false); }
     });
 
     window.startRatingWithGeoCheck = async function(btn) {
-      const lat = parseCoord(btn.dataset.lat);
-      const lng = parseCoord(btn.dataset.lng);
-      const nom = btn.dataset.nom || '';
-      const idBuv = btn.dataset.id || '';
-      const ville = btn.dataset.ville || '';
-      const placeType = normalizePlaceType(btn.dataset.type);
-      if (lat === null || lng === null) {
-        openInfoModal('Notation indisponible', `${GEO_UNAVAILABLE_MSG}\n\n${getBrowserGeoGuide()}`, false);
-        return;
-      }
-      const existingObj = buvettes.find((item) => (item.id_buvette || item.nom) === (idBuv || nom)) || {};
+      const lat = Number(btn.dataset.lat), lng = Number(btn.dataset.lng);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) return openInfoModal('Notation indisponible', GEO_UNAVAILABLE_MSG, false);
       try {
-        const pos = await getPositionWithFallback(9000);
-        const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
-        if (dist <= MAX_DISTANCE_METERS) {
-          openRatingModal({ id_buvette: idBuv, nom, ville, type: placeType, horaires: existingObj.horaires || '', happy_hour: existingObj.happy_hour || '', prix_consos: existingObj.prix_consos || '' }, dist);
-        } else {
-          openInfoModal('Trop loin du lieu', getRateTooFarMessage(dist, nom), false);
-        }
-      } catch (err) {
-        openInfoModal('Localisation indisponible', buildGeoModalMessage(err, RATE_UNAVAILABLE_MSG), false);
-      }
+        const p = await getPositionWithFallback();
+        const dist = distanceMeters(p.coords.latitude, p.coords.longitude, lat, lng);
+        if (dist <= MAX_DISTANCE_METERS) openRatingModal({ id_buvette: btn.dataset.id, nom: btn.dataset.nom, ville: btn.dataset.ville, type: btn.dataset.type }, dist);
+        else openInfoModal('Trop loin du lieu', getRateTooFarMessage(dist, btn.dataset.nom), false);
+      } catch (err) { openInfoModal('Localisation indisponible', buildGeoModalMessage(err, RATE_UNAVAILABLE_MSG), false); }
     };
 
     document.getElementById('rateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
-        document.getElementById('rateModalFeedback').textContent = 'URL Apps Script non configurée dans API_URL.';
-        return;
-      }
-      const feedbackEl = document.getElementById('rateModalFeedback');
-      feedbackEl.textContent = '';
+      if (!API_URL) { document.getElementById('rateModalFeedback').textContent = 'API_URL non configurée.'; return; }
       const isNew = formMode === 'new';
-      if (isNew && (!capturedCoords || !Number.isFinite(capturedCoords.lat) || !Number.isFinite(capturedCoords.lng))) {
-        closeRatingModal();
-        openInfoModal('Localisation requise', `${NEW_BUVETTE_GEO_REQUIRED_MSG}\n\n${getBrowserGeoGuide()}`, false);
-        return;
-      }
       const placeType = isNew ? normalizePlaceType(document.getElementById('new_type').value) : normalizePlaceType(activeRatingBuvette?.type);
-      const nomBuvette = isNew ? document.getElementById('new_nom').value.trim() : (activeRatingBuvette ? activeRatingBuvette.nom : '');
-      const villeBuvette = isNew ? document.getElementById('new_ville').value.trim() : (activeRatingBuvette ? activeRatingBuvette.ville : '');
-      const codePostal = isNew ? document.getElementById('new_code_postal').value.trim() : '';
-      const adresseBuvette = isNew ? document.getElementById('new_adresse').value.trim() : '';
-      if (!nomBuvette || (isNew && !villeBuvette)) { feedbackEl.textContent = 'Renseignez au moins le nom et la ville.'; return; }
-
-      const submitBtn = document.getElementById('submitRateBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi...';
-
-      const criteriaPayload = {};
-      document.querySelectorAll('select.crit-input').forEach((sel) => { criteriaPayload[sel.dataset.crit] = Number(sel.value) || 0; });
-      const isBar = placeType === 'bar';
-
+      const criteria = {};
+      document.querySelectorAll('select.crit-input').forEach((sel) => { criteria[sel.dataset.crit] = Number(sel.value) || 0; });
       const payload = {
         type: placeType,
         id_buvette: isNew ? '' : (activeRatingBuvette?.id_buvette || ''),
-        nom_buvette: nomBuvette,
-        ville: villeBuvette,
-        code_postal: codePostal,
-        adresse: adresseBuvette,
-        horaires: isBar ? document.getElementById('bar_horaires').value.trim() : '',
-        happy_hour: isBar ? document.getElementById('bar_happy_hour').value.trim() : '',
-        prix_consos: isBar ? document.getElementById('bar_prix_consos').value.trim() : '',
+        nom_buvette: isNew ? document.getElementById('new_nom').value.trim() : activeRatingBuvette.nom,
+        ville: isNew ? document.getElementById('new_ville').value.trim() : activeRatingBuvette.ville,
+        code_postal: isNew ? document.getElementById('new_code_postal').value.trim() : '',
+        adresse: isNew ? document.getElementById('new_adresse').value.trim() : '',
+        horaires: document.getElementById('bar_horaires').value.trim(),
+        happy_hour: document.getElementById('bar_happy_hour').value.trim(),
+        prix_consos: document.getElementById('bar_prix_consos').value.trim(),
         latitude: isNew && capturedCoords ? capturedCoords.lat : '',
         longitude: isNew && capturedCoords ? capturedCoords.lng : '',
         distance_m: activeRatingDistance,
-        criteria: criteriaPayload,
+        criteria,
         point_positif: document.getElementById('point_positif').value.trim(),
         point_negatif: document.getElementById('point_negatif').value.trim(),
         commentaire: document.getElementById('commentaire').value.trim()
       };
-
       try {
         const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!data.ok) throw new Error(data.error || 'Échec de l’envoi');
-        closeRatingModal();
-        openInfoModal(isNew ? (isBar ? 'Bar envoyé' : 'Buvette envoyée') : 'Note envoyée', isNew ? 'Votre proposition a bien été envoyée. Elle sera visible après validation.' : 'Votre note a bien été envoyée. Elle sera prise en compte après validation.', true);
+        if (!data.ok) throw new Error(data.error || 'Échec');
+        document.getElementById('rateModal').classList.remove('open');
+        openInfoModal('Envoyé', 'Votre contribution sera visible après validation.', true);
       } catch (err) {
-        feedbackEl.textContent = `Erreur lors de l'envoi : ${err.message}`;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = isNew ? 'Créer et noter' : 'Envoyer la note';
+        document.getElementById('rateModalFeedback').textContent = err.message;
       }
     });
 
-    function normalizeSearchText(str) { return String(str || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-    function formatLocationLine(b) { return [String(b.code_postal ?? b.cp ?? '').trim(), String(b.ville ?? '').trim()].filter(Boolean).join(' '); }
-    function buildDirectionsUrl(lat, lng, b) {
-      if (lat !== null && lng !== null) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
-      const fallbackQuery = [b.adresse, formatLocationLine(b), b.nom].filter(Boolean).join(', ');
-      return fallbackQuery ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fallbackQuery)}` : '';
-    }
-    function formatDisplayDate(isoDate) {
-      const match = String(isoDate || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
-      return match ? `${match[3]}/${match[2]}/${match[1]}` : (String(isoDate || '').trim() || 'Date inconnue');
-    }
-    function formatScore(val) {
-      const n = Number(val);
-      if (!Number.isFinite(n)) return '0';
-      return Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', ',');
-    }
-    function parseCoord(val) { const n = Number(String(val ?? '').replace(',', '.').trim()); return Number.isFinite(n) ? n : null; }
-    function median(arr) {
-      if (!arr.length) return null;
-      const sorted = [...arr].sort((a, b) => a - b);
-      const mid = Math.floor(sorted.length / 2);
-      return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-    }
-    function computeReferenceCenter(items) {
-      const rawPairs = items.map((b) => [parseCoord(b.latitude), parseCoord(b.longitude)]).filter(([a, b]) => a !== null && b !== null);
-      const medFirst = median(rawPairs.map(([a]) => a));
-      const medSecond = median(rawPairs.map(([, b]) => b));
-      if (medFirst !== null && medSecond !== null && medFirst < 15 && medSecond > 35 && medSecond < 60) return { latCenter: medSecond, lngCenter: medFirst, swappedGlobally: true };
-      return { latCenter: medFirst ?? 47.2, lngCenter: medSecond ?? -1.6, swappedGlobally: false };
-    }
-    function parseLatLng(b, refCenter = null) {
-      const rawLat = parseCoord(b.latitude);
-      const rawLng = parseCoord(b.longitude);
-      if (rawLat === null || rawLng === null) return null;
-      let lat = rawLat, lng = rawLng;
-      if (refCenter && refCenter.swappedGlobally) { lat = rawLng; lng = rawLat; }
-      else if (Math.abs(lat) <= 15 && Math.abs(lng) >= 20 && Math.abs(lng) <= 75) { lat = rawLng; lng = rawLat; }
-      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-      if (refCenter && Number.isFinite(refCenter.latCenter) && Number.isFinite(refCenter.lngCenter) && Math.hypot(lat - refCenter.latCenter, lng - refCenter.lngCenter) > 12) return null;
-      return [lat, lng];
-    }
-
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function formatScore(v) { const n = Number(v) || 0; return Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', ','); }
     function getItemsMatchingTypeFilter() { return activeTypeFilter === 'all' ? [...buvettes] : buvettes.filter((b) => normalizePlaceType(b.type) === activeTypeFilter); }
-    function getValidBuvetteCoords() {
-      const visibleItems = getItemsMatchingTypeFilter();
-      const refCenter = computeReferenceCenter(visibleItems);
-      return visibleItems.map((b) => parseLatLng(b, refCenter)).filter(Boolean);
-    }
-
-    function getFilteredAndSortedBuvettes() {
-      const byType = getItemsMatchingTypeFilter();
-      const q = normalizeSearchText(searchQuery);
-      const filtered = q ? byType.filter((b) => normalizeSearchText([b.nom, b.ville, b.code_postal, b.cp, b.adresse].filter(Boolean).join(' ')).includes(q)) : byType;
-      switch (currentSort) {
-        case 'beer-asc':
-          return filtered.sort((a, b) => {
-            const pa = extractBeerPriceEur(a), pb = extractBeerPriceEur(b);
-            if (pa === null && pb === null) return String(b.derniere_date || '').localeCompare(String(a.derniere_date || ''));
-            if (pa === null) return 1;
-            if (pb === null) return -1;
-            return pa - pb;
-          });
-        case 'note-asc': return filtered.sort((a, b) => (Number(a.total_45) || 0) - (Number(b.total_45) || 0));
-        case 'note-desc': return filtered.sort((a, b) => (Number(b.total_45) || 0) - (Number(a.total_45) || 0));
-        case 'alpha-asc': return filtered.sort((a, b) => String(a.nom || '').localeCompare(String(b.nom || ''), 'fr', { sensitivity: 'base' }));
-        case 'date-desc':
-        default: return filtered.sort((a, b) => String(b.derniere_date || '').localeCompare(String(a.derniere_date || '')));
-      }
-    }
-
-    function updateCounterLabel(shownCount) {
-      const totalOfType = getItemsMatchingTypeFilter().length;
-      const unit = activeTypeFilter === 'bar' ? (shownCount > 1 ? 'BARS' : 'BAR') : activeTypeFilter === 'all' ? (shownCount > 1 ? 'LIEUX' : 'LIEU') : (shownCount > 1 ? 'BUVETTES' : 'BUVETTE');
-      document.getElementById('countLabel').textContent = searchQuery.trim() ? `${shownCount}/${totalOfType} ${unit}` : `${totalOfType} ${unit}`;
-    }
-
-    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderHome(); });
-    document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; renderHome(); });
-
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.view;
-        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + target));
-        if (target === 'map') {
-          initMapIfNeeded();
-          setTimeout(() => { mapInstance.invalidateSize(); if (!hasFittedOnce) { fitAllBuvettes(); hasFittedOnce = true; } }, 60);
-        }
-      });
-    });
-
-    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-    function getGoogleStyleRating(total45) {
-      const clamped = Math.min(45, Math.max(0, Number(total45) || 0));
-      const formatted = ((clamped / 45) * 5).toFixed(1).replace('.', ',');
-      const percent = ((clamped / 45) * 100).toFixed(2);
-      return { html: `<span class="google-rating" aria-label="Note ${formatted} sur 5"><span class="rating-val">${formatted}</span><span class="stars-meter" style="--percent: ${percent}%;">★★★★★</span></span>` };
-    }
-    function createPlaceIcon(total45, placeType) {
-      const isBar = normalizePlaceType(placeType) === 'bar';
-      const extraClass = isBar ? 'is-bar-pin' : (Number(total45) >= 36 ? 'top-tier' : '');
-      return L.divIcon({ className: 'beer-pin-container', html: `<div class="beer-badge ${extraClass}" aria-hidden="true">${isBar ? '🍷' : '🍺'}</div>`, iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16] });
-    }
-
-    async function loadBuvettes() {
-      const homeList = document.getElementById('homeList');
-      const countLabel = document.getElementById('countLabel');
-      homeList.innerHTML = '<div class="empty-box">Chargement des fiches...</div>';
-      if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
-        homeList.innerHTML = '<div class="empty-box">Renseignez votre URL Google Apps Script dans API_URL.</div>';
-        countLabel.textContent = '0/45 · CONFIG';
-        return;
-      }
-      try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
-        buvettes = Array.isArray(data.buvettes) ? data.buvettes : [];
-        renderHome();
-        renderMarkers();
-        if (mapInstance && !hasFittedOnce) { mapInstance.invalidateSize(); fitAllBuvettes(); hasFittedOnce = true; }
-      } catch (err) {
-        homeList.innerHTML = '<div class="empty-box">Lecture impossible pour le moment.</div>';
-        countLabel.textContent = 'HORS LIGNE';
-      }
-    }
-
-    function renderBarInfosHtml(b) {
-      if (normalizePlaceType(b.type) !== 'bar') return '';
-      const horaires = String(b.horaires || '').trim(), happyHour = String(b.happy_hour || '').trim(), prixConsos = String(b.prix_consos || '').trim();
-      if (!horaires && !happyHour && !prixConsos) return '';
-      return `<div class="bar-infos-box">${horaires ? `<div class="bar-info-row"><span class="bar-info-label">🕒 Horaires :</span> ${escapeHtml(horaires)}</div>` : ''}${happyHour ? `<div class="bar-info-row"><span class="bar-info-label">🍻 Happy Hour :</span> ${escapeHtml(happyHour)}</div>` : ''}${prixConsos ? `<div class="bar-info-row"><span class="bar-info-label">💶 Consos :</span> ${escapeHtml(prixConsos)}</div>` : ''}</div>`;
-    }
-
-    function renderHistoryHtml(historique) {
-      if (!Array.isArray(historique) || !historique.length) return '';
-      const label = historique.length > 1 ? `Voir les ${historique.length} notations & commentaires` : 'Voir le détail & commentaire (1 passage)';
-      const itemsHtml = historique.map((h) => `<div class="history-item"><div class="history-item-head"><span>📅 ${escapeHtml(formatDisplayDate(h.date))}</span><span>${formatScore(h.total_45)}/45</span></div>${h.commentaire ? `<div class="history-comment">« ${escapeHtml(h.commentaire)} »</div>` : ''}${h.point_positif ? `<div class="history-subnote"><strong>+</strong> ${escapeHtml(h.point_positif)}</div>` : ''}${h.point_negatif ? `<div class="history-subnote"><strong>−</strong> ${escapeHtml(h.point_negatif)}</div>` : ''}</div>`).join('');
-      return `<details class="history-drawer"><summary>${label}</summary><div class="history-list">${itemsHtml}</div></details>`;
-    }
 
     function renderHome() {
       const homeList = document.getElementById('homeList');
-      const list = getFilteredAndSortedBuvettes();
-      updateCounterLabel(list.length);
-      if (!list.length) {
-        homeList.innerHTML = searchQuery.trim() ? '<div class="empty-box">Aucun lieu ne correspond à votre recherche.</div>' : '<div class="empty-box">Aucune fiche validée dans cette catégorie pour l’instant.</div>';
-        return;
-      }
-      const refCenter = computeReferenceCenter(buvettes);
+      const q = searchQuery.trim().toLowerCase();
+      const list = getItemsMatchingTypeFilter().filter((b) => !q || `${b.nom} ${b.ville} ${b.code_postal || ''}`.toLowerCase().includes(q));
+      document.getElementById('countLabel').textContent = `${list.length} LIEUX`;
+      if (!list.length) { homeList.innerHTML = '<div class="empty-box">Aucune fiche à afficher.</div>'; return; }
       homeList.innerHTML = list.map((b) => {
-        const placeType = normalizePlaceType(b.type);
-        const isBar = placeType === 'bar';
-        const total45 = Number(b.total_45) || 0;
-        const nbNotations = Number(b.nb_notations) || (Array.isArray(b.historique) ? b.historique.length : 1);
-        const rating = getGoogleStyleRating(total45);
-        const coords = parseLatLng(b, refCenter);
-        const lat = coords ? coords[0] : null, lng = coords ? coords[1] : null;
-        const dirUrl = buildDirectionsUrl(lat, lng, b);
-        const beerPrice = isBar ? extractBeerPriceEur(b) : null;
-        const beerPriceBadge = beerPrice !== null ? ` · 🍺 ~${beerPrice.toFixed(2).replace('.', ',')} €` : '';
-        const rowsHtml = CRITERIA.map((c) => `<div class="crit-item"><span class="crit-label">${c.label}</span><span class="crit-val">${formatScore(b[c.key] ?? 0)}/5</span></div>`).join('');
-        return `<article class="buvette-card ${isBar ? 'is-bar-card' : ''}" data-card-key="${escapeHtml(b.id_buvette || b.nom)}"><div class="card-body-scroll"><div class="card-header"><div><h3 class="buvette-name">${isBar ? '🍷' : '🍺'} ${escapeHtml(b.nom)}</h3><div class="buvette-city">${escapeHtml(formatLocationLine(b))}</div><div class="buvette-meta-date">${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis${escapeHtml(beerPriceBadge)}</div></div><div class="score-block"><div class="score-45">${formatScore(total45)}/45</div><div>${rating.html}</div></div></div>${renderBarInfosHtml(b)}<div class="criteria-table">${rowsHtml}</div><div class="verdict">${b.point_positif ? `<div class="verdict-pos"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}${b.point_negatif ? `<div class="verdict-neg"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}</div>${renderHistoryHtml(b.historique)}</div><div class="card-actions"><button class="btn" data-lat="${lat ?? ''}" data-lng="${lng ?? ''}" data-nom="${escapeHtml(b.nom)}" data-type="${placeType}" onclick="focusOnMapFromBtn(this)">📍 Carte</button>${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-link">🧭 Trajet</a>` : `<button class="btn" disabled>🧭 Trajet</button>`}<button type="button" class="btn btn-pitch" data-id="${escapeHtml(b.id_buvette || '')}" data-nom="${escapeHtml(b.nom)}" data-ville="${escapeHtml(b.ville || '')}" data-type="${placeType}" data-lat="${lat ?? ''}" data-lng="${lng ?? ''}" onclick="startRatingWithGeoCheck(this)">+ Noter</button></div></article>`;
+        const isBar = normalizePlaceType(b.type) === 'bar';
+        const rows = CRITERIA.map((c) => `<div class="crit-item"><span class="crit-label">${c.label}</span><span class="crit-val">${formatScore(b[c.key] ?? 0)}/5</span></div>`).join('');
+        return `<article class="buvette-card ${isBar ? 'is-bar-card' : ''}"><div class="card-body-scroll"><div class="card-header"><div><h3 class="buvette-name">${isBar ? '🍷' : '🍺'} ${escapeHtml(b.nom)}</h3><div class="buvette-city">${escapeHtml(b.ville || '')}</div></div><div class="score-block"><div class="score-45">${formatScore(b.total_45)}/45</div></div></div><div class="criteria-table">${rows}</div><div class="verdict">${b.point_positif ? `<div class="verdict-pos"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}${b.point_negatif ? `<div class="verdict-neg"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}</div></div><div class="card-actions"><button class="btn" data-lat="${b.latitude ?? ''}" data-lng="${b.longitude ?? ''}" data-nom="${escapeHtml(b.nom)}" onclick="focusOnMapFromBtn(this)">📍 Carte</button><button class="btn" disabled>🧭 Trajet</button><button class="btn btn-pitch" data-id="${escapeHtml(b.id_buvette || '')}" data-nom="${escapeHtml(b.nom)}" data-ville="${escapeHtml(b.ville || '')}" data-type="${b.type || 'buvette'}" data-lat="${b.latitude ?? ''}" data-lng="${b.longitude ?? ''}" onclick="startRatingWithGeoCheck(this)">+ Noter</button></div></article>`;
       }).join('');
-    }
-
-    function fitAllBuvettes() {
-      if (!mapInstance) return;
-      const refCenter = computeReferenceCenter(buvettes);
-      const coords = getValidBuvetteCoords();
-      if (coords.length === 0) { mapInstance.setView([refCenter.latCenter, refCenter.lngCenter], 7); return; }
-      if (coords.length === 1) { mapInstance.setView(coords[0], 12); return; }
-      mapInstance.fitBounds(L.latLngBounds(coords), { padding: [36, 36], maxZoom: 13 });
     }
 
     function initMapIfNeeded() {
       if (mapInstance) return;
-      const refCenter = computeReferenceCenter(buvettes);
-      mapInstance = L.map('map', { center: [refCenter.latCenter, refCenter.lngCenter], zoom: 7, minZoom: 5, maxZoom: 18 });
-      L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap France &copy; OpenStreetMap contributors' }).addTo(mapInstance);
+      mapInstance = L.map('map', { center: [46.4, -0.8], zoom: 8 });
+      L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap France' }).addTo(mapInstance);
       markersLayer = L.layerGroup().addTo(mapInstance);
       renderMarkers();
     }
@@ -2333,690 +1151,61 @@
     function renderMarkers() {
       if (!markersLayer) return;
       markersLayer.clearLayers();
-      const visibleItems = getItemsMatchingTypeFilter();
-      const refCenter = computeReferenceCenter(buvettes);
-      visibleItems.forEach((b) => {
-        const coords = parseLatLng(b, refCenter);
-        if (!coords) return;
-        const [lat, lng] = coords;
-        const placeType = normalizePlaceType(b.type);
-        const isBar = placeType === 'bar';
-        const total45 = Number(b.total_45) || 0;
-        const nbNotations = Number(b.nb_notations) || 1;
-        const rating = getGoogleStyleRating(total45);
-        const dirUrl = buildDirectionsUrl(lat, lng, b);
-        const popupHtml = `<div style="font-family: Inter, sans-serif; min-width: 190px;"><strong style="font-size: 1rem;">${isBar ? '🍷' : '🍺'} ${escapeHtml(b.nom)}</strong><br/><span style="color:#4e5650;font-size:0.82rem;">${escapeHtml(formatLocationLine(b))}</span><br/><div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${formatScore(total45)}/45 · ${nbNotations} avis)</span></div>${isBar && b.happy_hour ? `<div style="margin-top:4px;font-size:0.78rem;color:#6b1d2f;"><strong>🍻 HH :</strong> ${escapeHtml(b.happy_hour)}</div>` : ''}${isBar && b.horaires ? `<div style="margin-top:2px;font-size:0.76rem;color:#4e5650;"><strong>🕒</strong> ${escapeHtml(b.horaires)}</div>` : ''}${b.derniere_date ? `<div style="margin-top:3px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#4e5650;">Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))}</div>` : ''}${b.point_positif ? `<div style="margin-top:6px;font-size:0.8rem;color:#154734;"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}${b.point_negatif ? `<div style="margin-top:3px;font-size:0.8rem;color:#9e2a2b;"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}<div class="popup-actions"><button type="button" class="popup-card-btn" data-target-key="${escapeHtml(b.id_buvette || b.nom)}" onclick="goToBuvetteCard(this.dataset.targetKey)">Fiche →</button>${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="popup-card-btn secondary">🧭 Itinéraire</a>` : ''}</div></div>`;
-        L.marker([lat, lng], { icon: createPlaceIcon(total45, placeType) }).bindPopup(popupHtml).addTo(markersLayer);
+      getItemsMatchingTypeFilter().forEach((b) => {
+        const lat = Number(b.latitude), lng = Number(b.longitude);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+        const isBar = normalizePlaceType(b.type) === 'bar';
+        L.marker([lat, lng], { icon: L.divIcon({ className: 'beer-pin-container', html: `<div class="beer-badge ${isBar ? 'is-bar-pin' : ''}">${isBar ? '🍷' : '🍺'}</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }) }).bindPopup(`<strong>${escapeHtml(b.nom)}</strong>`).addTo(markersLayer);
       });
     }
 
-    window.goToBuvetteCard = function(cardKey) {
-      document.querySelector('.nav-btn[data-view="home"]').click();
-      setTimeout(() => {
-        const card = Array.from(document.querySelectorAll('.buvette-card')).find((el) => el.dataset.cardKey === cardKey);
-        if (!card) return;
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        card.classList.add('highlight-card');
-        setTimeout(() => card.classList.remove('highlight-card'), 1800);
-      }, 60);
-    };
-
     window.focusOnMapFromBtn = function(btn) {
-      const lat = parseCoord(btn.dataset.lat), lng = parseCoord(btn.dataset.lng), nom = btn.dataset.nom || '';
-      const iconEmoji = normalizePlaceType(btn.dataset.type) === 'bar' ? '🍷' : '🍺';
       document.querySelector('.nav-btn[data-view="map"]').click();
       setTimeout(() => {
-        initMapIfNeeded(); mapInstance.invalidateSize(); hasFittedOnce = true;
-        if (lat !== null && lng !== null) {
-          mapInstance.setView([lat, lng], 14);
-          L.popup().setLatLng([lat, lng]).setContent(`<strong>${iconEmoji} ${escapeHtml(nom)}</strong>`).openOn(mapInstance);
-        }
-      }, 100);
+        initMapIfNeeded(); mapInstance.invalidateSize();
+        const lat = Number(btn.dataset.lat), lng = Number(btn.dataset.lng);
+        if (Number.isFinite(lat) && Number.isFinite(lng)) mapInstance.setView([lat, lng], 14);
+      }, 80);
     };
 
-    document.getElementById('fitAllBtn').addEventListener('click', () => { initMapIfNeeded(); mapInstance.invalidateSize(); fitAllBuvettes(); hasFittedOnce = true; });
+    document.querySelectorAll('.nav-btn').forEach((btn) => btn.addEventListener('click', () => {
+      const target = btn.dataset.view;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + target));
+      if (target === 'map') { initMapIfNeeded(); setTimeout(() => mapInstance.invalidateSize(), 60); }
+    }));
+
+    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderHome(); });
+    document.getElementById('fitAllBtn').addEventListener('click', () => { initMapIfNeeded(); mapInstance.invalidateSize(); });
     document.getElementById('locateBtn').addEventListener('click', async () => {
-      const geoStatus = document.getElementById('geoStatus');
-      geoStatus.textContent = 'Recherche GPS...';
       try {
-        const pos = await getPositionWithFallback(9000);
-        initMapIfNeeded(); mapInstance.invalidateSize(); hasFittedOnce = true;
-        const { latitude, longitude } = pos.coords;
-        mapInstance.setView([latitude, longitude], 12);
+        const p = await getPositionWithFallback();
+        initMapIfNeeded(); mapInstance.setView([p.coords.latitude, p.coords.longitude], 12);
         if (userMarker) mapInstance.removeLayer(userMarker);
-        userMarker = L.circleMarker([latitude, longitude], { radius: 8, color: '#141715', weight: 2, fillColor: '#154734', fillOpacity: 0.95 }).addTo(mapInstance).bindPopup('Vous êtes ici').openPopup();
-        geoStatus.textContent = 'Position centrée sur vous.';
-      } catch (err) {
-        geoStatus.textContent = 'GPS refusé ou indisponible.';
-        openInfoModal('Localisation requise', buildGeoModalMessage(err, LOCATE_UNAVAILABLE_MSG), false);
-      }
+        userMarker = L.circleMarker([p.coords.latitude, p.coords.longitude], { radius: 8, fillColor: '#154734', fillOpacity: 0.95 }).addTo(mapInstance);
+      } catch (err) { openInfoModal('Localisation requise', buildGeoModalMessage(err, LOCATE_UNAVAILABLE_MSG), false); }
     });
 
-    (function syncCopyrightYear() {
-      const startYear = 2025, displayYear = Math.max(startYear, new Date().getFullYear());
-      const el = document.getElementById('copyrightText');
-      if (el) el.textContent = `© ${displayYear > startYear ? `${startYear}–${displayYear}` : `${startYear}`} FC Buvette · Tous droits réservés`;
-    })();
-
-        // =========================================================================
-    // MINI-JEU CACHÉ : LANCER DE FÛT (1 lancer = 1 partie · scores_fut)
-    // =========================================================================
-    (() => {
-      const PSEUDO_KEY = 'fcb_fut_pseudo';
-      const TOP_CACHE_KEY = 'fcb_fut_top_cache';
-
-      const modal = document.getElementById('secretGameModal');
-      const triggerBtn = document.getElementById('secretFutTrigger');
-      const closeBtn = document.getElementById('futCloseBtn');
-      const primaryBtn = document.getElementById('futPrimaryBtn');
-      const resetBtn = document.getElementById('futResetBtn');
-      const refreshTopBtn = document.getElementById('futRefreshTopBtn');
-      const finishPanel = document.getElementById('futFinishPanel');
-      const scoreForm = document.getElementById('futScoreForm');
-      const pseudoInput = document.getElementById('futPseudoInput');
-      const submitBtn = document.getElementById('futSubmitBtn');
-      const statusEl = document.getElementById('futScoreStatus');
-      const leaderboardBody = document.getElementById('futLeaderboardBody');
-
-      const hudDist = document.getElementById('futHudDist');
-      const hudScore = document.getElementById('futHudScore');
-      const hudBoost = document.getElementById('futHudBoost');
-      const hudPhase = document.getElementById('futHudPhase');
-      const hintEl = document.getElementById('futActionHint');
-
-      const canvas = document.getElementById('futCanvas');
-      const ctx = canvas?.getContext('2d');
-      if (!modal || !canvas || !ctx) return;
-
-      const PX_PER_METER = 14;
-      const GRAVITY = 420;
-      let rafId = null;
-      let lastTime = 0;
-      let scoreSubmitted = false;
-      let lastRunStats = null;
-      let highlightedId = null;
-
-      const state = {
-        phase: 'angle',
-        angleDeg: 38,
-        angleDir: 1,
-        power: 0.55,
-        powerDir: 1,
-        boostsLeft: 3,
-        x: 90,
-        y: 0,
-        vx: 0,
-        vy: 0,
-        rot: 0,
-        vRot: 0,
-        camX: 0,
-        camY: 0,
-        camZoom: 1,
-        trail: [],
-        maxDistM: 0,
-        pichets: 0,
-        tonnelles: 0,
-        stopTimer: 0,
-        objects: [],
-        particles: [],
-        nextSpawnX: 260
-      };
-
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.round(rect.width * dpr));
-        canvas.height = Math.max(1, Math.round(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    async function loadBuvettes() {
+      if (!API_URL) { renderHome(); return; }
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        buvettes = Array.isArray(data.buvettes) ? data.buvettes : [];
+        renderHome(); renderMarkers();
+      } catch (_) {
+        document.getElementById('homeList').innerHTML = '<div class="empty-box">Lecture impossible.</div>';
       }
+    }
 
-      function getGroundY() {
-        return Math.max(180, canvas.getBoundingClientRect().height - 46);
+    // Chargement différé de lancer-de-fut.js au premier clic
+    document.getElementById('secretFutTrigger').addEventListener('click', async () => {
+      if (!futModulePromise) {
+        futModulePromise = import(`./lancer-de-fut.js?v=${encodeURIComponent(FUT_SCRIPT_VERSION)}`);
       }
-
-      function computeGrade(score) {
-        if (score >= 1000) return 'Satellisé au-dessus du chapiteau';
-        if (score >= 600) return 'Légende de la buvette';
-        if (score >= 300) return 'Tournée du patron';
-        if (score >= 100) return 'Demi tiède';
-        return 'Fût percé';
-      }
-
-      function spawnParticles(x, y, color, count = 10) {
-        for (let i = 0; i < count; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const spd = 40 + Math.random() * 140;
-          state.particles.push({
-            x,
-            y,
-            vx: Math.cos(a) * spd,
-            vy: Math.sin(a) * spd - 40,
-            life: 0.45 + Math.random() * 0.35,
-            color
-          });
-        }
-      }
-
-      function generateObjectsUpTo(targetX) {
-        const groundY = getGroundY();
-        while (state.nextSpawnX < targetX) {
-          const x = state.nextSpawnX;
-          const r = Math.random();
-          if (r < 0.32) {
-            state.objects.push({ type: 'tonnelle', x, y: groundY - 62, w: 78, h: 26, hitCooldown: 0, bounceAnim: 0 });
-          } else if (r < 0.65) {
-            state.objects.push({ type: 'pichet', x, y: groundY - (75 + Math.random() * 135), r: 15, taken: false });
-          } else {
-            state.objects.push({ type: 'vide', x, y: groundY - (65 + Math.random() * 115), r: 14, taken: false });
-          }
-          state.nextSpawnX += 150 + Math.random() * 120;
-        }
-      }
-
-      function resetGame() {
-        resizeCanvas();
-        const groundY = getGroundY();
-        Object.assign(state, {
-          phase: 'angle',
-          angleDeg: 38,
-          angleDir: 1,
-          power: 0.55,
-          powerDir: 1,
-          boostsLeft: 3,
-          x: 90,
-          y: groundY - 22,
-          vx: 0,
-          vy: 0,
-          rot: 0,
-          vRot: 0,
-          camX: 0,
-          camY: 0,
-          camZoom: 1,
-          trail: [],
-          maxDistM: 0,
-          pichets: 0,
-          tonnelles: 0,
-          stopTimer: 0,
-          objects: [],
-          particles: [],
-          nextSpawnX: 280
-        });
-        generateObjectsUpTo(2000);
-        scoreSubmitted = false;
-        lastRunStats = null;
-        submitBtn.disabled = false;
-        statusEl.textContent = '';
-        finishPanel.classList.add('hidden');
-        primaryBtn.disabled = false;
-        primaryBtn.textContent = 'Fixer l’angle';
-        hintEl.textContent = 'Tape / Clique pour fixer l’angle';
-        updateHud();
-      }
-
-      function handlePrimaryAction() {
-        if (state.phase === 'angle') {
-          state.phase = 'power';
-          primaryBtn.textContent = 'Lancer le fût !';
-          hintEl.textContent = 'Tape / Clique pour déclencher la pression';
-          updateHud();
-          return;
-        }
-        if (state.phase === 'power') {
-          const rad = (state.angleDeg * Math.PI) / 180;
-          const speed = 360 + state.power * 520;
-          state.vx = Math.cos(rad) * speed;
-          state.vy = -Math.sin(rad) * speed;
-          state.vRot = 5 + state.power * 7;
-          state.phase = 'flight';
-          primaryBtn.textContent = 'Coup de pression (mousse)';
-          hintEl.textContent = 'En vol : tape pour un coup de mousse vers le haut';
-          spawnParticles(state.x, state.y, '#fde047', 14);
-          updateHud();
-          return;
-        }
-        if (state.phase === 'flight' && state.boostsLeft > 0) {
-          state.boostsLeft -= 1;
-          state.vy = Math.min(state.vy, -120) - 210;
-          state.vx *= 1.08;
-          state.vRot += 3.5;
-          spawnParticles(state.x, state.y + 10, '#f8fafc', 14);
-          updateHud();
-        }
-      }
-
-      function endRun() {
-        state.phase = 'ended';
-        primaryBtn.disabled = true;
-        primaryBtn.textContent = 'Lancer terminé';
-        hintEl.textContent = 'Entre ton pseudo pour enregistrer ce lancer';
-        const distanceM = Math.max(0, Math.round(state.maxDistM));
-        const score = distanceM + (state.pichets * 25) + (state.tonnelles * 15);
-        const grade = computeGrade(score);
-        lastRunStats = { distanceM, pichets: state.pichets, tonnelles: state.tonnelles, score, grade };
-        document.getElementById('futGradeLabel').textContent = grade;
-        document.getElementById('futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.tonnelles} tonnelles`;
-        document.getElementById('futFinalScore').textContent = `${score} pts`;
-        finishPanel.classList.remove('hidden');
-        updateHud();
-      }
-
-      function updateHud() {
-        const distM = Math.max(0, Math.round(state.maxDistM));
-        const score = distM + (state.pichets * 25) + (state.tonnelles * 15);
-        hudDist.textContent = `${distM} m`;
-        hudScore.textContent = String(score);
-        hudBoost.textContent = `${state.boostsLeft}/3`;
-        hudPhase.textContent = ({ angle: 'Angle', power: 'Pression', flight: 'En vol', ended: 'Terminé' })[state.phase] || state.phase;
-      }
-
-      function updateCamera(dt) {
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width;
-        const groundY = getGroundY();
-
-        if (state.phase === 'angle' || state.phase === 'power') {
-          state.camX += (0 - state.camX) * Math.min(1, dt * 8);
-          state.camY += (0 - state.camY) * Math.min(1, dt * 8);
-          state.camZoom += (1 - state.camZoom) * Math.min(1, dt * 6);
-          return;
-        }
-
-        const lookAhead = Math.min(180, Math.max(40, state.vx * 0.28));
-        const targetCamX = Math.max(0, state.x - w * 0.34 + lookAhead);
-        const altitude = Math.max(0, groundY - state.y);
-        const targetZoom = Math.max(0.72, Math.min(1, 1 - altitude / 950));
-        const targetCamY = Math.min(0, -(groundY - state.y) * 0.22 * (1 - targetZoom));
-
-        state.camX += (targetCamX - state.camX) * Math.min(1, dt * 9.5);
-        state.camY += (targetCamY - state.camY) * Math.min(1, dt * 7);
-        state.camZoom += (targetZoom - state.camZoom) * Math.min(1, dt * 4.5);
-      }
-
-      function updateGame(dt) {
-        if (state.phase === 'angle') {
-          state.angleDeg += state.angleDir * 68 * dt;
-          if (state.angleDeg >= 72) { state.angleDeg = 72; state.angleDir = -1; }
-          if (state.angleDeg <= 16) { state.angleDeg = 16; state.angleDir = 1; }
-          updateCamera(dt);
-          return;
-        }
-        if (state.phase === 'power') {
-          state.power += state.powerDir * 1.15 * dt;
-          if (state.power >= 1) { state.power = 1; state.powerDir = -1; }
-          if (state.power <= 0.1) { state.power = 0.1; state.powerDir = 1; }
-          updateCamera(dt);
-          return;
-        }
-        if (state.phase === 'flight') {
-          const groundY = getGroundY();
-          state.vy += GRAVITY * dt;
-          state.vx *= Math.pow(0.96, dt);
-          state.x += state.vx * dt;
-          state.y += state.vy * dt;
-          state.rot += state.vRot * dt;
-
-          state.trail.push({ x: state.x, y: state.y, life: 1 });
-          if (state.trail.length > 36) state.trail.shift();
-
-          const distM = Math.max(0, (state.x - 90) / PX_PER_METER);
-          if (distM > state.maxDistM) state.maxDistM = distM;
-          generateObjectsUpTo(state.x + 1400);
-
-          for (const obj of state.objects) {
-            if (obj.hitCooldown > 0) obj.hitCooldown -= dt;
-            if (obj.bounceAnim > 0) obj.bounceAnim = Math.max(0, obj.bounceAnim - dt * 3);
-            if (obj.type === 'tonnelle' && obj.hitCooldown <= 0) {
-              if (state.x + 20 > obj.x && state.x - 20 < obj.x + obj.w && state.y + 14 >= obj.y && state.y - 14 <= obj.y + obj.h && state.vy > 0) {
-                state.vy = -Math.max(270, Math.abs(state.vy) * 0.86);
-                state.vx *= 1.15;
-                state.vRot = 8.5;
-                state.tonnelles += 1;
-                obj.hitCooldown = 0.4;
-                obj.bounceAnim = 1;
-                spawnParticles(state.x, obj.y, '#f5b700', 12);
-              }
-            } else if (!obj.taken) {
-              const dx = state.x - obj.x;
-              const dy = state.y - obj.y;
-              if (dx * dx + dy * dy < (obj.r + 19) * (obj.r + 19)) {
-                obj.taken = true;
-                if (obj.type === 'pichet') {
-                  state.vy = Math.min(state.vy, -80) - 235;
-                  state.vx *= 1.1;
-                  state.pichets += 1;
-                  state.maxDistM += 25;
-                  spawnParticles(obj.x, obj.y, '#fbbf24', 14);
-                } else {
-                  state.vy += 240;
-                  state.vx *= 0.86;
-                  spawnParticles(obj.x, obj.y, '#94a3b8', 10);
-                }
-              }
-            }
-          }
-
-          if (state.y >= groundY - 14) {
-            state.y = groundY - 14;
-            if (Math.abs(state.vy) > 95) {
-              state.vy = -state.vy * 0.42;
-              state.vx *= 0.78;
-              state.vRot = state.vx * 0.03;
-              spawnParticles(state.x, groundY, '#65a30d', 8);
-            } else {
-              state.vy = 0;
-              state.vx *= Math.pow(0.22, dt);
-              state.vRot = state.vx * 0.025;
-              if (Math.abs(state.vx) < 12) {
-                state.stopTimer += dt;
-                if (state.stopTimer >= 0.55) endRun();
-              }
-            }
-          }
-          updateHud();
-        }
-
-        updateCamera(dt);
-
-        for (let i = state.trail.length - 1; i >= 0; i--) {
-          state.trail[i].life -= dt * 1.4;
-          if (state.trail[i].life <= 0) state.trail.splice(i, 1);
-        }
-        for (let i = state.particles.length - 1; i >= 0; i--) {
-          const p = state.particles[i];
-          p.life -= dt;
-          p.vy += 260 * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          if (p.life <= 0) state.particles.splice(i, 1);
-        }
-      }
-
-      function drawKeg(x, y, rot) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot);
-
-        const grad = ctx.createLinearGradient(0, -14, 0, 14);
-        grad.addColorStop(0, '#64748b');
-        grad.addColorStop(0.35, '#e2e8f0');
-        grad.addColorStop(0.75, '#475569');
-        grad.addColorStop(1, '#1e293b');
-
-        ctx.fillStyle = grad;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(-22, -13, 44, 26, 8);
-        ctx.fill();
-        ctx.stroke();
-
-        // Cerclages de renfort
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(-13, -13, 4, 26);
-        ctx.fillRect(9, -13, 4, 26);
-
-        // Bande dorée FC Buvette
-        ctx.fillStyle = '#d9820b';
-        ctx.fillRect(-8, -5, 16, 10);
-
-        // Bouchon / valve
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillRect(-3, -16, 6, 3);
-        ctx.restore();
-      }
-
-      function drawGame() {
-        const rect = canvas.getBoundingClientRect();
-        const w = rect.width;
-        const h = rect.height;
-        const groundY = getGroundY();
-
-        ctx.clearRect(0, 0, w, h);
-
-        // Ciel réaliste avec parallaxe
-        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        sky.addColorStop(0, '#16384d');
-        sky.addColorStop(0.65, '#3b6e84');
-        sky.addColorStop(1, '#a9c7c9');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, w, h);
-
-        // Nuages (parallaxe lente)
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
-        for (let i = 0; i < 6; i++) {
-          const cx = ((i * 260 - state.camX * 0.14) % (w + 260) + (w + 260)) % (w + 260) - 130;
-          const cy = 36 + (i % 3) * 24;
-          ctx.beginPath();
-          ctx.ellipse(cx, cy, 42, 12, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Tribunes / chapiteau lointain
-        const standOffset = -(state.camX * 0.35) % 140;
-        ctx.fillStyle = 'rgba(20, 46, 36, 0.45)';
-        for (let sx = standOffset - 140; sx < w + 140; sx += 140) {
-          ctx.fillRect(sx, groundY - 46, 124, 46);
-          ctx.fillStyle = 'rgba(246, 231, 203, 0.22)';
-          ctx.fillRect(sx + 8, groundY - 38, 108, 8);
-          ctx.fillStyle = 'rgba(20, 46, 36, 0.45)';
-        }
-
-        // Caméra centrée sur le fût avec zoom dynamique
-        ctx.save();
-        const anchorX = w * 0.34;
-        const anchorY = groundY - 22;
-        ctx.translate(anchorX, anchorY);
-        ctx.scale(state.camZoom, state.camZoom);
-        ctx.translate(-(state.x + 90), -(state.y + state.camY * 0.25));
-
-        // Sol et pelouse continue
-        const worldStart = state.x - w * 2;
-        const worldSpan = w * 4;
-        const turfGrad = ctx.createLinearGradient(0, groundY, 0, groundY + 140);
-        turfGrad.addColorStop(0, '#2d6a3e');
-        turfGrad.addColorStop(0.25, '#1e4d2b');
-        turfGrad.addColorStop(1, '#122918');
-        ctx.fillStyle = turfGrad;
-        ctx.fillRect(worldStart, groundY, worldSpan, 240);
-
-        // Ligne de touche
-        ctx.fillStyle = '#f4f1ea';
-        ctx.fillRect(worldStart, groundY, worldSpan, 3);
-
-        // Bornes métriques tous les 25 m
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-        ctx.fillStyle = '#faf8f3';
-        ctx.font = '700 11px "IBM Plex Mono", monospace';
-        const firstMeter = Math.max(0, Math.floor((state.x - 900) / PX_PER_METER / 25) * 25);
-        for (let m = firstMeter; m < firstMeter + 120; m += 25) {
-          const wx = 90 + m * PX_PER_METER;
-          ctx.beginPath();
-          ctx.moveTo(wx, groundY - 16);
-          ctx.lineTo(wx, groundY + 18);
-          ctx.stroke();
-          ctx.fillText(`${m} m`, wx + 4, groundY + 15);
-        }
-
-        // Traînée de vol
-        for (let i = 0; i < state.trail.length; i++) {
-          const t = state.trail[i];
-          ctx.fillStyle = `rgba(250, 248, 243, ${t.life * 0.35})`;
-          ctx.beginPath();
-          ctx.arc(t.x, t.y, 4 + (i / state.trail.length) * 5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Obstacles & bonus
-        for (const obj of state.objects) {
-          if (Math.abs(obj.x - state.x) > w * 1.4) continue;
-          if (obj.type === 'tonnelle') {
-            const oy = obj.bounceAnim * 9;
-            ctx.fillStyle = '#475569';
-            ctx.fillRect(obj.x + 4, obj.y + oy + obj.h, 4, groundY - (obj.y + oy + obj.h));
-            ctx.fillRect(obj.x + obj.w - 8, obj.y + oy + obj.h, 4, groundY - (obj.y + oy + obj.h));
-            ctx.fillStyle = '#9e2a2b';
-            ctx.fillRect(obj.x, obj.y + oy, obj.w, obj.h);
-            ctx.fillStyle = '#faf8f3';
-            for (let rx = obj.x + 12; rx < obj.x + obj.w - 8; rx += 24) {
-              ctx.fillRect(rx, obj.y + oy, 12, obj.h);
-            }
-          } else if (!obj.taken && obj.type === 'pichet') {
-            ctx.fillStyle = '#d9820b';
-            ctx.beginPath();
-            ctx.roundRect(obj.x - 11, obj.y - 14, 22, 28, 4);
-            ctx.fill();
-            ctx.fillStyle = '#fef9c3';
-            ctx.fillRect(obj.x - 11, obj.y - 18, 22, 7);
-          } else if (!obj.taken && obj.type === 'vide') {
-            ctx.fillStyle = '#64748b';
-            ctx.beginPath();
-            ctx.arc(obj.x, obj.y, obj.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-        }
-
-        // Visée angle / pression
-        if (state.phase === 'angle' || state.phase === 'power') {
-          const rad = (state.angleDeg * Math.PI) / 180;
-          const len = 48 + state.power * 62;
-          ctx.strokeStyle = '#f6e7cb';
-          ctx.setLineDash([6, 5]);
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(state.x, state.y);
-          ctx.lineTo(state.x + Math.cos(rad) * len, state.y - Math.sin(rad) * len);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-
-        // Ombre portée au sol
-        const alt = Math.max(0, groundY - state.y);
-        const shadowScale = Math.max(0.25, 1 - alt / 320);
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
-        ctx.beginPath();
-        ctx.ellipse(state.x, groundY + 4, 24 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Fût
-        drawKeg(state.x, state.y, state.rot);
-
-        // Particules
-        for (const p of state.particles) {
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.max(0, p.life * 1.3);
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        ctx.restore();
-      }
-
-      function loop(ts) {
-        if (!lastTime) lastTime = ts;
-        const dt = Math.min(0.05, (ts - lastTime) / 1000);
-        lastTime = ts;
-        updateGame(dt);
-        drawGame();
-        rafId = requestAnimationFrame(loop);
-      }
-
-      function renderLeaderboard(rows, highlightId = null) {
-        if (!Array.isArray(rows) || !rows.length) {
-          leaderboardBody.innerHTML = '<tr><td colspan="5" class="fut-empty">Aucun score pour le moment.</td></tr>';
-          return;
-        }
-        leaderboardBody.innerHTML = rows.map((row, idx) => `<tr class="${highlightId && row.id === highlightId ? 'is-player' : ''}"><td>${idx + 1}</td><td>${escapeHtml(row.pseudo || 'Anonyme')}</td><td>${Number(row.score) || 0}</td><td>${Number(row.distance_m) || 0} m</td><td>${escapeHtml(row.grade || '')}</td></tr>`).join('');
-      }
-
-      async function fetchLeaderboard() {
-        const cached = JSON.parse(localStorage.getItem(TOP_CACHE_KEY) || '[]');
-        renderLeaderboard(cached, highlightedId);
-        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) return;
-        try {
-          const res = await fetch(`${API_URL}?action=top_fut&limit=10`);
-          const data = await res.json();
-          if (data && data.ok && Array.isArray(data.top)) {
-            localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top));
-            renderLeaderboard(data.top, highlightedId);
-          }
-        } catch (_) {}
-      }
-
-      function openFutModal() {
-        modal.classList.add('open');
-        try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
-        resetGame();
-        fetchLeaderboard();
-        lastTime = 0;
-        rafId = requestAnimationFrame(loop);
-      }
-
-      window.closeFutModal = function() {
-        modal.classList.remove('open');
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = null;
-      };
-
-      scoreForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!lastRunStats || scoreSubmitted) return;
-        const pseudo = (pseudoInput.value || 'Anonyme').trim().slice(0, 18) || 'Anonyme';
-        try { localStorage.setItem(PSEUDO_KEY, pseudo); } catch (_) {}
-        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
-          statusEl.textContent = 'API_URL non configurée : score non envoyé au Sheet.';
-          return;
-        }
-        submitBtn.disabled = true;
-        statusEl.textContent = 'Envoi du score dans scores_fut…';
-        try {
-          const res = await fetch(API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'submit_score_fut',
-              pseudo,
-              distance_m: lastRunStats.distanceM,
-              pichets: lastRunStats.pichets,
-              tonnelles: lastRunStats.tonnelles,
-              grade: lastRunStats.grade
-            })
-          });
-          const data = await res.json();
-          if (!data || !data.ok) throw new Error('Réponse invalide');
-          scoreSubmitted = true;
-          highlightedId = data.id || null;
-          localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top || []));
-          statusEl.textContent = data.rank ? `Enregistré ! Tu es #${data.rank} au classement.` : 'Score enregistré dans le Sheet.';
-          renderLeaderboard(data.top || [], highlightedId);
-        } catch (_) {
-          submitBtn.disabled = false;
-          statusEl.textContent = 'Erreur réseau lors de l’envoi. Réessaie.';
-        }
-      });
-
-      triggerBtn?.addEventListener('click', openFutModal);
-      closeBtn?.addEventListener('click', window.closeFutModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) window.closeFutModal(); });
-      resetBtn?.addEventListener('click', resetGame);
-      refreshTopBtn?.addEventListener('click', fetchLeaderboard);
-      primaryBtn?.addEventListener('click', handlePrimaryAction);
-      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
-      window.addEventListener('resize', () => { if (modal.classList.contains('open')) resizeCanvas(); });
-    })();
-
-      triggerBtn?.addEventListener('click', openFutModal);
-      closeBtn?.addEventListener('click', window.closeFutModal);
-      modal.addEventListener('click', (e) => { if (e.target === modal) window.closeFutModal(); });
-      resetBtn?.addEventListener('click', resetGame);
-      refreshTopBtn?.addEventListener('click', fetchLeaderboard);
-      primaryBtn?.addEventListener('click', handlePrimaryAction);
-      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
-      window.addEventListener('resize', () => { if (modal.classList.contains('open')) resizeCanvas(); });
-    })();
+      const mod = await futModulePromise;
+      mod.openFutModal({ apiUrl: API_URL, escapeHtml });
+    });
 
     document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
     loadBuvettes();
