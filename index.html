@@ -1605,7 +1605,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const INSTAGRAM_URL = 'https://www.instagram.com//';
+    const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/';
     const MAX_DISTANCE_METERS = 200;
     const ENABLE_PARODY_ADS = false;
 
@@ -2398,7 +2398,7 @@
       if (el) el.textContent = `© ${displayYear > startYear ? `${startYear}–${displayYear}` : `${startYear}`} FC Buvette · Tous droits réservés`;
     })();
 
-    // =========================================================================
+        // =========================================================================
     // MINI-JEU CACHÉ : LANCER DE FÛT (1 lancer = 1 partie · scores_fut)
     // =========================================================================
     (() => {
@@ -2428,14 +2428,38 @@
       const ctx = canvas?.getContext('2d');
       if (!modal || !canvas || !ctx) return;
 
-      const PX_PER_METER = 14, GRAVITY = 420;
-      let rafId = null, lastTime = 0, scoreSubmitted = false, lastRunStats = null, highlightedId = null;
+      const PX_PER_METER = 14;
+      const GRAVITY = 420;
+      let rafId = null;
+      let lastTime = 0;
+      let scoreSubmitted = false;
+      let lastRunStats = null;
+      let highlightedId = null;
 
       const state = {
-        phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
-        boostsLeft: 3, x: 90, y: 0, vx: 0, vy: 0, rot: 0, vRot: 0,
-        camX: 0, maxDistM: 0, pichets: 0, tonnelles: 0, stopTimer: 0,
-        objects: [], particles: [], nextSpawnX: 260
+        phase: 'angle',
+        angleDeg: 38,
+        angleDir: 1,
+        power: 0.55,
+        powerDir: 1,
+        boostsLeft: 3,
+        x: 90,
+        y: 0,
+        vx: 0,
+        vy: 0,
+        rot: 0,
+        vRot: 0,
+        camX: 0,
+        camY: 0,
+        camZoom: 1,
+        trail: [],
+        maxDistM: 0,
+        pichets: 0,
+        tonnelles: 0,
+        stopTimer: 0,
+        objects: [],
+        particles: [],
+        nextSpawnX: 260
       };
 
       function resizeCanvas() {
@@ -2446,7 +2470,9 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function getGroundY() { return Math.max(180, canvas.getBoundingClientRect().height - 46); }
+      function getGroundY() {
+        return Math.max(180, canvas.getBoundingClientRect().height - 46);
+      }
 
       function computeGrade(score) {
         if (score >= 1000) return 'Satellisé au-dessus du chapiteau';
@@ -2458,18 +2484,31 @@
 
       function spawnParticles(x, y, color, count = 10) {
         for (let i = 0; i < count; i++) {
-          const a = Math.random() * Math.PI * 2, spd = 40 + Math.random() * 140;
-          state.particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 40, life: 0.45 + Math.random() * 0.35, color });
+          const a = Math.random() * Math.PI * 2;
+          const spd = 40 + Math.random() * 140;
+          state.particles.push({
+            x,
+            y,
+            vx: Math.cos(a) * spd,
+            vy: Math.sin(a) * spd - 40,
+            life: 0.45 + Math.random() * 0.35,
+            color
+          });
         }
       }
 
       function generateObjectsUpTo(targetX) {
         const groundY = getGroundY();
         while (state.nextSpawnX < targetX) {
-          const x = state.nextSpawnX, r = Math.random();
-          if (r < 0.32) state.objects.push({ type: 'tonnelle', x, y: groundY - 58, w: 74, h: 24, hitCooldown: 0, bounceAnim: 0 });
-          else if (r < 0.65) state.objects.push({ type: 'pichet', x, y: groundY - (75 + Math.random() * 125), r: 15, taken: false });
-          else state.objects.push({ type: 'vide', x, y: groundY - (65 + Math.random() * 115), r: 14, taken: false });
+          const x = state.nextSpawnX;
+          const r = Math.random();
+          if (r < 0.32) {
+            state.objects.push({ type: 'tonnelle', x, y: groundY - 62, w: 78, h: 26, hitCooldown: 0, bounceAnim: 0 });
+          } else if (r < 0.65) {
+            state.objects.push({ type: 'pichet', x, y: groundY - (75 + Math.random() * 135), r: 15, taken: false });
+          } else {
+            state.objects.push({ type: 'vide', x, y: groundY - (65 + Math.random() * 115), r: 14, taken: false });
+          }
           state.nextSpawnX += 150 + Math.random() * 120;
         }
       }
@@ -2478,41 +2517,77 @@
         resizeCanvas();
         const groundY = getGroundY();
         Object.assign(state, {
-          phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
-          boostsLeft: 3, x: 90, y: groundY - 22, vx: 0, vy: 0, rot: 0, vRot: 0,
-          camX: 0, maxDistM: 0, pichets: 0, tonnelles: 0, stopTimer: 0,
-          objects: [], particles: [], nextSpawnX: 280
+          phase: 'angle',
+          angleDeg: 38,
+          angleDir: 1,
+          power: 0.55,
+          powerDir: 1,
+          boostsLeft: 3,
+          x: 90,
+          y: groundY - 22,
+          vx: 0,
+          vy: 0,
+          rot: 0,
+          vRot: 0,
+          camX: 0,
+          camY: 0,
+          camZoom: 1,
+          trail: [],
+          maxDistM: 0,
+          pichets: 0,
+          tonnelles: 0,
+          stopTimer: 0,
+          objects: [],
+          particles: [],
+          nextSpawnX: 280
         });
-        generateObjectsUpTo(1800);
-        scoreSubmitted = false; lastRunStats = null; submitBtn.disabled = false;
-        statusEl.textContent = ''; finishPanel.classList.add('hidden');
-        primaryBtn.disabled = false; primaryBtn.textContent = 'Fixer l’angle';
+        generateObjectsUpTo(2000);
+        scoreSubmitted = false;
+        lastRunStats = null;
+        submitBtn.disabled = false;
+        statusEl.textContent = '';
+        finishPanel.classList.add('hidden');
+        primaryBtn.disabled = false;
+        primaryBtn.textContent = 'Fixer l’angle';
         hintEl.textContent = 'Tape / Clique pour fixer l’angle';
         updateHud();
       }
 
       function handlePrimaryAction() {
         if (state.phase === 'angle') {
-          state.phase = 'power'; primaryBtn.textContent = 'Lancer le fût !';
-          hintEl.textContent = 'Tape / Clique pour déclencher la pression'; updateHud(); return;
+          state.phase = 'power';
+          primaryBtn.textContent = 'Lancer le fût !';
+          hintEl.textContent = 'Tape / Clique pour déclencher la pression';
+          updateHud();
+          return;
         }
         if (state.phase === 'power') {
-          const rad = (state.angleDeg * Math.PI) / 180, speed = 360 + state.power * 520;
-          state.vx = Math.cos(rad) * speed; state.vy = -Math.sin(rad) * speed;
-          state.vRot = 5 + state.power * 7; state.phase = 'flight';
+          const rad = (state.angleDeg * Math.PI) / 180;
+          const speed = 360 + state.power * 520;
+          state.vx = Math.cos(rad) * speed;
+          state.vy = -Math.sin(rad) * speed;
+          state.vRot = 5 + state.power * 7;
+          state.phase = 'flight';
           primaryBtn.textContent = 'Coup de pression (mousse)';
           hintEl.textContent = 'En vol : tape pour un coup de mousse vers le haut';
-          spawnParticles(state.x, state.y, '#fde047', 14); updateHud(); return;
+          spawnParticles(state.x, state.y, '#fde047', 14);
+          updateHud();
+          return;
         }
         if (state.phase === 'flight' && state.boostsLeft > 0) {
-          state.boostsLeft -= 1; state.vy = Math.min(state.vy, -120) - 210;
-          state.vx *= 1.08; state.vRot += 3.5;
-          spawnParticles(state.x, state.y + 10, '#f8fafc', 12); updateHud();
+          state.boostsLeft -= 1;
+          state.vy = Math.min(state.vy, -120) - 210;
+          state.vx *= 1.08;
+          state.vRot += 3.5;
+          spawnParticles(state.x, state.y + 10, '#f8fafc', 14);
+          updateHud();
         }
       }
 
       function endRun() {
-        state.phase = 'ended'; primaryBtn.disabled = true; primaryBtn.textContent = 'Lancer terminé';
+        state.phase = 'ended';
+        primaryBtn.disabled = true;
+        primaryBtn.textContent = 'Lancer terminé';
         hintEl.textContent = 'Entre ton pseudo pour enregistrer ce lancer';
         const distanceM = Math.max(0, Math.round(state.maxDistM));
         const score = distanceM + (state.pichets * 25) + (state.tonnelles * 15);
@@ -2528,8 +2603,33 @@
       function updateHud() {
         const distM = Math.max(0, Math.round(state.maxDistM));
         const score = distM + (state.pichets * 25) + (state.tonnelles * 15);
-        hudDist.textContent = `${distM} m`; hudScore.textContent = String(score); hudBoost.textContent = `${state.boostsLeft}/3`;
+        hudDist.textContent = `${distM} m`;
+        hudScore.textContent = String(score);
+        hudBoost.textContent = `${state.boostsLeft}/3`;
         hudPhase.textContent = ({ angle: 'Angle', power: 'Pression', flight: 'En vol', ended: 'Terminé' })[state.phase] || state.phase;
+      }
+
+      function updateCamera(dt) {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const groundY = getGroundY();
+
+        if (state.phase === 'angle' || state.phase === 'power') {
+          state.camX += (0 - state.camX) * Math.min(1, dt * 8);
+          state.camY += (0 - state.camY) * Math.min(1, dt * 8);
+          state.camZoom += (1 - state.camZoom) * Math.min(1, dt * 6);
+          return;
+        }
+
+        const lookAhead = Math.min(180, Math.max(40, state.vx * 0.28));
+        const targetCamX = Math.max(0, state.x - w * 0.34 + lookAhead);
+        const altitude = Math.max(0, groundY - state.y);
+        const targetZoom = Math.max(0.72, Math.min(1, 1 - altitude / 950));
+        const targetCamY = Math.min(0, -(groundY - state.y) * 0.22 * (1 - targetZoom));
+
+        state.camX += (targetCamX - state.camX) * Math.min(1, dt * 9.5);
+        state.camY += (targetCamY - state.camY) * Math.min(1, dt * 7);
+        state.camZoom += (targetZoom - state.camZoom) * Math.min(1, dt * 4.5);
       }
 
       function updateGame(dt) {
@@ -2537,105 +2637,290 @@
           state.angleDeg += state.angleDir * 68 * dt;
           if (state.angleDeg >= 72) { state.angleDeg = 72; state.angleDir = -1; }
           if (state.angleDeg <= 16) { state.angleDeg = 16; state.angleDir = 1; }
+          updateCamera(dt);
           return;
         }
         if (state.phase === 'power') {
           state.power += state.powerDir * 1.15 * dt;
           if (state.power >= 1) { state.power = 1; state.powerDir = -1; }
           if (state.power <= 0.1) { state.power = 0.1; state.powerDir = 1; }
+          updateCamera(dt);
           return;
         }
         if (state.phase === 'flight') {
           const groundY = getGroundY();
-          state.vy += GRAVITY * dt; state.vx *= Math.pow(0.96, dt);
-          state.x += state.vx * dt; state.y += state.vy * dt; state.rot += state.vRot * dt;
+          state.vy += GRAVITY * dt;
+          state.vx *= Math.pow(0.96, dt);
+          state.x += state.vx * dt;
+          state.y += state.vy * dt;
+          state.rot += state.vRot * dt;
+
+          state.trail.push({ x: state.x, y: state.y, life: 1 });
+          if (state.trail.length > 36) state.trail.shift();
+
           const distM = Math.max(0, (state.x - 90) / PX_PER_METER);
           if (distM > state.maxDistM) state.maxDistM = distM;
-          generateObjectsUpTo(state.x + 1200);
+          generateObjectsUpTo(state.x + 1400);
 
           for (const obj of state.objects) {
             if (obj.hitCooldown > 0) obj.hitCooldown -= dt;
             if (obj.bounceAnim > 0) obj.bounceAnim = Math.max(0, obj.bounceAnim - dt * 3);
             if (obj.type === 'tonnelle' && obj.hitCooldown <= 0) {
-              if (state.x + 18 > obj.x && state.x - 18 < obj.x + obj.w && state.y + 14 >= obj.y && state.y - 14 <= obj.y + obj.h && state.vy > 0) {
-                state.vy = -Math.max(260, Math.abs(state.vy) * 0.85); state.vx *= 1.15; state.vRot = 8;
-                state.tonnelles += 1; obj.hitCooldown = 0.4; obj.bounceAnim = 1; spawnParticles(state.x, obj.y, '#f5b700', 10);
+              if (state.x + 20 > obj.x && state.x - 20 < obj.x + obj.w && state.y + 14 >= obj.y && state.y - 14 <= obj.y + obj.h && state.vy > 0) {
+                state.vy = -Math.max(270, Math.abs(state.vy) * 0.86);
+                state.vx *= 1.15;
+                state.vRot = 8.5;
+                state.tonnelles += 1;
+                obj.hitCooldown = 0.4;
+                obj.bounceAnim = 1;
+                spawnParticles(state.x, obj.y, '#f5b700', 12);
               }
             } else if (!obj.taken) {
-              const dx = state.x - obj.x, dy = state.y - obj.y;
-              if (dx * dx + dy * dy < (obj.r + 18) * (obj.r + 18)) {
+              const dx = state.x - obj.x;
+              const dy = state.y - obj.y;
+              if (dx * dx + dy * dy < (obj.r + 19) * (obj.r + 19)) {
                 obj.taken = true;
-                if (obj.type === 'pichet') { state.vy = Math.min(state.vy, -80) - 230; state.vx *= 1.1; state.pichets += 1; state.maxDistM += 25; spawnParticles(obj.x, obj.y, '#fbbf24', 12); }
-                else { state.vy += 240; state.vx *= 0.86; spawnParticles(obj.x, obj.y, '#94a3b8', 10); }
+                if (obj.type === 'pichet') {
+                  state.vy = Math.min(state.vy, -80) - 235;
+                  state.vx *= 1.1;
+                  state.pichets += 1;
+                  state.maxDistM += 25;
+                  spawnParticles(obj.x, obj.y, '#fbbf24', 14);
+                } else {
+                  state.vy += 240;
+                  state.vx *= 0.86;
+                  spawnParticles(obj.x, obj.y, '#94a3b8', 10);
+                }
               }
             }
           }
 
           if (state.y >= groundY - 14) {
             state.y = groundY - 14;
-            if (Math.abs(state.vy) > 95) { state.vy = -state.vy * 0.42; state.vx *= 0.78; state.vRot = state.vx * 0.03; spawnParticles(state.x, groundY, '#65a30d', 6); }
-            else { state.vy = 0; state.vx *= Math.pow(0.22, dt); state.vRot = state.vx * 0.025; if (Math.abs(state.vx) < 12) { state.stopTimer += dt; if (state.stopTimer >= 0.55) endRun(); } }
+            if (Math.abs(state.vy) > 95) {
+              state.vy = -state.vy * 0.42;
+              state.vx *= 0.78;
+              state.vRot = state.vx * 0.03;
+              spawnParticles(state.x, groundY, '#65a30d', 8);
+            } else {
+              state.vy = 0;
+              state.vx *= Math.pow(0.22, dt);
+              state.vRot = state.vx * 0.025;
+              if (Math.abs(state.vx) < 12) {
+                state.stopTimer += dt;
+                if (state.stopTimer >= 0.55) endRun();
+              }
+            }
           }
-          const targetCam = Math.max(0, state.x - canvas.getBoundingClientRect().width * 0.3);
-          state.camX += (targetCam - state.camX) * Math.min(1, dt * 8);
           updateHud();
         }
+
+        updateCamera(dt);
+
+        for (let i = state.trail.length - 1; i >= 0; i--) {
+          state.trail[i].life -= dt * 1.4;
+          if (state.trail[i].life <= 0) state.trail.splice(i, 1);
+        }
         for (let i = state.particles.length - 1; i >= 0; i--) {
-          const p = state.particles[i]; p.life -= dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          const p = state.particles[i];
+          p.life -= dt;
+          p.vy += 260 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
           if (p.life <= 0) state.particles.splice(i, 1);
         }
       }
 
-      function drawGame() {
-        const rect = canvas.getBoundingClientRect(), w = rect.width, h = rect.height, groundY = getGroundY();
-        ctx.clearRect(0, 0, w, h);
-        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
-        sky.addColorStop(0, '#0f202e'); sky.addColorStop(1, '#1e3c4d');
-        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, groundY);
-        ctx.fillStyle = '#234224'; ctx.fillRect(0, groundY, w, h - groundY);
+      function drawKeg(x, y, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '11px "IBM Plex Mono", monospace';
-        const firstMeter = Math.floor(state.camX / PX_PER_METER / 50) * 50;
-        for (let m = Math.max(0, firstMeter); m < firstMeter + 120; m += 50) {
-          const sx = 90 + m * PX_PER_METER - state.camX;
-          if (sx < -20 || sx > w + 20) continue;
-          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, groundY); ctx.stroke(); ctx.fillText(`${m}m`, sx + 4, groundY - 8);
+        const grad = ctx.createLinearGradient(0, -14, 0, 14);
+        grad.addColorStop(0, '#64748b');
+        grad.addColorStop(0.35, '#e2e8f0');
+        grad.addColorStop(0.75, '#475569');
+        grad.addColorStop(1, '#1e293b');
+
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-22, -13, 44, 26, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cerclages de renfort
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(-13, -13, 4, 26);
+        ctx.fillRect(9, -13, 4, 26);
+
+        // Bande dorée FC Buvette
+        ctx.fillStyle = '#d9820b';
+        ctx.fillRect(-8, -5, 16, 10);
+
+        // Bouchon / valve
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(-3, -16, 6, 3);
+        ctx.restore();
+      }
+
+      function drawGame() {
+        const rect = canvas.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const groundY = getGroundY();
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Ciel réaliste avec parallaxe
+        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+        sky.addColorStop(0, '#16384d');
+        sky.addColorStop(0.65, '#3b6e84');
+        sky.addColorStop(1, '#a9c7c9');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Nuages (parallaxe lente)
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+        for (let i = 0; i < 6; i++) {
+          const cx = ((i * 260 - state.camX * 0.14) % (w + 260) + (w + 260)) % (w + 260) - 130;
+          const cy = 36 + (i % 3) * 24;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 42, 12, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
 
+        // Tribunes / chapiteau lointain
+        const standOffset = -(state.camX * 0.35) % 140;
+        ctx.fillStyle = 'rgba(20, 46, 36, 0.45)';
+        for (let sx = standOffset - 140; sx < w + 140; sx += 140) {
+          ctx.fillRect(sx, groundY - 46, 124, 46);
+          ctx.fillStyle = 'rgba(246, 231, 203, 0.22)';
+          ctx.fillRect(sx + 8, groundY - 38, 108, 8);
+          ctx.fillStyle = 'rgba(20, 46, 36, 0.45)';
+        }
+
+        // Caméra centrée sur le fût avec zoom dynamique
+        ctx.save();
+        const anchorX = w * 0.34;
+        const anchorY = groundY - 22;
+        ctx.translate(anchorX, anchorY);
+        ctx.scale(state.camZoom, state.camZoom);
+        ctx.translate(-(state.x + 90), -(state.y + state.camY * 0.25));
+
+        // Sol et pelouse continue
+        const worldStart = state.x - w * 2;
+        const worldSpan = w * 4;
+        const turfGrad = ctx.createLinearGradient(0, groundY, 0, groundY + 140);
+        turfGrad.addColorStop(0, '#2d6a3e');
+        turfGrad.addColorStop(0.25, '#1e4d2b');
+        turfGrad.addColorStop(1, '#122918');
+        ctx.fillStyle = turfGrad;
+        ctx.fillRect(worldStart, groundY, worldSpan, 240);
+
+        // Ligne de touche
+        ctx.fillStyle = '#f4f1ea';
+        ctx.fillRect(worldStart, groundY, worldSpan, 3);
+
+        // Bornes métriques tous les 25 m
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.fillStyle = '#faf8f3';
+        ctx.font = '700 11px "IBM Plex Mono", monospace';
+        const firstMeter = Math.max(0, Math.floor((state.x - 900) / PX_PER_METER / 25) * 25);
+        for (let m = firstMeter; m < firstMeter + 120; m += 25) {
+          const wx = 90 + m * PX_PER_METER;
+          ctx.beginPath();
+          ctx.moveTo(wx, groundY - 16);
+          ctx.lineTo(wx, groundY + 18);
+          ctx.stroke();
+          ctx.fillText(`${m} m`, wx + 4, groundY + 15);
+        }
+
+        // Traînée de vol
+        for (let i = 0; i < state.trail.length; i++) {
+          const t = state.trail[i];
+          ctx.fillStyle = `rgba(250, 248, 243, ${t.life * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(t.x, t.y, 4 + (i / state.trail.length) * 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Obstacles & bonus
         for (const obj of state.objects) {
-          const sx = obj.x - state.camX;
-          if (sx < -120 || sx > w + 120) continue;
+          if (Math.abs(obj.x - state.x) > w * 1.4) continue;
           if (obj.type === 'tonnelle') {
-            const oy = obj.bounceAnim * 8;
-            ctx.fillStyle = '#dc2626'; ctx.fillRect(sx, obj.y + oy, obj.w, obj.h);
-            ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, obj.y + oy, 12, obj.h); ctx.fillRect(sx + 48, obj.y + oy, 12, obj.h);
+            const oy = obj.bounceAnim * 9;
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(obj.x + 4, obj.y + oy + obj.h, 4, groundY - (obj.y + oy + obj.h));
+            ctx.fillRect(obj.x + obj.w - 8, obj.y + oy + obj.h, 4, groundY - (obj.y + oy + obj.h));
+            ctx.fillStyle = '#9e2a2b';
+            ctx.fillRect(obj.x, obj.y + oy, obj.w, obj.h);
+            ctx.fillStyle = '#faf8f3';
+            for (let rx = obj.x + 12; rx < obj.x + obj.w - 8; rx += 24) {
+              ctx.fillRect(rx, obj.y + oy, 12, obj.h);
+            }
           } else if (!obj.taken && obj.type === 'pichet') {
-            ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(sx, obj.y, obj.r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx - 9, obj.y - obj.r - 4, 18, 6);
+            ctx.fillStyle = '#d9820b';
+            ctx.beginPath();
+            ctx.roundRect(obj.x - 11, obj.y - 14, 22, 28, 4);
+            ctx.fill();
+            ctx.fillStyle = '#fef9c3';
+            ctx.fillRect(obj.x - 11, obj.y - 18, 22, 7);
           } else if (!obj.taken && obj.type === 'vide') {
-            ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(sx, obj.y, obj.r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.arc(obj.x, obj.y, obj.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 2;
+            ctx.stroke();
           }
         }
 
+        // Visée angle / pression
         if (state.phase === 'angle' || state.phase === 'power') {
-          const sx = state.x - state.camX, rad = (state.angleDeg * Math.PI) / 180, len = 45 + state.power * 55;
-          ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx, state.y); ctx.lineTo(sx + Math.cos(rad) * len, state.y - Math.sin(rad) * len); ctx.stroke(); ctx.lineWidth = 1;
+          const rad = (state.angleDeg * Math.PI) / 180;
+          const len = 48 + state.power * 62;
+          ctx.strokeStyle = '#f6e7cb';
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(state.x, state.y);
+          ctx.lineTo(state.x + Math.cos(rad) * len, state.y - Math.sin(rad) * len);
+          ctx.stroke();
+          ctx.setLineDash([]);
         }
 
-        ctx.save(); ctx.translate(state.x - state.camX, state.y); ctx.rotate(state.rot);
-        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.roundRect(-18, -12, 36, 24, 6); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f5b700'; ctx.fillRect(-10, -11, 5, 22); ctx.fillRect(6, -11, 5, 22);
-        ctx.restore();
+        // Ombre portée au sol
+        const alt = Math.max(0, groundY - state.y);
+        const shadowScale = Math.max(0.25, 1 - alt / 320);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(state.x, groundY + 4, 24 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+        ctx.fill();
 
-        for (const p of state.particles) { ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life * 1.4); ctx.fillRect(p.x - state.camX - 3, p.y - 3, 6, 6); }
+        // Fût
+        drawKeg(state.x, state.y, state.rot);
+
+        // Particules
+        for (const p of state.particles) {
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life * 1.3);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.globalAlpha = 1;
+        ctx.restore();
       }
 
       function loop(ts) {
         if (!lastTime) lastTime = ts;
         const dt = Math.min(0.05, (ts - lastTime) / 1000);
-        lastTime = ts; updateGame(dt); drawGame();
+        lastTime = ts;
+        updateGame(dt);
+        drawGame();
         rafId = requestAnimationFrame(loop);
       }
 
@@ -2664,8 +2949,10 @@
       function openFutModal() {
         modal.classList.add('open');
         try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
-        resetGame(); fetchLeaderboard();
-        lastTime = 0; rafId = requestAnimationFrame(loop);
+        resetGame();
+        fetchLeaderboard();
+        lastTime = 0;
+        rafId = requestAnimationFrame(loop);
       }
 
       window.closeFutModal = function() {
@@ -2679,23 +2966,47 @@
         if (!lastRunStats || scoreSubmitted) return;
         const pseudo = (pseudoInput.value || 'Anonyme').trim().slice(0, 18) || 'Anonyme';
         try { localStorage.setItem(PSEUDO_KEY, pseudo); } catch (_) {}
-        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) { statusEl.textContent = 'API_URL non configurée : score non envoyé au Sheet.'; return; }
-        submitBtn.disabled = true; statusEl.textContent = 'Envoi du score dans scores_fut…';
+        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
+          statusEl.textContent = 'API_URL non configurée : score non envoyé au Sheet.';
+          return;
+        }
+        submitBtn.disabled = true;
+        statusEl.textContent = 'Envoi du score dans scores_fut…';
         try {
           const res = await fetch(API_URL, {
-            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'submit_score_fut', pseudo, distance_m: lastRunStats.distanceM, pichets: lastRunStats.pichets, tonnelles: lastRunStats.tonnelles, grade: lastRunStats.grade })
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'submit_score_fut',
+              pseudo,
+              distance_m: lastRunStats.distanceM,
+              pichets: lastRunStats.pichets,
+              tonnelles: lastRunStats.tonnelles,
+              grade: lastRunStats.grade
+            })
           });
           const data = await res.json();
           if (!data || !data.ok) throw new Error('Réponse invalide');
-          scoreSubmitted = true; highlightedId = data.id || null;
+          scoreSubmitted = true;
+          highlightedId = data.id || null;
           localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top || []));
           statusEl.textContent = data.rank ? `Enregistré ! Tu es #${data.rank} au classement.` : 'Score enregistré dans le Sheet.';
           renderLeaderboard(data.top || [], highlightedId);
         } catch (_) {
-          submitBtn.disabled = false; statusEl.textContent = 'Erreur réseau lors de l’envoi. Réessaie.';
+          submitBtn.disabled = false;
+          statusEl.textContent = 'Erreur réseau lors de l’envoi. Réessaie.';
         }
       });
+
+      triggerBtn?.addEventListener('click', openFutModal);
+      closeBtn?.addEventListener('click', window.closeFutModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) window.closeFutModal(); });
+      resetBtn?.addEventListener('click', resetGame);
+      refreshTopBtn?.addEventListener('click', fetchLeaderboard);
+      primaryBtn?.addEventListener('click', handlePrimaryAction);
+      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
+      window.addEventListener('resize', () => { if (modal.classList.contains('open')) resizeCanvas(); });
+    })();
 
       triggerBtn?.addEventListener('click', openFutModal);
       closeBtn?.addEventListener('click', window.closeFutModal);
