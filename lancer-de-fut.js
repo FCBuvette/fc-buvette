@@ -2,6 +2,7 @@ import * as THREE from 'https://unpkg.com/three@0.169.0/build/three.module.js';
 
 const PSEUDO_KEY = 'fcb_fut_pseudo';
 const TOP_CACHE_KEY = 'fcb_fut_top_cache';
+const BEST_DIST_KEY = 'fcb_fut_best_dist';
 const PX_PER_METER = 14;
 const GRAVITY = 15.5;
 
@@ -25,7 +26,80 @@ function computeGrade(score) {
   return 'Fût percé';
 }
 
+function ensureModalStyles() {
+  if (document.getElementById('futModalStyle')) return;
+  const style = document.createElement('style');
+  style.id = 'futModalStyle';
+  style.textContent = `
+    #secretGameModal.open {
+      display: flex;
+      z-index: 3000;
+    }
+    .fut-modal-card {
+      width: min(940px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card, #faf8f3);
+      color: var(--ink, #141715);
+      border: 2px solid var(--rule, #141715);
+      box-shadow: 6px 6px 0 var(--rule, #141715);
+      padding: 16px;
+    }
+    #futStage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 52vh, 460px);
+      border: 1.5px solid var(--rule, #141715);
+      background: #16384d;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #futStage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    #futAltBadge {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      padding: 4px 8px;
+      background: rgba(20, 23, 21, 0.86);
+      color: #fde047;
+      border: 1px solid #fde047;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    #futToast {
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      z-index: 2;
+      padding: 4px 9px;
+      background: rgba(21, 71, 52, 0.92);
+      color: #f4f1ea;
+      border: 1px solid #141715;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      pointer-events: none;
+    }
+    #futToast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function ensureModalDom() {
+  ensureModalStyles();
   let modal = document.getElementById('secretGameModal');
   if (modal) return modal;
 
@@ -41,20 +115,22 @@ function ensureModalDom() {
       <div class="modal-head">
         <div>
           <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût 3D</h3>
-          <div class="modal-sub">Marcel &amp; barbe · Cadrage suivi · Espace / Clic · scores_fut</div>
+          <div class="modal-sub">Marcel &amp; barbe · Cadrage suivi · Combo · scores_fut</div>
         </div>
         <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">
         <div class="counter-pill">Dist : <span id="futHudDist">0 m</span></div>
+        <div class="counter-pill">Record : <span id="futHudBest">0 m</span></div>
         <div class="counter-pill">Score : <span id="futHudScore">0</span></div>
         <div class="counter-pill">Pression : <span id="futHudBoost">3/3</span></div>
         <div class="counter-pill">Jauge : <span id="futHudGauge">38°</span></div>
       </div>
 
-      <div id="futStage" style="position:relative;width:100%;height:380px;border:1.5px solid var(--rule);background:#16384d;overflow:hidden;touch-action:none;">
-        <div id="futAltBadge" style="display:none;position:absolute;top:10px;right:10px;z-index:2;padding:4px 8px;background:rgba(20,23,21,0.82);color:#fde047;border:1px solid #fde047;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;font-weight:700;"></div>
+      <div id="futStage">
+        <div id="futToast"></div>
+        <div id="futAltBadge"></div>
       </div>
 
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;">
@@ -135,7 +211,6 @@ function buildThrowerMesh() {
   shorts.position.y = 0.72;
   group.add(legL, legR, shorts);
 
-  // Bras pivotant pour le lancer
   const armPivot = new THREE.Group();
   armPivot.position.set(0.25, 1.62, 0.24);
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.24, 0.24), skinMat);
@@ -148,7 +223,7 @@ function buildThrowerMesh() {
 
 function buildKegMesh() {
   const group = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.28 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.75, roughness: 0.28 });
   const bandMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.6 });
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9820b, metalness: 0.45, roughness: 0.35 });
 
@@ -172,10 +247,10 @@ function buildKegMesh() {
 
 function buildBeerPitcherMesh() {
   const group = new THREE.Group();
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xf8fafc, transparent: true, opacity: 0.45, roughness: 0.1, metalness: 0.05
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xe2e8f0, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1
   });
-  const beerMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.2, metalness: 0.1 });
+  const beerMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 });
   const foamMat = new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 });
 
   const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.46, 1.35, 14, 1, true), glassMat);
@@ -260,10 +335,35 @@ function buildPersonMesh(shirtColor, hasFlag = false) {
   return { group, legL, legR };
 }
 
+function computeTargetCamera(state, camera) {
+  const isPreLaunch = state.phase === 'angle' || state.phase === 'power';
+  const vFov = (camera.fov * Math.PI) / 180;
+  const tanHalfV = Math.tan(vFov / 2);
+  const tanHalfH = tanHalfV * Math.max(0.65, camera.aspect || 1.5);
+
+  const spanY = isPreLaunch ? 14 : Math.max(14, state.y * 1.4 + 8);
+  const spanX = isPreLaunch ? 26 : Math.max(26, Math.min(48, Math.hypot(state.vx, state.vy) * 1.15 + 20));
+
+  const rawZ = Math.max(spanY / (2 * tanHalfV), spanX / (2 * tanHalfH)) - state.impactKick * 2.5;
+  const targetZ = Math.min(72, Math.max(24, rawZ));
+
+  const lookX = isPreLaunch ? 7.5 : state.x + Math.min(12, Math.max(4, state.vx * 0.25));
+  const lookY = isPreLaunch ? 3.8 : Math.max(2.4, Math.min(18, state.y * 0.55 + 1.2));
+
+  const camX = isPreLaunch ? 5.5 : state.x - 2.0;
+  const camY = isPreLaunch ? 7.8 : Math.max(5.5, state.y * 0.52 + 4.8);
+
+  return {
+    pos: new THREE.Vector3(camX, camY, targetZ),
+    look: new THREE.Vector3(lookX, lookY, 0)
+  };
+}
+
 function createRuntime(apiUrl, escapeHtml) {
   const modal = ensureModalDom();
   const stage = modal.querySelector('#futStage');
   const altBadge = modal.querySelector('#futAltBadge');
+  const toastEl = modal.querySelector('#futToast');
   const finishPanel = modal.querySelector('#futFinishPanel');
   const scoreForm = modal.querySelector('#futScoreForm');
   const pseudoInput = modal.querySelector('#futPseudoInput');
@@ -275,35 +375,34 @@ function createRuntime(apiUrl, escapeHtml) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x28566b);
-  scene.fog = new THREE.Fog(0x28566b, 55, 220);
+  scene.fog = new THREE.Fog(0x28566b, 60, 230);
 
-  const camera = new THREE.PerspectiveCamera(52, Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), 0.1, 360);
+  const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 380);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  const enableShadows = window.innerWidth >= 900;
-  renderer.shadowMap.enabled = enableShadows;
   stage.appendChild(renderer.domElement);
 
-  const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x1e4d2b, 1.0);
-  scene.add(hemi);
-  const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.5);
+  const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x1e4d2b, 1.05);
+  const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
   dirLight.position.set(14, 28, 18);
-  dirLight.castShadow = enableShadows;
-  scene.add(dirLight);
+  scene.add(hemi, dirLight);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 140), new THREE.MeshStandardMaterial({ color: 0x245932, roughness: 0.92 }));
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(1800, 150),
+    new THREE.MeshStandardMaterial({ color: 0x245932, roughness: 0.92 })
+  );
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
   const trackMat = new THREE.MeshStandardMaterial({ color: 0x7c857e, roughness: 0.95 });
-  const trackBack = new THREE.Mesh(new THREE.PlaneGeometry(1600, 7), trackMat);
+  const trackBack = new THREE.Mesh(new THREE.PlaneGeometry(1800, 7), trackMat);
   trackBack.rotation.x = -Math.PI / 2;
   trackBack.position.set(0, 0.01, -9.5);
   const trackFront = trackBack.clone();
   trackFront.position.z = 9.5;
   scene.add(trackBack, trackFront);
 
-  const touchLine = new THREE.Mesh(new THREE.PlaneGeometry(1600, 0.35), new THREE.MeshBasicMaterial({ color: 0xf4f1ea }));
+  const touchLine = new THREE.Mesh(new THREE.PlaneGeometry(1800, 0.35), new THREE.MeshBasicMaterial({ color: 0xf4f1ea }));
   touchLine.rotation.x = -Math.PI / 2;
   touchLine.position.set(0, 0.03, 0);
   scene.add(touchLine);
@@ -319,7 +418,10 @@ function createRuntime(apiUrl, escapeHtml) {
   const aimPositions = new Float32Array(aimCount * 3);
   const aimGeo = new THREE.BufferGeometry();
   aimGeo.setAttribute('position', new THREE.BufferAttribute(aimPositions, 3));
-  const aimPoints = new THREE.Points(aimGeo, new THREE.PointsMaterial({ color: 0xfde047, size: 0.46, transparent: true, opacity: 0.95 }));
+  const aimPoints = new THREE.Points(
+    aimGeo,
+    new THREE.PointsMaterial({ color: 0xfde047, size: 0.48, transparent: true, opacity: 0.95 })
+  );
   scene.add(aimPoints);
 
   const worldGroup = new THREE.Group();
@@ -328,19 +430,26 @@ function createRuntime(apiUrl, escapeHtml) {
   const state = {
     phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
     boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
-    maxDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0,
-    stopTimer: 0, slowMoTimer: 0, timeScale: 1, impactZoom: 0,
-    throwAnim: 0, animClock: 0,
-    camPos: new THREE.Vector3(6, 10, 34), camLook: new THREE.Vector3(12, 4, 0),
-    objects: [], crowd: [], runners: [], particles: [],
+    maxDistM: 0, bestDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
+    stopTimer: 0, impactKick: 0, throwAnim: 0, animClock: 0,
+    camPos: new THREE.Vector3(6, 10, 36), camLook: new THREE.Vector3(12, 4, 0),
+    objects: [], crowd: [], runners: [], particles: [], waves: [],
     nextSpawnX: 18, nextSceneryX: -35
   };
 
   let rafId = null;
   let lastTime = 0;
+  let toastTimer = null;
   let scoreSubmitted = false;
   let lastRunStats = null;
   let highlightedId = null;
+
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 950);
+  }
 
   function resizeRenderer() {
     const w = Math.max(1, stage.clientWidth);
@@ -350,12 +459,18 @@ function createRuntime(apiUrl, escapeHtml) {
     renderer.setSize(w, h, false);
   }
 
+  const resizeObserver = new ResizeObserver(() => {
+    if (modal.classList.contains('open')) resizeRenderer();
+  });
+  resizeObserver.observe(stage);
+
   function clearWorldObjects() {
     while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
     state.objects = [];
     state.crowd = [];
     state.runners = [];
     state.particles = [];
+    state.waves = [];
   }
 
   function spawnBurst(x, y, color, count = 12) {
@@ -365,16 +480,21 @@ function createRuntime(apiUrl, escapeHtml) {
       const mesh = new THREE.Mesh(geo, mat);
       mesh.position.set(x, y, (Math.random() - 0.5) * 1.4);
       const a = Math.random() * Math.PI * 2;
-      const spd = 2.5 + Math.random() * 7;
+      const spd = 2.5 + Math.random() * 7.5;
       worldGroup.add(mesh);
-      state.particles.push({ mesh, vx: Math.cos(a) * spd, vy: Math.abs(Math.sin(a)) * spd + 1.5, vz: (Math.random() - 0.5) * 3, life: 0.45 + Math.random() * 0.3 });
+      state.particles.push({ mesh, vx: Math.cos(a) * spd, vy: Math.abs(Math.sin(a)) * spd + 1.5, vz: (Math.random() - 0.5) * 3, life: 0.45 + Math.random() * 0.25 });
     }
   }
 
-  function triggerImpactSlowMo(zoomStrength = 0.12) {
-    state.slowMoTimer = 0.3;
-    state.timeScale = 0.3;
-    state.impactZoom = Math.min(0.2, state.impactZoom + zoomStrength);
+  function spawnWave(x, y, color) {
+    const mesh = new THREE.Mesh(
+      new THREE.RingGeometry(0.5, 0.9, 24),
+      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+    );
+    mesh.position.set(x, y, 0);
+    worldGroup.add(mesh);
+    state.waves.push({ mesh, life: 0.35 });
+    state.impactKick = Math.min(1, state.impactKick + 0.45);
   }
 
   function generateSceneryUpTo(targetX) {
@@ -471,8 +591,10 @@ function createRuntime(apiUrl, escapeHtml) {
 
   function updateHud() {
     const distM = Math.max(0, Math.round(state.maxDistM));
-    const score = distM + state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20;
+    const bestM = Math.max(distM, Math.round(state.bestDistM));
+    const score = distM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
     modal.querySelector('#futHudDist').textContent = `${distM} m`;
+    modal.querySelector('#futHudBest').textContent = `${bestM} m`;
     modal.querySelector('#futHudScore').textContent = String(score);
     modal.querySelector('#futHudBoost').textContent = `${state.boostsLeft}/3`;
     modal.querySelector('#futHudGauge').textContent = state.phase === 'power'
@@ -483,20 +605,31 @@ function createRuntime(apiUrl, escapeHtml) {
   function resetGame() {
     resizeRenderer();
     clearWorldObjects();
+    let savedBest = 0;
+    try { savedBest = Number(localStorage.getItem(BEST_DIST_KEY) || 0) || 0; } catch (_) {}
+
     Object.assign(state, {
       phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
       boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
-      maxDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0,
-      stopTimer: 0, slowMoTimer: 0, timeScale: 1, impactZoom: 0,
-      throwAnim: 0, nextSpawnX: 18, nextSceneryX: -35
+      maxDistM: 0, bestDistM: savedBest, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
+      stopTimer: 0, impactKick: 0, throwAnim: 0, nextSpawnX: 18, nextSceneryX: -35
     });
+    thrower.group.visible = true;
     thrower.group.position.set(-2.2, 0, 0);
     thrower.armPivot.rotation.z = 0.6;
-    state.camPos.set(8, 11, 36);
-    state.camLook.set(14, 5, 0);
+    kegMesh.visible = true;
+    kegMesh.position.set(state.x, state.y, 0);
+
     generateSceneryUpTo(180);
     initRunners();
     generateObjectsUpTo(140);
+
+    const initialCam = computeTargetCamera(state, camera);
+    state.camPos.copy(initialCam.pos);
+    state.camLook.copy(initialCam.look);
+    camera.position.copy(state.camPos);
+    camera.lookAt(state.camLook);
+
     scoreSubmitted = false;
     lastRunStats = null;
     submitBtn.disabled = false;
@@ -515,11 +648,15 @@ function createRuntime(apiUrl, escapeHtml) {
     primaryBtn.textContent = 'Lancer terminé';
     hintEl.textContent = 'Entre ton pseudo pour enregistrer ce lancer';
     const distanceM = Math.max(0, Math.round(state.maxDistM));
-    const score = distanceM + state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20;
+    if (distanceM > state.bestDistM) {
+      state.bestDistM = distanceM;
+      try { localStorage.setItem(BEST_DIST_KEY, String(distanceM)); } catch (_) {}
+    }
+    const score = distanceM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
     const grade = computeGrade(score);
     lastRunStats = { distanceM, pichets: state.pichets, tonnelles: state.tonnelles, score, grade };
     modal.querySelector('#futGradeLabel').textContent = grade;
-    modal.querySelector('#futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.tonnelles} tonnelles`;
+    modal.querySelector('#futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.tonnelles} tonnelles · x${state.combo}`;
     modal.querySelector('#futFinalScore').textContent = `${score} pts`;
     finishPanel.style.display = 'block';
     updateHud();
@@ -546,6 +683,7 @@ function createRuntime(apiUrl, escapeHtml) {
       primaryBtn.textContent = 'Coup de pression (mousse)';
       hintEl.textContent = 'En vol : Clic / Tap / Espace pour un coup de mousse';
       spawnBurst(state.x, state.y, 0xfefce8, 16);
+      spawnWave(state.x, state.y, 0xfde047);
       updateHud();
       return;
     }
@@ -555,27 +693,23 @@ function createRuntime(apiUrl, escapeHtml) {
       state.vx *= 1.07;
       state.vRotZ -= 3.2;
       spawnBurst(state.x, state.y, 0xf8fafc, 16);
-      triggerImpactSlowMo(0.08);
+      spawnWave(state.x, state.y, 0xf8fafc);
+      showToast('💨 Coup de mousse !');
       updateHud();
     }
   }
 
-  function updateGame(rawDt) {
-    state.animClock += rawDt;
-    if (state.slowMoTimer > 0) {
-      state.slowMoTimer -= rawDt;
-      if (state.slowMoTimer <= 0) state.timeScale = 1;
-    }
-    const dt = rawDt * state.timeScale;
+  function updateGame(dt) {
+    state.animClock += dt;
 
     if (state.phase === 'angle') {
-      state.angleDeg += state.angleDir * 68 * rawDt;
+      state.angleDeg += state.angleDir * 68 * dt;
       if (state.angleDeg >= 72) { state.angleDeg = 72; state.angleDir = -1; }
       if (state.angleDeg <= 16) { state.angleDeg = 16; state.angleDir = 1; }
       thrower.armPivot.rotation.z = (state.angleDeg * Math.PI) / 180;
       updateAimCurve();
     } else if (state.phase === 'power') {
-      state.power += state.powerDir * 1.15 * rawDt;
+      state.power += state.powerDir * 1.15 * dt;
       if (state.power >= 1) { state.power = 1; state.powerDir = -1; }
       if (state.power <= 0.1) { state.power = 0.1; state.powerDir = 1; }
       updateAimCurve();
@@ -603,10 +737,12 @@ function createRuntime(apiUrl, escapeHtml) {
             state.vx *= 1.14;
             state.vRotZ -= 5;
             state.tonnelles += 1;
+            state.combo = Math.min(5, state.combo + 1);
             obj.cooldown = 0.5;
             obj.bounce = 1;
             spawnBurst(state.x, obj.y, 0xf5b700, 14);
-            triggerImpactSlowMo(0.16);
+            spawnWave(state.x, obj.y, 0xf5b700);
+            showToast(`🎪 Tonnelle x${state.combo}`);
           }
         } else if (obj.type === 'pichet' && !obj.taken) {
           obj.mesh.rotation.y += dt * 2.2;
@@ -618,9 +754,11 @@ function createRuntime(apiUrl, escapeHtml) {
             state.vy = Math.max(state.vy, 3) + 7.5;
             state.vx *= 1.09;
             state.pichets += 1;
+            state.combo = Math.min(5, state.combo + 1);
             state.maxDistM += 25;
             spawnBurst(obj.x, obj.y, 0xeab308, 16);
-            triggerImpactSlowMo(0.11);
+            spawnWave(obj.x, obj.y, 0xeab308);
+            showToast(`🍺 Pichet x${state.combo}`);
           }
         } else if (obj.type === 'courant') {
           obj.mesh.rotation.z += dt * 1.4;
@@ -631,8 +769,10 @@ function createRuntime(apiUrl, escapeHtml) {
             state.vy += 9.5;
             state.vx *= 1.12;
             state.currentsHit += 1;
+            state.combo = Math.min(5, state.combo + 1);
             spawnBurst(obj.x, obj.y, 0x38bdf8, 16);
-            triggerImpactSlowMo(0.12);
+            spawnWave(obj.x, obj.y, 0x38bdf8);
+            showToast(`⚡ Courant x${state.combo}`);
           }
         }
       }
@@ -643,14 +783,15 @@ function createRuntime(apiUrl, escapeHtml) {
           state.vy = -state.vy * 0.44;
           state.vx *= 0.78;
           state.vRotZ = -state.vx * 0.35;
+          state.combo = 1;
           spawnBurst(state.x, 0.4, 0x65a30d, 10);
-          triggerImpactSlowMo(0.14);
+          spawnWave(state.x, 0.2, 0x65a30d);
         } else {
           state.vy = 0;
           state.vx *= Math.pow(0.25, dt);
           state.vRotZ = -state.vx * 0.3;
           if (Math.abs(state.vx) < 0.45) {
-            state.stopTimer += rawDt;
+            state.stopTimer += dt;
             if (state.stopTimer >= 0.55) endRun();
           }
         }
@@ -659,7 +800,7 @@ function createRuntime(apiUrl, escapeHtml) {
     }
 
     if (state.throwAnim > 0) {
-      state.throwAnim = Math.max(0, state.throwAnim - rawDt * 2.8);
+      state.throwAnim = Math.max(0, state.throwAnim - dt * 2.8);
       thrower.armPivot.rotation.z = (state.angleDeg * Math.PI) / 180 + (1 - state.throwAnim) * 0.9;
     }
 
@@ -671,7 +812,7 @@ function createRuntime(apiUrl, escapeHtml) {
     for (const r of state.runners) {
       const targetX = state.x + r.offsetX * r.speedFactor;
       if (state.phase === 'flight') {
-        r.mesh.position.x += (targetX - r.mesh.position.x) * Math.min(1, rawDt * 2.5) + chaseSpeed * rawDt * 0.15;
+        r.mesh.position.x += (targetX - r.mesh.position.x) * Math.min(1, dt * 2.5) + chaseSpeed * dt * 0.15;
         const stride = Math.sin(state.animClock * 13 + r.phase) * 0.55;
         r.legL.rotation.x = stride;
         r.legR.rotation.x = -stride;
@@ -685,42 +826,35 @@ function createRuntime(apiUrl, escapeHtml) {
 
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const p = state.particles[i];
-      p.life -= rawDt;
-      p.vy -= GRAVITY * 0.6 * rawDt;
-      p.mesh.position.x += p.vx * rawDt;
-      p.mesh.position.y += p.vy * rawDt;
-      p.mesh.position.z += p.vz * rawDt;
+      p.life -= dt;
+      p.vy -= GRAVITY * 0.6 * dt;
+      p.mesh.position.x += p.vx * dt;
+      p.mesh.position.y += p.vy * dt;
+      p.mesh.position.z += p.vz * dt;
       if (p.life <= 0) {
         worldGroup.remove(p.mesh);
         state.particles.splice(i, 1);
       }
     }
 
-    // Cadrage garanti : garde le fût et son altitude dans le champ FOV
-    state.impactZoom = Math.max(0, state.impactZoom - rawDt * 0.45);
-    const vFov = (camera.fov * Math.PI) / 180;
-    const tanHalfV = Math.tan(vFov / 2);
-    const isPreLaunch = state.phase === 'angle' || state.phase === 'power';
-    const requiredHalfHeight = Math.max(9.5, state.y * 0.72 + (isPreLaunch ? 6.5 : 4.5));
-    const minZForAltitude = requiredHalfHeight / tanHalfV;
-    const speedZ = Math.min(16, Math.hypot(state.vx, state.vy) * 0.45);
-    const targetZ = Math.min(115, Math.max(24, minZForAltitude + speedZ - state.impactZoom * 3.5));
+    for (let i = state.waves.length - 1; i >= 0; i--) {
+      const w = state.waves[i];
+      w.life -= dt;
+      const scale = 1 + (0.35 - w.life) * 8;
+      w.mesh.scale.set(scale, scale, 1);
+      w.mesh.material.opacity = Math.max(0, w.life * 2.4);
+      if (w.life <= 0) {
+        worldGroup.remove(w.mesh);
+        w.mesh.material.dispose();
+        state.waves.splice(i, 1);
+      }
+    }
 
-    const targetCamPos = new THREE.Vector3(
-      state.x + (isPreLaunch ? 7.5 : -2.5),
-      Math.max(5.5, state.y * 0.58 + (isPreLaunch ? 6.2 : 4.2)),
-      targetZ
-    );
-    const targetCamLook = new THREE.Vector3(
-      state.x + (isPreLaunch ? 11.5 : 7.5),
-      Math.max(1.8, state.y * 0.52 + (isPreLaunch ? 2.2 : 0.6)),
-      0
-    );
+    state.impactKick = Math.max(0, state.impactKick - dt * 2.2);
+    const camTarget = computeTargetCamera(state, camera);
+    state.camPos.lerp(camTarget.pos, Math.min(1, dt * 6.5));
+    state.camLook.lerp(camTarget.look, Math.min(1, dt * 8.0));
 
-    state.camPos.lerp(targetCamPos, Math.min(1, rawDt * 6.5));
-    state.camLook.lerp(targetCamLook, Math.min(1, rawDt * 8.0));
-
-    // Badge d'altitude si le fût monte très haut
     if (state.y > 18) {
       altBadge.style.display = 'block';
       altBadge.textContent = `ALT ${Math.round(state.y * 1.4)} m`;
@@ -776,9 +910,9 @@ function createRuntime(apiUrl, escapeHtml) {
 
   function loop(ts) {
     if (!lastTime) lastTime = ts;
-    const rawDt = Math.min(0.05, (ts - lastTime) / 1000);
+    const dt = Math.min(0.05, (ts - lastTime) / 1000);
     lastTime = ts;
-    updateGame(rawDt);
+    updateGame(dt);
     renderer.render(scene, camera);
     rafId = requestAnimationFrame(loop);
   }
@@ -842,7 +976,10 @@ function createRuntime(apiUrl, escapeHtml) {
     modal.classList.add('open');
     try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
     window.addEventListener('keydown', onKeyDown);
-    resetGame();
+    requestAnimationFrame(() => {
+      resizeRenderer();
+      resetGame();
+    });
     fetchLeaderboard();
     lastTime = 0;
     rafId = requestAnimationFrame(loop);
