@@ -190,7 +190,7 @@
       flex: 1 0 auto;
       width: 100%;
       max-width: 1040px;
-      margin: 16px auto 40px;
+      margin: 16px auto 24px;
       padding: 0 16px;
     }
 
@@ -722,6 +722,29 @@
       flex-wrap: wrap;
     }
 
+    /* Accès secret Lancer de fût tout en bas */
+    .site-footer-secret {
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 26px;
+    }
+
+    .secret-fut-link {
+      background: transparent;
+      border: none;
+      color: rgba(20, 23, 21, 0.16);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: color 0.2s ease;
+    }
+
+    .secret-fut-link:hover,
+    .secret-fut-link:focus-visible {
+      color: var(--pitch);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -737,17 +760,10 @@
       display: flex;
     }
 
-    #infoModal {
-      z-index: 2600;
-    }
-
-    #parodyAdModal {
-      z-index: 2700;
-    }
-
-    #barWarningModal {
-      z-index: 2800;
-    }
+    #infoModal { z-index: 2600; }
+    #parodyAdModal { z-index: 2700; }
+    #barWarningModal { z-index: 2800; }
+    #secretGameModal { z-index: 3200; }
 
     .info-modal-panel {
       width: 100%;
@@ -848,13 +864,8 @@
       padding: 18px 12px;
     }
 
-    .parody-media.is-fallback .parody-img {
-      display: none;
-    }
-
-    .parody-media.is-fallback .parody-fallback {
-      display: flex;
-    }
+    .parody-media.is-fallback .parody-img { display: none; }
+    .parody-media.is-fallback .parody-fallback { display: flex; }
 
     .parody-actions {
       display: flex;
@@ -885,9 +896,7 @@
       color: var(--rust);
     }
 
-    .info-modal-title.is-success {
-      color: var(--pitch);
-    }
+    .info-modal-title.is-success { color: var(--pitch); }
 
     .info-modal-text {
       margin: 0 0 16px;
@@ -954,9 +963,7 @@
     }
 
     .new-buvette-fields.open,
-    .bar-extra-fields.open {
-      display: block;
-    }
+    .bar-extra-fields.open { display: block; }
 
     .bar-extra-fields {
       background: var(--wine-soft);
@@ -970,9 +977,7 @@
     }
 
     @media (max-width: 520px) {
-      .form-grid-2 {
-        grid-template-columns: 1fr;
-      }
+      .form-grid-2 { grid-template-columns: 1fr; }
     }
 
     .field-box {
@@ -982,9 +987,7 @@
       margin-bottom: 10px;
     }
 
-    .field-box:last-child {
-      margin-bottom: 0;
-    }
+    .field-box:last-child { margin-bottom: 0; }
 
     .field-label {
       font-family: "IBM Plex Mono", monospace;
@@ -1036,6 +1039,195 @@
       font-size: 0.75rem;
       color: var(--rust);
     }
+
+    /* Styles modale Lancer de fût (accordés à la charte FC Buvette) */
+    .fut-modal-card {
+      width: min(760px, 100%);
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--ink);
+      border: 2px solid var(--rule);
+      box-shadow: 6px 6px 0 var(--rule);
+      padding: 14px;
+    }
+
+    .fut-hud {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fut-stat {
+      background: var(--paper);
+      border: 1.5px solid var(--rule);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .fut-stat span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .fut-stat strong {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.9rem;
+    }
+
+    .fut-stage-wrap {
+      position: relative;
+      border: 2px solid var(--rule);
+      background: #0f202e;
+      overflow: hidden;
+    }
+
+    #futCanvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .fut-hint {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(20, 23, 21, 0.85);
+      color: #ffe082;
+      border: 1px solid rgba(255, 224, 130, 0.45);
+      padding: 4px 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      pointer-events: none;
+    }
+
+    .fut-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .fut-finish {
+      margin-top: 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--rule);
+      padding: 12px;
+    }
+
+    .fut-finish.hidden { display: none; }
+
+    .fut-finish-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .fut-grade {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      color: var(--pitch);
+    }
+
+    .fut-breakdown {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+    }
+
+    .fut-final-score {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .fut-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .fut-form input {
+      flex: 1;
+      min-width: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      border: 1.5px solid var(--rule);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .fut-status {
+      margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--ink);
+      min-height: 16px;
+    }
+
+    .fut-board-wrap { margin-top: 12px; }
+
+    .fut-board-title {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .fut-table-scroll {
+      overflow-x: auto;
+      border: 1.5px solid var(--rule);
+      background: #fff;
+    }
+
+    .fut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .fut-table th,
+    .fut-table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .fut-table th {
+      background: var(--paper);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    .fut-table tr.is-player {
+      background: var(--amber-soft);
+      font-weight: 700;
+    }
+
+    .fut-empty {
+      text-align: center !important;
+      color: var(--ink-soft);
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    @media (max-width: 560px) {
+      .fut-hud { grid-template-columns: repeat(2, 1fr); }
+      .fut-form { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -1084,7 +1276,6 @@
     </nav>
   </header>
 
-  <!-- Sélecteur commun (Accueil + Carte), caché par défaut (5 clics logo/titre ou ?mode=bars / ?mode=all) -->
   <div id="secretBarWrap" class="secret-bar-wrap">
     <div id="secretTypeBar" class="secret-type-bar" aria-label="Mode carnet">
       <span class="sort-label">Carnet :</span>
@@ -1165,7 +1356,91 @@
     </div>
   </footer>
 
-  <!-- Modale Fausse pub parodique (3 variantes tournantes, pub 2 réservée au mode Bar) -->
+  <!-- Accès caché tout en bas de page -->
+  <div class="site-footer-secret">
+    <button
+      type="button"
+      id="secretFutTrigger"
+      class="secret-fut-link"
+      aria-label="Accès réservé"
+      title="·"
+    >·</button>
+  </div>
+
+  <!-- Modale Lancer de fût -->
+  <div id="secretGameModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="futModalTitle">
+    <div class="fut-modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="bar-warning-kicker">Feuille de match secrète · 1 lancer</div>
+          <h3 id="futModalTitle" class="modal-title">Lancer de fût</h3>
+        </div>
+        <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
+      </div>
+
+      <div class="fut-hud">
+        <div class="fut-stat"><span>Distance</span><strong id="futHudDist">0 m</strong></div>
+        <div class="fut-stat"><span>Score</span><strong id="futHudScore">0</strong></div>
+        <div class="fut-stat"><span>Pression</span><strong id="futHudBoost">3/3</strong></div>
+        <div class="fut-stat"><span>Phase</span><strong id="futHudPhase">Angle</strong></div>
+      </div>
+
+      <div class="fut-stage-wrap">
+        <canvas id="futCanvas"></canvas>
+        <div id="futActionHint" class="fut-hint">Tape / Clique pour fixer l’angle</div>
+      </div>
+
+      <div class="fut-controls">
+        <button type="button" id="futPrimaryBtn" class="btn btn-pitch">Fixer l’angle</button>
+        <button type="button" id="futResetBtn" class="btn">Nouvelle partie</button>
+        <button type="button" id="futRefreshTopBtn" class="btn">Voir le Top</button>
+      </div>
+
+      <div id="futFinishPanel" class="fut-finish hidden">
+        <div class="fut-finish-summary">
+          <div>
+            <div class="fut-grade" id="futGradeLabel">Demi tiède</div>
+            <div class="fut-breakdown" id="futBreakdownLabel">0 m · 0 pichets · 0 tonnelles</div>
+          </div>
+          <div class="fut-final-score" id="futFinalScore">0 pts</div>
+        </div>
+
+        <form id="futScoreForm" class="fut-form">
+          <input
+            type="text"
+            id="futPseudoInput"
+            maxlength="18"
+            placeholder="Ton pseudo (ex. Dédé 85)"
+            autocomplete="nickname"
+          />
+          <button type="submit" id="futSubmitBtn" class="btn btn-pitch">Envoyer au Top</button>
+        </form>
+        <div id="futScoreStatus" class="fut-status"></div>
+      </div>
+
+      <div class="fut-board-wrap">
+        <div class="fut-board-title">Top 10 — Tableau d’honneur du comptoir</div>
+        <div class="fut-table-scroll">
+          <table class="fut-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pseudo</th>
+                <th>Score</th>
+                <th>Dist.</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="futLeaderboardBody">
+              <tr><td colspan="5" class="fut-empty">Chargement…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Fausse pub parodique -->
   <div id="parodyAdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parodyAdTitle">
     <div class="info-modal-panel parody-panel">
       <div class="parody-top-bar">
@@ -1176,13 +1451,7 @@
         Les buvettes les plus chaudes de ta zone
       </h3>
       <div id="parodyAdMedia" class="parody-media is-fallback">
-        <img
-          id="parodyAdImg"
-          src=""
-          alt="Visuel parodique FC Buvette"
-          class="parody-img"
-          loading="lazy"
-        />
+        <img id="parodyAdImg" src="" alt="Visuel parodique FC Buvette" class="parody-img" loading="lazy" />
         <div id="parodyAdFallback" class="parody-fallback">🔥🍺🌭 VISUEL MERCATO À AJOUTER</div>
       </div>
       <p id="parodyAdText" class="info-modal-text" style="text-align: center;">
@@ -1207,12 +1476,10 @@
       <p class="info-modal-text" style="text-align: center;">
         Ici, les taverniers sont là pour se faire de la maille sur ton dos : pintes au prix d'un abonnement fibre, happy hours incertains et un vigile qui vérifie si t'as pas l'air trop content.
       </p>
-
       <label class="bar-warning-check">
         <input type="checkbox" id="barWarningCheckbox" />
         <span>J’accepte les risques</span>
       </label>
-
       <div class="parody-actions" style="margin-top: 14px; margin-bottom: 0;">
         <button type="button" class="btn" id="barWarningBackBtn">Retour arrière</button>
         <button type="button" class="btn btn-pitch" id="barWarningProceedBtn" disabled>Poursuivre</button>
@@ -1220,7 +1487,7 @@
     </div>
   </div>
 
-  <!-- Modale Mentions légales, droits & confidentialité GPS -->
+  <!-- Modale Mentions légales -->
   <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -1244,7 +1511,7 @@
     </div>
   </div>
 
-  <!-- Pop-up centrée d'information / blocage localisation / confirmation d'envoi -->
+  <!-- Pop-up centrée d'information -->
   <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
     <div class="info-modal-panel">
       <h3 id="infoModalTitle" class="info-modal-title">Action indisponible</h3>
@@ -1255,7 +1522,7 @@
     </div>
   </div>
 
-  <!-- Modale mini-formulaire : notation existante (< 100 m) ou création d'une nouvelle fiche (buvette ou bar) -->
+  <!-- Modale mini-formulaire -->
   <div id="rateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rateModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -1275,12 +1542,10 @@
               <option value="bar">🍷 Bar</option>
             </select>
           </div>
-
           <div class="field-box">
             <label class="field-label" for="new_nom" id="newNomLabel">Nom de la buvette / du stade *</label>
             <input type="text" id="new_nom" class="field-input" maxlength="140" placeholder="Ex. Buvette du Stade Municipal" />
           </div>
-
           <div class="form-grid-2">
             <div class="field-box">
               <label class="field-label" for="new_ville">Ville *</label>
@@ -1291,14 +1556,12 @@
               <input type="text" id="new_code_postal" class="field-input" maxlength="15" placeholder="Ex. 85490" />
             </div>
           </div>
-
           <div class="field-box">
             <label class="field-label" for="new_adresse">Adresse / repère</label>
             <input type="text" id="new_adresse" class="field-input" maxlength="250" placeholder="Ex. Rue du Stade" />
           </div>
         </div>
 
-        <!-- Champs spécifiques aux Bars (horaires, happy hour, prix de quelques consos) -->
         <div id="barExtraFields" class="bar-extra-fields">
           <div class="field-box">
             <label class="field-label" for="bar_horaires">🕒 Horaires d'ouverture</label>
@@ -1315,64 +1578,20 @@
         </div>
 
         <div class="form-grid-2">
-          <div class="field-box">
-            <label class="field-label" for="crit_bonne_biere">Bière (0 à 5)</label>
-            <select id="crit_bonne_biere" class="field-select crit-input" data-crit="bonne_biere"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_pichets">Pichets</label>
-            <select id="crit_pichets" class="field-select crit-input" data-crit="pichets">
-              <option value="5">Oui</option>
-              <option value="0">Non</option>
-            </select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_vin">Vin (0 à 5)</label>
-            <select id="crit_vin" class="field-select crit-input" data-crit="vin"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_sympathie">Sympathie (0 à 5)</label>
-            <select id="crit_sympathie" class="field-select crit-input" data-crit="sympathie"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_ambiance">Ambiance (0 à 5)</label>
-            <select id="crit_ambiance" class="field-select crit-input" data-crit="ambiance"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_pissotieres">Pissotières (0 à 5)</label>
-            <select id="crit_pissotieres" class="field-select crit-input" data-crit="pissotieres"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_paiement_carte">Paiement CB</label>
-            <select id="crit_paiement_carte" class="field-select crit-input" data-crit="paiement_carte">
-              <option value="5">Oui</option>
-              <option value="0">Non</option>
-            </select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_snacking">Snacking (0 à 5)</label>
-            <select id="crit_snacking" class="field-select crit-input" data-crit="snacking"></select>
-          </div>
-          <div class="field-box">
-            <label class="field-label" for="crit_praticite_pmr">Praticité PMR (0 à 5)</label>
-            <select id="crit_praticite_pmr" class="field-select crit-input" data-crit="praticite_pmr"></select>
-          </div>
+          <div class="field-box"><label class="field-label" for="crit_bonne_biere">Bière (0 à 5)</label><select id="crit_bonne_biere" class="field-select crit-input" data-crit="bonne_biere"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_pichets">Pichets</label><select id="crit_pichets" class="field-select crit-input" data-crit="pichets"><option value="5">Oui</option><option value="0">Non</option></select></div>
+          <div class="field-box"><label class="field-label" for="crit_vin">Vin (0 à 5)</label><select id="crit_vin" class="field-select crit-input" data-crit="vin"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_sympathie">Sympathie (0 à 5)</label><select id="crit_sympathie" class="field-select crit-input" data-crit="sympathie"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_ambiance">Ambiance (0 à 5)</label><select id="crit_ambiance" class="field-select crit-input" data-crit="ambiance"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_pissotieres">Pissotières (0 à 5)</label><select id="crit_pissotieres" class="field-select crit-input" data-crit="pissotieres"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_paiement_carte">Paiement CB</label><select id="crit_paiement_carte" class="field-select crit-input" data-crit="paiement_carte"><option value="5">Oui</option><option value="0">Non</option></select></div>
+          <div class="field-box"><label class="field-label" for="crit_snacking">Snacking (0 à 5)</label><select id="crit_snacking" class="field-select crit-input" data-crit="snacking"></select></div>
+          <div class="field-box"><label class="field-label" for="crit_praticite_pmr">Praticité PMR (0 à 5)</label><select id="crit_praticite_pmr" class="field-select crit-input" data-crit="praticite_pmr"></select></div>
         </div>
 
-        <div class="field-box">
-          <label class="field-label" for="point_positif">Point positif</label>
-          <input type="text" id="point_positif" class="field-input" maxlength="300" placeholder="Ex. Service rapide à la mi-temps" />
-        </div>
-
-        <div class="field-box">
-          <label class="field-label" for="point_negatif">Point négatif</label>
-          <input type="text" id="point_negatif" class="field-input" maxlength="300" placeholder="Ex. File d'attente avant le coup d'envoi" />
-        </div>
-
-        <div class="field-box">
-          <label class="field-label" for="commentaire">Commentaire / anecdote</label>
-          <textarea id="commentaire" class="field-textarea" maxlength="800" placeholder="Votre retour sur le passage du jour..."></textarea>
-        </div>
+        <div class="field-box"><label class="field-label" for="point_positif">Point positif</label><input type="text" id="point_positif" class="field-input" maxlength="300" placeholder="Ex. Service rapide à la mi-temps" /></div>
+        <div class="field-box"><label class="field-label" for="point_negatif">Point négatif</label><input type="text" id="point_negatif" class="field-input" maxlength="300" placeholder="Ex. File d'attente avant le coup d'envoi" /></div>
+        <div class="field-box"><label class="field-label" for="commentaire">Commentaire / anecdote</label><textarea id="commentaire" class="field-textarea" maxlength="800" placeholder="Votre retour sur le passage du jour..."></textarea></div>
 
         <div class="modal-footer">
           <div id="liveTotalBadge" class="live-total">Total : 32/45</div>
@@ -1383,53 +1602,33 @@
     </div>
   </div>
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    crossorigin=""
-  ></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycby6rtVGP0XNLLm3mdH0kDZtXeaHvWpytKdj0lX7DfAysLv_z4yYkgW_ELVn9FbrqmtL/exec';
-    const INSTAGRAM_URL = 'https://www.instagram.com/fcbuvettaumax/';
+    const INSTAGRAM_URL = 'https://www.instagram.com//';
     const MAX_DISTANCE_METERS = 200;
-    const ENABLE_PARODY_ADS = false; // Passez à false pour couper toutes les fausses pubs
+    const ENABLE_PARODY_ADS = false;
 
-    const RATE_UNAVAILABLE_MSG =
-      'Pour noter ce lieu, activez la localisation de votre appareil et placez-vous à moins de 100 m.';
-    const NEW_BUVETTE_GEO_REQUIRED_MSG =
-      'Pour ajouter un nouveau lieu, activez la localisation de votre appareil afin d’enregistrer sa position GPS sur place.';
-    const LOCATE_UNAVAILABLE_MSG =
-      'Pour centrer la carte autour de vous, activez la localisation de votre appareil et autorisez l’accès GPS pour ce site.';
-    const GEO_DENIED_MSG =
-      'Localisation refusée ou bloquée pour ce site.';
-    const GEO_UNAVAILABLE_MSG =
-      'Position GPS introuvable. Vérifiez que la localisation est activée sur votre appareil puis réessayez.';
-    const GEO_TIMEOUT_MSG =
-      'La recherche GPS a pris trop de temps. Réessayez à découvert ou vérifiez votre localisation.';
+    const RATE_UNAVAILABLE_MSG = 'Pour noter ce lieu, activez la localisation de votre appareil et placez-vous à moins de 100 m.';
+    const NEW_BUVETTE_GEO_REQUIRED_MSG = 'Pour ajouter un nouveau lieu, activez la localisation de votre appareil afin d’enregistrer sa position GPS sur place.';
+    const LOCATE_UNAVAILABLE_MSG = 'Pour centrer la carte autour de vous, activez la localisation de votre appareil et autorisez l’accès GPS pour ce site.';
+    const GEO_DENIED_MSG = 'Localisation refusée ou bloquée pour ce site.';
+    const GEO_UNAVAILABLE_MSG = 'Position GPS introuvable. Vérifiez que la localisation est activée sur votre appareil puis réessayez.';
+    const GEO_TIMEOUT_MSG = 'La recherche GPS a pris trop de temps. Réessayez à découvert ou vérifiez votre localisation.';
 
     function getBrowserGeoGuide() {
       const ua = navigator.userAgent || '';
       const isIOS = /iPad|iPhone|iPod/.test(ua);
       const isInApp = /Instagram|FBAN|FBAV|Line|TikTok/i.test(ua);
-
-      if (isInApp) {
-        return 'Vous êtes dans un navigateur intégré (ex. Instagram). Ouvrez le lien dans Safari ou Chrome, puis autorisez la position.';
-      }
-      if (isIOS) {
-        return 'Sur iPhone/iPad : touchez aA (ou l’icône à gauche de l’URL) > Réglages du site web > Position > Autoriser, puis rechargez.';
-      }
-      if (/Android/i.test(ua)) {
-        return 'Sur Android : touchez le cadenas/réglages à gauche de l’URL > Autorisations > Position > Autoriser, puis rechargez.';
-      }
+      if (isInApp) return 'Vous êtes dans un navigateur intégré (ex. Instagram). Ouvrez le lien dans Safari ou Chrome, puis autorisez la position.';
+      if (isIOS) return 'Sur iPhone/iPad : touchez aA (ou l’icône à gauche de l’URL) > Réglages du site web > Position > Autoriser, puis rechargez.';
+      if (/Android/i.test(ua)) return 'Sur Android : touchez le cadenas/réglages à gauche de l’URL > Autorisations > Position > Autoriser, puis rechargez.';
       return 'Vérifiez l’icône de sécurité à gauche de l’URL et autorisez la position pour ce site, puis rechargez.';
     }
 
     function buildGeoModalMessage(err, fallbackMsg) {
-      const base = err && err.message === 'UNSUPPORTED'
-        ? GEO_UNAVAILABLE_MSG
-        : getGeoErrorMessage(err, fallbackMsg);
-      const guide = (!err || err.code === 1 || err.message === 'UNSUPPORTED')
-        ? `\n\n${getBrowserGeoGuide()}`
-        : '';
+      const base = err && err.message === 'UNSUPPORTED' ? GEO_UNAVAILABLE_MSG : getGeoErrorMessage(err, fallbackMsg);
+      const guide = (!err || err.code === 1 || err.message === 'UNSUPPORTED') ? `\n\n${getBrowserGeoGuide()}` : '';
       return base + guide;
     }
 
@@ -1462,7 +1661,7 @@
     let buvettes = [];
     let currentSort = 'date-desc';
     let searchQuery = '';
-    let activeTypeFilter = 'buvette'; // 'buvette' par défaut | 'bar' | 'all'
+    let activeTypeFilter = 'buvette';
     let secretUnlocked = false;
     let pendingBarUnlockType = 'bar';
     let formMode = 'existing';
@@ -1497,16 +1696,11 @@
     }
 
     function requestBarModeUnlock(targetType = 'bar') {
-      if (secretUnlocked) {
-        setTypeFilter(targetType);
-        return;
-      }
+      if (secretUnlocked) { setTypeFilter(targetType); return; }
       pendingBarUnlockType = ['bar', 'all'].includes(targetType) ? targetType : 'bar';
       const modal = document.getElementById('barWarningModal');
-      const checkbox = document.getElementById('barWarningCheckbox');
-      const proceedBtn = document.getElementById('barWarningProceedBtn');
-      checkbox.checked = false;
-      proceedBtn.disabled = true;
+      document.getElementById('barWarningCheckbox').checked = false;
+      document.getElementById('barWarningProceedBtn').disabled = true;
       modal.classList.add('open');
     }
 
@@ -1521,7 +1715,6 @@
       const select = document.getElementById('sortSelect');
       const showBeerSort = activeTypeFilter === 'bar';
       let opt = select.querySelector('option[value="beer-asc"]');
-
       if (showBeerSort && !opt) {
         opt = document.createElement('option');
         opt.value = 'beer-asc';
@@ -1529,28 +1722,21 @@
         select.appendChild(opt);
       } else if (!showBeerSort && opt) {
         opt.remove();
-        if (currentSort === 'beer-asc') {
-          currentSort = 'date-desc';
-          select.value = 'date-desc';
-        }
+        if (currentSort === 'beer-asc') { currentSort = 'date-desc'; select.value = 'date-desc'; }
       }
     }
 
     function extractBeerPriceEur(b) {
       if (normalizePlaceType(b.type) !== 'bar') return null;
-
       if (b.prix_biere_eur !== undefined && b.prix_biere_eur !== null && b.prix_biere_eur !== '') {
         const direct = Number(String(b.prix_biere_eur).replace(',', '.'));
         if (Number.isFinite(direct) && direct > 0) return direct;
       }
-
       const raw = String(b.prix_consos || '');
       if (!raw.trim()) return null;
-
       const targeted = raw.match(/(?:pinte|bi[eè]re|demi)[^0-9]{0,14}(\d+(?:[.,]\d{1,2})?)\s*€?/i);
       const match = targeted || raw.match(/(\d+(?:[.,]\d{1,2})?)\s*€/);
       if (!match) return null;
-
       const price = Number(match[1].replace(',', '.'));
       return Number.isFinite(price) && price > 0 ? price : null;
     }
@@ -1560,12 +1746,10 @@
       document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.type === type);
       });
-
       const sectionHeading = document.getElementById('sectionHeading');
       const mapHeading = document.getElementById('mapHeading');
       const newBtn = document.getElementById('newBuvetteBtn');
       const navHomeIcon = document.querySelector('.nav-btn[data-view="home"] span:first-child');
-
       if (type === 'bar') {
         sectionHeading.textContent = 'Carnet des bars';
         mapHeading.textContent = 'Carte des bars';
@@ -1582,13 +1766,10 @@
         newBtn.textContent = '+ Nouvelle buvette';
         navHomeIcon.textContent = '🍺';
       }
-
       syncBeerSortOption();
       renderHome();
       renderMarkers();
-      if (mapInstance && document.getElementById('view-map').classList.contains('active')) {
-        mapInstance.invalidateSize();
-      }
+      if (mapInstance && document.getElementById('view-map').classList.contains('active')) mapInstance.invalidateSize();
     }
 
     document.querySelectorAll('#secretTypeBar .type-pill-btn').forEach((btn) => {
@@ -1601,16 +1782,9 @@
       const backBtn = document.getElementById('barWarningBackBtn');
       const proceedBtn = document.getElementById('barWarningProceedBtn');
       if (!modal || !checkbox || !backBtn || !proceedBtn) return;
-
-      checkbox.addEventListener('change', () => {
-        proceedBtn.disabled = !checkbox.checked;
-      });
-
+      checkbox.addEventListener('change', () => { proceedBtn.disabled = !checkbox.checked; });
       backBtn.addEventListener('click', cancelBarModeUnlock);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) cancelBarModeUnlock();
-      });
-
+      modal.addEventListener('click', (e) => { if (e.target === modal) cancelBarModeUnlock(); });
       proceedBtn.addEventListener('click', () => {
         if (!checkbox.checked) return;
         modal.classList.remove('open');
@@ -1618,20 +1792,14 @@
       });
     })();
 
-    // Déverrouillage discret par 5 clics rapides sur le logo/titre ou via ?mode=bars / ?mode=all
     (function initSecretAccess() {
       const params = new URLSearchParams(window.location.search);
       const urlMode = params.get('mode');
       let wasUnlocked = false;
       try { wasUnlocked = sessionStorage.getItem('fcb_bars_unlocked') === '1'; } catch (_) {}
-
-      if (urlMode === 'bars' || urlMode === 'bar') {
-        requestBarModeUnlock('bar');
-      } else if (urlMode === 'all' || urlMode === 'both') {
-        requestBarModeUnlock('all');
-      } else if (wasUnlocked) {
-        unlockSecretModes('buvette');
-      }
+      if (urlMode === 'bars' || urlMode === 'bar') requestBarModeUnlock('bar');
+      else if (urlMode === 'all' || urlMode === 'both') requestBarModeUnlock('all');
+      else if (wasUnlocked) unlockSecretModes('buvette');
 
       let tapCount = 0;
       let tapTimer = null;
@@ -1641,198 +1809,109 @@
         tapTimer = setTimeout(() => { tapCount = 0; }, 1400);
         if (tapCount >= 5) {
           tapCount = 0;
-          if (!secretUnlocked) {
-            requestBarModeUnlock('bar');
-          } else {
-            setTypeFilter(activeTypeFilter === 'buvette' ? 'bar' : 'buvette');
-          }
+          if (!secretUnlocked) requestBarModeUnlock('bar');
+          else setTypeFilter(activeTypeFilter === 'buvette' ? 'bar' : 'buvette');
         }
       });
     })();
 
-    // Fausses pubs tournantes (pub 2 visible uniquement en mode Bar)
     const PARODY_ADS = [
       {
-        id: 'hot-buvettes',
-        requiresBarMode: false,
-        badge: '🚨 Flash mercato · Sponsorisé par personne',
+        id: 'hot-buvettes', requiresBarMode: false, badge: '🚨 Flash mercato · Sponsorisé par personne',
         title: 'Les buvettes les plus chaudes de ta zone',
         text: 'Des pichets frais, des merguez qui crépitent et un arbitre compréhensif avant le coup de sifflet final.',
-        img: 'pub-buvette-chaude.png',
-        fallback: '🔥🍺🌭 VISUEL MERCATO À AJOUTER',
-        ctaLabel: 'Voir le top /45',
-        action: () => {
-          currentSort = 'note-desc';
-          document.getElementById('sortSelect').value = 'note-desc';
-          document.querySelector('.nav-btn[data-view="home"]').click();
-          renderHome();
-        }
+        img: 'pub-buvette-chaude.png', fallback: '🔥🍺🌭 VISUEL MERCATO À AJOUTER', ctaLabel: 'Voir le top /45',
+        action: () => { currentSort = 'note-desc'; document.getElementById('sortSelect').value = 'note-desc'; document.querySelector('.nav-btn[data-view="home"]').click(); renderHome(); }
       },
       {
-        id: 'bar-cb',
-        requiresBarMode: true,
-        badge: '💳 Communiqué officiel · Commission CB Bars',
+        id: 'bar-cb', requiresBarMode: true, badge: '💳 Communiqué officiel · Commission CB Bars',
         title: 'Il accepte vraiment la carte sans minimum ?',
         text: 'Spécial carnet 🍷 : ne perdez plus un quart d’heure à chercher un distributeur pendant la tournée.',
-        img: 'pub-cb.png',
-        fallback: '💳🍷 VISUEL CB BAR À AJOUTER',
-        ctaLabel: 'Filtrer les bars',
-        action: () => {
-          if (secretUnlocked) setTypeFilter('bar');
-          document.querySelector('.nav-btn[data-view="home"]').click();
-          renderHome();
-        }
+        img: 'pub-cb.png', fallback: '💳🍷 VISUEL CB BAR À AJOUTER', ctaLabel: 'Filtrer les bars',
+        action: () => { if (secretUnlocked) setTypeFilter('bar'); document.querySelector('.nav-btn[data-view="home"]').click(); renderHome(); }
       },
       {
-        id: 'var-vestiaires',
-        requiresBarMode: false,
-        badge: '📺 Décision de la VAR · Vestiaires',
+        id: 'var-vestiaires', requiresBarMode: false, badge: '📺 Décision de la VAR · Vestiaires',
         title: 'Repérez les terrains à risque avant l’échauffement',
         text: 'Ouvrez la carte pour vérifier les badges et préparer votre repli tactique.',
-        img: 'pub-var.png',
-        fallback: '📺📍 VISUEL VAR À AJOUTER',
-        ctaLabel: 'Ouvrir la carte',
-        action: () => {
-          document.querySelector('.nav-btn[data-view="map"]').click();
-        }
+        img: 'pub-var.png', fallback: '📺📍 VISUEL VAR À AJOUTER', ctaLabel: 'Ouvrir la carte',
+        action: () => { document.querySelector('.nav-btn[data-view="map"]').click(); }
       }
     ];
 
-    function isParodyAdsMutedByUser() {
-      try {
-        return localStorage.getItem('fcb_hide_parody_ads') === '1';
-      } catch (_) {
-        return false;
-      }
-    }
-
-    function syncReEnableAdsButton() {
-      const btn = document.getElementById('reEnableAdsBtn');
-      if (!btn) return;
-      btn.style.display = (ENABLE_PARODY_ADS && isParodyAdsMutedByUser()) ? 'inline-flex' : 'none';
-    }
-
+    function isParodyAdsMutedByUser() { try { return localStorage.getItem('fcb_hide_parody_ads') === '1'; } catch (_) { return false; } }
+    function syncReEnableAdsButton() { const btn = document.getElementById('reEnableAdsBtn'); if (btn) btn.style.display = (ENABLE_PARODY_ADS && isParodyAdsMutedByUser()) ? 'inline-flex' : 'none'; }
     function pickNextParodyAd() {
-      const barActive = isBarModeActive();
-      const pool = PARODY_ADS.filter((ad) => !ad.requiresBarMode || barActive);
+      const pool = PARODY_ADS.filter((ad) => !ad.requiresBarMode || isBarModeActive());
       const eligible = pool.length ? pool : PARODY_ADS.filter((ad) => !ad.requiresBarMode);
-
       let lastId = '';
       try { lastId = sessionStorage.getItem('fcb_last_ad_id') || ''; } catch (_) {}
-
-      const candidates = eligible.length > 1
-        ? eligible.filter((ad) => ad.id !== lastId)
-        : eligible;
-
+      const candidates = eligible.length > 1 ? eligible.filter((ad) => ad.id !== lastId) : eligible;
       const chosen = candidates[Math.floor(Math.random() * candidates.length)];
       try { sessionStorage.setItem('fcb_last_ad_id', chosen.id); } catch (_) {}
       return chosen;
     }
-
     function openParodyAdModal(force = false) {
-      if (!ENABLE_PARODY_ADS) return;
-      if (!force && isParodyAdsMutedByUser()) return;
-
+      if (!ENABLE_PARODY_ADS || (!force && isParodyAdsMutedByUser())) return;
       const ad = pickNextParodyAd();
       const mediaEl = document.getElementById('parodyAdMedia');
       const imgEl = document.getElementById('parodyAdImg');
-      const fallbackEl = document.getElementById('parodyAdFallback');
-
       document.getElementById('parodyAdBadge').textContent = ad.badge;
       document.getElementById('parodyAdTitle').textContent = ad.title;
       document.getElementById('parodyAdText').textContent = ad.text;
       document.getElementById('parodyAdCtaBtn').textContent = ad.ctaLabel;
-      fallbackEl.textContent = ad.fallback;
+      document.getElementById('parodyAdFallback').textContent = ad.fallback;
       activeParodyAction = ad.action;
-
       mediaEl.classList.add('is-fallback');
       imgEl.onload = () => mediaEl.classList.remove('is-fallback');
       imgEl.onerror = () => mediaEl.classList.add('is-fallback');
       imgEl.src = ad.img;
-
       document.getElementById('parodyAdModal').classList.add('open');
     }
-
-    function closeParodyAdModal() {
-      document.getElementById('parodyAdModal').classList.remove('open');
-      activeParodyAction = null;
-    }
+    function closeParodyAdModal() { document.getElementById('parodyAdModal').classList.remove('open'); activeParodyAction = null; }
 
     (function initParodyAdControls() {
       document.getElementById('closeParodyAdBtn').addEventListener('click', closeParodyAdModal);
       document.getElementById('closeParodyAdXBtn').addEventListener('click', closeParodyAdModal);
-      document.getElementById('parodyAdModal').addEventListener('click', (e) => {
-        if (e.target.id === 'parodyAdModal') closeParodyAdModal();
-      });
-      document.getElementById('parodyAdCtaBtn').addEventListener('click', () => {
-        const fn = activeParodyAction;
-        closeParodyAdModal();
-        if (typeof fn === 'function') fn();
-      });
-      document.getElementById('muteParodyAdsBtn').addEventListener('click', () => {
-        try { localStorage.setItem('fcb_hide_parody_ads', '1'); } catch (_) {}
-        closeParodyAdModal();
-        syncReEnableAdsButton();
-      });
-      document.getElementById('reEnableAdsBtn').addEventListener('click', () => {
-        try { localStorage.removeItem('fcb_hide_parody_ads'); } catch (_) {}
-        syncReEnableAdsButton();
-        closeLegalModal();
-        openParodyAdModal(true);
-      });
-
+      document.getElementById('parodyAdModal').addEventListener('click', (e) => { if (e.target.id === 'parodyAdModal') closeParodyAdModal(); });
+      document.getElementById('parodyAdCtaBtn').addEventListener('click', () => { const fn = activeParodyAction; closeParodyAdModal(); if (typeof fn === 'function') fn(); });
+      document.getElementById('muteParodyAdsBtn').addEventListener('click', () => { try { localStorage.setItem('fcb_hide_parody_ads', '1'); } catch (_) {} closeParodyAdModal(); syncReEnableAdsButton(); });
+      document.getElementById('reEnableAdsBtn').addEventListener('click', () => { try { localStorage.removeItem('fcb_hide_parody_ads'); } catch (_) {} syncReEnableAdsButton(); closeLegalModal(); openParodyAdModal(true); });
       const params = new URLSearchParams(window.location.search);
-      if (ENABLE_PARODY_ADS && params.get('pub') === '1') {
-        const force = params.get('force') === '1';
-        setTimeout(() => openParodyAdModal(force), 700);
-      }
+      if (ENABLE_PARODY_ADS && params.get('pub') === '1') setTimeout(() => openParodyAdModal(params.get('force') === '1'), 700);
     })();
 
     if (INSTAGRAM_URL && INSTAGRAM_URL.trim().startsWith('https://')) {
       const cleanInsta = INSTAGRAM_URL.trim();
-      const headerInsta = document.getElementById('headerInstaLink');
-      const footerInsta = document.getElementById('footerInstaLink');
-      headerInsta.href = cleanInsta;
-      headerInsta.style.display = 'inline-flex';
-      footerInsta.href = cleanInsta;
-      footerInsta.style.display = 'inline-flex';
+      document.getElementById('headerInstaLink').href = cleanInsta;
+      document.getElementById('headerInstaLink').style.display = 'inline-flex';
+      document.getElementById('footerInstaLink').href = cleanInsta;
+      document.getElementById('footerInstaLink').style.display = 'inline-flex';
     }
 
     document.querySelectorAll('select.crit-input[data-crit]').forEach((sel) => {
       const critObj = CRITERIA.find((c) => c.key === sel.dataset.crit);
       if (!critObj || critObj.type !== 'scale') return;
-      sel.innerHTML = [0, 1, 2, 3, 4, 5]
-        .map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}/5</option>`)
-        .join('');
+      sel.innerHTML = [0, 1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === 3 ? 'selected' : ''}>${n}/5</option>`).join('');
     });
 
     function computeFormTotal() {
       let sum = 0;
-      document.querySelectorAll('select.crit-input').forEach((sel) => {
-        sum += Number(sel.value) || 0;
-      });
+      document.querySelectorAll('select.crit-input').forEach((sel) => { sum += Number(sel.value) || 0; });
       document.getElementById('liveTotalBadge').textContent = `Total : ${sum}/45`;
       return sum;
     }
 
-    document.querySelectorAll('select.crit-input').forEach((sel) => {
-      sel.addEventListener('change', computeFormTotal);
-    });
+    document.querySelectorAll('select.crit-input').forEach((sel) => sel.addEventListener('change', computeFormTotal));
 
     function syncModalTypeFields(placeType) {
       const isBar = normalizePlaceType(placeType) === 'bar';
       document.getElementById('barExtraFields').classList.toggle('open', isBar);
-      document.getElementById('newNomLabel').textContent = isBar
-        ? 'Nom du bar *'
-        : 'Nom de la buvette / du stade *';
-      document.getElementById('new_nom').placeholder = isBar
-        ? 'Ex. Le Café des Sports'
-        : 'Ex. Buvette du Stade Municipal';
+      document.getElementById('newNomLabel').textContent = isBar ? 'Nom du bar *' : 'Nom de la buvette / du stade *';
+      document.getElementById('new_nom').placeholder = isBar ? 'Ex. Le Café des Sports' : 'Ex. Buvette du Stade Municipal';
     }
 
-    document.getElementById('new_type').addEventListener('change', (e) => {
-      syncModalTypeFields(e.target.value);
-    });
+    document.getElementById('new_type').addEventListener('change', (e) => syncModalTypeFields(e.target.value));
 
     function openInfoModal(title, message, isSuccess = false) {
       const titleEl = document.getElementById('infoModalTitle');
@@ -1841,35 +1920,21 @@
       document.getElementById('infoModalText').textContent = message || RATE_UNAVAILABLE_MSG;
       document.getElementById('infoModal').classList.add('open');
     }
-
-    function closeInfoModal() {
-      document.getElementById('infoModal').classList.remove('open');
-    }
-
+    function closeInfoModal() { document.getElementById('infoModal').classList.remove('open'); }
     document.getElementById('closeInfoModalBtn').addEventListener('click', closeInfoModal);
-    document.getElementById('infoModal').addEventListener('click', (e) => {
-      if (e.target.id === 'infoModal') closeInfoModal();
-    });
+    document.getElementById('infoModal').addEventListener('click', (e) => { if (e.target.id === 'infoModal') closeInfoModal(); });
 
-    function openLegalModal() {
-      syncReEnableAdsButton();
-      document.getElementById('legalModal').classList.add('open');
-    }
-
-    function closeLegalModal() {
-      document.getElementById('legalModal').classList.remove('open');
-    }
-
+    function openLegalModal() { syncReEnableAdsButton(); document.getElementById('legalModal').classList.add('open'); }
+    function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
     document.getElementById('legalBtn').addEventListener('click', openLegalModal);
     document.getElementById('closeLegalModalBtn').addEventListener('click', closeLegalModal);
     document.getElementById('okLegalModalBtn').addEventListener('click', closeLegalModal);
-    document.getElementById('legalModal').addEventListener('click', (e) => {
-      if (e.target.id === 'legalModal') closeLegalModal();
-    });
+    document.getElementById('legalModal').addEventListener('click', (e) => { if (e.target.id === 'legalModal') closeLegalModal(); });
 
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      if (document.getElementById('barWarningModal').classList.contains('open')) cancelBarModeUnlock();
+      if (document.getElementById('secretGameModal').classList.contains('open')) window.closeFutModal?.();
+      else if (document.getElementById('barWarningModal').classList.contains('open')) cancelBarModeUnlock();
       else if (document.getElementById('parodyAdModal').classList.contains('open')) closeParodyAdModal();
       else if (document.getElementById('infoModal').classList.contains('open')) closeInfoModal();
       else if (document.getElementById('legalModal').classList.contains('open')) closeLegalModal();
@@ -1882,10 +1947,7 @@
 
     (async function checkGeoPermissionBanner() {
       const banner = document.getElementById('geoBanner');
-      if (!('geolocation' in navigator)) {
-        banner.classList.add('open');
-        return;
-      }
+      if (!('geolocation' in navigator)) { banner.classList.add('open'); return; }
       if (!navigator.permissions || !navigator.permissions.query) return;
       try {
         const status = await navigator.permissions.query({ name: 'geolocation' });
@@ -1897,41 +1959,25 @@
 
     function getCurrentPositionAsync(options) {
       return new Promise((resolve, reject) => {
-        if (!('geolocation' in navigator) || !navigator.geolocation) {
-          reject(new Error('UNSUPPORTED'));
-          return;
-        }
+        if (!('geolocation' in navigator) || !navigator.geolocation) { reject(new Error('UNSUPPORTED')); return; }
         navigator.geolocation.getCurrentPosition(resolve, reject, options);
       });
     }
 
     async function getPositionWithFallback(highAccuracyTimeout = 9000) {
       try {
-        return await getCurrentPositionAsync({
-          enableHighAccuracy: true,
-          timeout: highAccuracyTimeout,
-          maximumAge: 15000
-        });
+        return await getCurrentPositionAsync({ enableHighAccuracy: true, timeout: highAccuracyTimeout, maximumAge: 15000 });
       } catch (err) {
         if (err && (err.code === 1 || err.message === 'UNSUPPORTED')) throw err;
-        return await getCurrentPositionAsync({
-          enableHighAccuracy: false,
-          timeout: 15000,
-          maximumAge: 60000
-        });
+        return await getCurrentPositionAsync({ enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
       }
     }
 
     function distanceMeters(lat1, lng1, lat2, lng2) {
       const toRad = (deg) => (deg * Math.PI) / 180;
       const R = 6371000;
-      const dLat = toRad(lat2 - lat1);
-      const dLng = toRad(lng2 - lng1);
-      const a =
-        Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
+      const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function resetCriteriaAndNotes() {
@@ -1954,21 +2000,17 @@
       activeRatingBuvette = buvette;
       activeRatingDistance = Math.round(distMeters);
       capturedCoords = null;
-
       const placeType = normalizePlaceType(buvette.type);
       document.getElementById('newBuvetteFields').classList.remove('open');
       document.getElementById('new_nom').required = false;
       document.getElementById('new_ville').required = false;
-
       resetCriteriaAndNotes();
       syncModalTypeFields(placeType);
-
       if (placeType === 'bar') {
         document.getElementById('bar_horaires').value = buvette.horaires || '';
         document.getElementById('bar_happy_hour').value = buvette.happy_hour || '';
         document.getElementById('bar_prix_consos').value = buvette.prix_consos || '';
       }
-
       document.getElementById('rateModalTitle').textContent = `Noter — ${buvette.nom}`;
       document.getElementById('rateModalGeoInfo').textContent = `Position vérifiée : à ${activeRatingDistance} m`;
       document.getElementById('submitRateBtn').textContent = 'Envoyer la note';
@@ -1981,7 +2023,6 @@
       activeRatingBuvette = null;
       activeRatingDistance = null;
       capturedCoords = coords;
-
       const defaultType = activeTypeFilter === 'bar' ? 'bar' : 'buvette';
       document.getElementById('new_type').value = defaultType;
       document.getElementById('new_nom').value = '';
@@ -1991,12 +2032,9 @@
       document.getElementById('newBuvetteFields').classList.add('open');
       document.getElementById('new_nom').required = true;
       document.getElementById('new_ville').required = true;
-
       resetCriteriaAndNotes();
       syncModalTypeFields(defaultType);
-
-      document.getElementById('rateModalTitle').textContent =
-        defaultType === 'bar' ? 'Nouveau bar & note' : 'Nouvelle buvette & note';
+      document.getElementById('rateModalTitle').textContent = defaultType === 'bar' ? 'Nouveau bar & note' : 'Nouvelle buvette & note';
       document.getElementById('rateModalGeoInfo').textContent = `GPS capturé : ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
       document.getElementById('submitRateBtn').textContent = 'Créer et noter';
       document.getElementById('rateModalFeedback').textContent = '';
@@ -2011,17 +2049,12 @@
     }
 
     document.getElementById('closeRateModalBtn').addEventListener('click', closeRatingModal);
-    document.getElementById('rateModal').addEventListener('click', (e) => {
-      if (e.target.id === 'rateModal') closeRatingModal();
-    });
+    document.getElementById('rateModal').addEventListener('click', (e) => { if (e.target.id === 'rateModal') closeRatingModal(); });
 
     document.getElementById('newBuvetteBtn').addEventListener('click', async () => {
       try {
         const pos = await getPositionWithFallback(9000);
-        openNewBuvetteModal({
-          lat: pos.coords.latitude,
-          lng: pos.coords.longitude
-        });
+        openNewBuvetteModal({ lat: pos.coords.latitude, lng: pos.coords.longitude });
       } catch (err) {
         openInfoModal('Localisation requise', buildGeoModalMessage(err, NEW_BUVETTE_GEO_REQUIRED_MSG), false);
       }
@@ -2034,27 +2067,16 @@
       const idBuv = btn.dataset.id || '';
       const ville = btn.dataset.ville || '';
       const placeType = normalizePlaceType(btn.dataset.type);
-
       if (lat === null || lng === null) {
         openInfoModal('Notation indisponible', `${GEO_UNAVAILABLE_MSG}\n\n${getBrowserGeoGuide()}`, false);
         return;
       }
-
       const existingObj = buvettes.find((item) => (item.id_buvette || item.nom) === (idBuv || nom)) || {};
-
       try {
         const pos = await getPositionWithFallback(9000);
         const dist = distanceMeters(pos.coords.latitude, pos.coords.longitude, lat, lng);
         if (dist <= MAX_DISTANCE_METERS) {
-          openRatingModal({
-            id_buvette: idBuv,
-            nom,
-            ville,
-            type: placeType,
-            horaires: existingObj.horaires || '',
-            happy_hour: existingObj.happy_hour || '',
-            prix_consos: existingObj.prix_consos || ''
-          }, dist);
+          openRatingModal({ id_buvette: idBuv, nom, ville, type: placeType, horaires: existingObj.horaires || '', happy_hour: existingObj.happy_hour || '', prix_consos: existingObj.prix_consos || '' }, dist);
         } else {
           openInfoModal('Trop loin du lieu', getRateTooFarMessage(dist, nom), false);
         }
@@ -2065,49 +2087,31 @@
 
     document.getElementById('rateForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-
       if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
         document.getElementById('rateModalFeedback').textContent = 'URL Apps Script non configurée dans API_URL.';
         return;
       }
-
       const feedbackEl = document.getElementById('rateModalFeedback');
       feedbackEl.textContent = '';
-
       const isNew = formMode === 'new';
       if (isNew && (!capturedCoords || !Number.isFinite(capturedCoords.lat) || !Number.isFinite(capturedCoords.lng))) {
         closeRatingModal();
         openInfoModal('Localisation requise', `${NEW_BUVETTE_GEO_REQUIRED_MSG}\n\n${getBrowserGeoGuide()}`, false);
         return;
       }
-
-      const placeType = isNew
-        ? normalizePlaceType(document.getElementById('new_type').value)
-        : normalizePlaceType(activeRatingBuvette?.type);
-
-      const nomBuvette = isNew
-        ? document.getElementById('new_nom').value.trim()
-        : (activeRatingBuvette ? activeRatingBuvette.nom : '');
-      const villeBuvette = isNew
-        ? document.getElementById('new_ville').value.trim()
-        : (activeRatingBuvette ? activeRatingBuvette.ville : '');
+      const placeType = isNew ? normalizePlaceType(document.getElementById('new_type').value) : normalizePlaceType(activeRatingBuvette?.type);
+      const nomBuvette = isNew ? document.getElementById('new_nom').value.trim() : (activeRatingBuvette ? activeRatingBuvette.nom : '');
+      const villeBuvette = isNew ? document.getElementById('new_ville').value.trim() : (activeRatingBuvette ? activeRatingBuvette.ville : '');
       const codePostal = isNew ? document.getElementById('new_code_postal').value.trim() : '';
       const adresseBuvette = isNew ? document.getElementById('new_adresse').value.trim() : '';
-
-      if (!nomBuvette || (isNew && !villeBuvette)) {
-        feedbackEl.textContent = 'Renseignez au moins le nom et la ville.';
-        return;
-      }
+      if (!nomBuvette || (isNew && !villeBuvette)) { feedbackEl.textContent = 'Renseignez au moins le nom et la ville.'; return; }
 
       const submitBtn = document.getElementById('submitRateBtn');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Envoi...';
 
       const criteriaPayload = {};
-      document.querySelectorAll('select.crit-input').forEach((sel) => {
-        criteriaPayload[sel.dataset.crit] = Number(sel.value) || 0;
-      });
-
+      document.querySelectorAll('select.crit-input').forEach((sel) => { criteriaPayload[sel.dataset.crit] = Number(sel.value) || 0; });
       const isBar = placeType === 'bar';
 
       const payload = {
@@ -2130,23 +2134,11 @@
       };
 
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         const data = await res.json();
-        if (!data.ok) {
-          throw new Error(data.error || 'Échec de l’envoi');
-        }
+        if (!data.ok) throw new Error(data.error || 'Échec de l’envoi');
         closeRatingModal();
-        openInfoModal(
-          isNew ? (isBar ? 'Bar envoyé' : 'Buvette envoyée') : 'Note envoyée',
-          isNew
-            ? 'Votre proposition a bien été envoyée. Elle sera visible après validation.'
-            : 'Votre note a bien été envoyée. Elle sera prise en compte après validation.',
-          true
-        );
+        openInfoModal(isNew ? (isBar ? 'Bar envoyé' : 'Buvette envoyée') : 'Note envoyée', isNew ? 'Votre proposition a bien été envoyée. Elle sera visible après validation.' : 'Votre note a bien été envoyée. Elle sera prise en compte après validation.', true);
       } catch (err) {
         feedbackEl.textContent = `Erreur lors de l'envoi : ${err.message}`;
       } finally {
@@ -2155,107 +2147,49 @@
       }
     });
 
-    function normalizeSearchText(str) {
-      return String(str || '')
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function formatLocationLine(b) {
-      const cp = String(b.code_postal ?? b.cp ?? '').trim();
-      const ville = String(b.ville ?? '').trim();
-      return [cp, ville].filter(Boolean).join(' ');
-    }
-
+    function normalizeSearchText(str) { return String(str || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+    function formatLocationLine(b) { return [String(b.code_postal ?? b.cp ?? '').trim(), String(b.ville ?? '').trim()].filter(Boolean).join(' '); }
     function buildDirectionsUrl(lat, lng, b) {
-      if (lat !== null && lng !== null) {
-        return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
-      }
+      if (lat !== null && lng !== null) return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${lat},${lng}`)}`;
       const fallbackQuery = [b.adresse, formatLocationLine(b), b.nom].filter(Boolean).join(', ');
-      if (!fallbackQuery) return '';
-      return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fallbackQuery)}`;
+      return fallbackQuery ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fallbackQuery)}` : '';
     }
-
     function formatDisplayDate(isoDate) {
-      const str = String(isoDate || '').trim();
-      const match = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) return str || 'Date inconnue';
-      return `${match[3]}/${match[2]}/${match[1]}`;
+      const match = String(isoDate || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return match ? `${match[3]}/${match[2]}/${match[1]}` : (String(isoDate || '').trim() || 'Date inconnue');
     }
-
     function formatScore(val) {
       const n = Number(val);
       if (!Number.isFinite(n)) return '0';
       return Number.isInteger(n) ? String(n) : n.toFixed(1).replace('.', ',');
     }
-
-    function parseCoord(val) {
-      const n = Number(String(val ?? '').replace(',', '.').trim());
-      return Number.isFinite(n) ? n : null;
-    }
-
+    function parseCoord(val) { const n = Number(String(val ?? '').replace(',', '.').trim()); return Number.isFinite(n) ? n : null; }
     function median(arr) {
       if (!arr.length) return null;
       const sorted = [...arr].sort((a, b) => a - b);
       const mid = Math.floor(sorted.length / 2);
       return sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
     }
-
     function computeReferenceCenter(items) {
-      const rawPairs = items
-        .map((b) => [parseCoord(b.latitude), parseCoord(b.longitude)])
-        .filter(([a, b]) => a !== null && b !== null);
-
-      const firstVals = rawPairs.map(([a]) => a);
-      const secondVals = rawPairs.map(([, b]) => b);
-
-      const medFirst = median(firstVals);
-      const medSecond = median(secondVals);
-
-      if (medFirst !== null && medSecond !== null && medFirst < 15 && medSecond > 35 && medSecond < 60) {
-        return { latCenter: medSecond, lngCenter: medFirst, swappedGlobally: true };
-      }
-
-      return {
-        latCenter: medFirst ?? 47.2,
-        lngCenter: medSecond ?? -1.6,
-        swappedGlobally: false
-      };
+      const rawPairs = items.map((b) => [parseCoord(b.latitude), parseCoord(b.longitude)]).filter(([a, b]) => a !== null && b !== null);
+      const medFirst = median(rawPairs.map(([a]) => a));
+      const medSecond = median(rawPairs.map(([, b]) => b));
+      if (medFirst !== null && medSecond !== null && medFirst < 15 && medSecond > 35 && medSecond < 60) return { latCenter: medSecond, lngCenter: medFirst, swappedGlobally: true };
+      return { latCenter: medFirst ?? 47.2, lngCenter: medSecond ?? -1.6, swappedGlobally: false };
     }
-
     function parseLatLng(b, refCenter = null) {
       const rawLat = parseCoord(b.latitude);
       const rawLng = parseCoord(b.longitude);
       if (rawLat === null || rawLng === null) return null;
-
-      let lat = rawLat;
-      let lng = rawLng;
-
-      if (refCenter && refCenter.swappedGlobally) {
-        lat = rawLng;
-        lng = rawLat;
-      } else if (Math.abs(lat) <= 15 && Math.abs(lng) >= 20 && Math.abs(lng) <= 75) {
-        lat = rawLng;
-        lng = rawLat;
-      }
-
+      let lat = rawLat, lng = rawLng;
+      if (refCenter && refCenter.swappedGlobally) { lat = rawLng; lng = rawLat; }
+      else if (Math.abs(lat) <= 15 && Math.abs(lng) >= 20 && Math.abs(lng) <= 75) { lat = rawLng; lng = rawLat; }
       if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
-
-      if (refCenter && Number.isFinite(refCenter.latCenter) && Number.isFinite(refCenter.lngCenter)) {
-        const distDeg = Math.hypot(lat - refCenter.latCenter, lng - refCenter.lngCenter);
-        if (distDeg > 12) return null;
-      }
-
+      if (refCenter && Number.isFinite(refCenter.latCenter) && Number.isFinite(refCenter.lngCenter) && Math.hypot(lat - refCenter.latCenter, lng - refCenter.lngCenter) > 12) return null;
       return [lat, lng];
     }
 
-    function getItemsMatchingTypeFilter() {
-      if (activeTypeFilter === 'all') return [...buvettes];
-      return buvettes.filter((b) => normalizePlaceType(b.type) === activeTypeFilter);
-    }
-
+    function getItemsMatchingTypeFilter() { return activeTypeFilter === 'all' ? [...buvettes] : buvettes.filter((b) => normalizePlaceType(b.type) === activeTypeFilter); }
     function getValidBuvetteCoords() {
       const visibleItems = getItemsMatchingTypeFilter();
       const refCenter = computeReferenceCenter(visibleItems);
@@ -2265,150 +2199,74 @@
     function getFilteredAndSortedBuvettes() {
       const byType = getItemsMatchingTypeFilter();
       const q = normalizeSearchText(searchQuery);
-
-      const filtered = q
-        ? byType.filter((b) => {
-            const haystack = normalizeSearchText([
-              b.nom,
-              b.ville,
-              b.code_postal,
-              b.cp,
-              b.adresse
-            ].filter(Boolean).join(' '));
-            return haystack.includes(q);
-          })
-        : byType;
-
+      const filtered = q ? byType.filter((b) => normalizeSearchText([b.nom, b.ville, b.code_postal, b.cp, b.adresse].filter(Boolean).join(' ')).includes(q)) : byType;
       switch (currentSort) {
         case 'beer-asc':
           return filtered.sort((a, b) => {
-            const pa = extractBeerPriceEur(a);
-            const pb = extractBeerPriceEur(b);
-            if (pa === null && pb === null) {
-              return String(b.derniere_date || '').localeCompare(String(a.derniere_date || ''));
-            }
+            const pa = extractBeerPriceEur(a), pb = extractBeerPriceEur(b);
+            if (pa === null && pb === null) return String(b.derniere_date || '').localeCompare(String(a.derniere_date || ''));
             if (pa === null) return 1;
             if (pb === null) return -1;
             return pa - pb;
           });
-        case 'note-asc':
-          return filtered.sort((a, b) => (Number(a.total_45) || 0) - (Number(b.total_45) || 0));
-        case 'note-desc':
-          return filtered.sort((a, b) => (Number(b.total_45) || 0) - (Number(a.total_45) || 0));
-        case 'alpha-asc':
-          return filtered.sort((a, b) => String(a.nom || '').localeCompare(String(b.nom || ''), 'fr', { sensitivity: 'base' }));
+        case 'note-asc': return filtered.sort((a, b) => (Number(a.total_45) || 0) - (Number(b.total_45) || 0));
+        case 'note-desc': return filtered.sort((a, b) => (Number(b.total_45) || 0) - (Number(a.total_45) || 0));
+        case 'alpha-asc': return filtered.sort((a, b) => String(a.nom || '').localeCompare(String(b.nom || ''), 'fr', { sensitivity: 'base' }));
         case 'date-desc':
-        default:
-          return filtered.sort((a, b) => String(b.derniere_date || '').localeCompare(String(a.derniere_date || '')));
+        default: return filtered.sort((a, b) => String(b.derniere_date || '').localeCompare(String(a.derniere_date || '')));
       }
     }
 
     function updateCounterLabel(shownCount) {
-      const countLabel = document.getElementById('countLabel');
       const totalOfType = getItemsMatchingTypeFilter().length;
-      const unit = activeTypeFilter === 'bar'
-        ? (shownCount > 1 ? 'BARS' : 'BAR')
-        : activeTypeFilter === 'all'
-          ? (shownCount > 1 ? 'LIEUX' : 'LIEU')
-          : (shownCount > 1 ? 'BUVETTES' : 'BUVETTE');
-
-      if (searchQuery.trim()) {
-        countLabel.textContent = `${shownCount}/${totalOfType} ${unit}`;
-      } else {
-        countLabel.textContent = `${totalOfType} ${unit}`;
-      }
+      const unit = activeTypeFilter === 'bar' ? (shownCount > 1 ? 'BARS' : 'BAR') : activeTypeFilter === 'all' ? (shownCount > 1 ? 'LIEUX' : 'LIEU') : (shownCount > 1 ? 'BUVETTES' : 'BUVETTE');
+      document.getElementById('countLabel').textContent = searchQuery.trim() ? `${shownCount}/${totalOfType} ${unit}` : `${totalOfType} ${unit}`;
     }
 
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderHome();
-    });
-
-    document.getElementById('sortSelect').addEventListener('change', (e) => {
-      currentSort = e.target.value;
-      renderHome();
-    });
+    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderHome(); });
+    document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; renderHome(); });
 
     document.querySelectorAll('.nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.view;
         document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
         document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + target));
-
         if (target === 'map') {
           initMapIfNeeded();
-          setTimeout(() => {
-            mapInstance.invalidateSize();
-            if (!hasFittedOnce) {
-              fitAllBuvettes();
-              hasFittedOnce = true;
-            }
-          }, 60);
+          setTimeout(() => { mapInstance.invalidateSize(); if (!hasFittedOnce) { fitAllBuvettes(); hasFittedOnce = true; } }, 60);
         }
       });
     });
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
     function getGoogleStyleRating(total45) {
       const clamped = Math.min(45, Math.max(0, Number(total45) || 0));
-      const exactOn5 = (clamped / 45) * 5;
+      const formatted = ((clamped / 45) * 5).toFixed(1).replace('.', ',');
       const percent = ((clamped / 45) * 100).toFixed(2);
-      const formatted = exactOn5.toFixed(1).replace('.', ',');
-
-      return {
-        formatted,
-        percent,
-        html: `
-          <span class="google-rating" aria-label="Note ${formatted} sur 5">
-            <span class="rating-val">${formatted}</span>
-            <span class="stars-meter" style="--percent: ${percent}%;">★★★★★</span>
-          </span>
-        `
-      };
+      return { html: `<span class="google-rating" aria-label="Note ${formatted} sur 5"><span class="rating-val">${formatted}</span><span class="stars-meter" style="--percent: ${percent}%;">★★★★★</span></span>` };
     }
-
     function createPlaceIcon(total45, placeType) {
       const isBar = normalizePlaceType(placeType) === 'bar';
-      const isTop = Number(total45) >= 36;
-      const iconChar = isBar ? '🍷' : '🍺';
-      const extraClass = isBar ? 'is-bar-pin' : (isTop ? 'top-tier' : '');
-      return L.divIcon({
-        className: 'beer-pin-container',
-        html: `<div class="beer-badge ${extraClass}" aria-hidden="true">${iconChar}</div>`,
-        iconSize: [34, 34],
-        iconAnchor: [17, 17],
-        popupAnchor: [0, -16]
-      });
+      const extraClass = isBar ? 'is-bar-pin' : (Number(total45) >= 36 ? 'top-tier' : '');
+      return L.divIcon({ className: 'beer-pin-container', html: `<div class="beer-badge ${extraClass}" aria-hidden="true">${isBar ? '🍷' : '🍺'}</div>`, iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16] });
     }
 
     async function loadBuvettes() {
       const homeList = document.getElementById('homeList');
       const countLabel = document.getElementById('countLabel');
       homeList.innerHTML = '<div class="empty-box">Chargement des fiches...</div>';
-
       if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) {
         homeList.innerHTML = '<div class="empty-box">Renseignez votre URL Google Apps Script dans API_URL.</div>';
         countLabel.textContent = '0/45 · CONFIG';
         return;
       }
-
       try {
         const res = await fetch(API_URL);
         const data = await res.json();
         buvettes = Array.isArray(data.buvettes) ? data.buvettes : [];
         renderHome();
         renderMarkers();
-
-        if (mapInstance && !hasFittedOnce) {
-          mapInstance.invalidateSize();
-          fitAllBuvettes();
-          hasFittedOnce = true;
-        }
+        if (mapInstance && !hasFittedOnce) { mapInstance.invalidateSize(); fitAllBuvettes(); hasFittedOnce = true; }
       } catch (err) {
         homeList.innerHTML = '<div class="empty-box">Lecture impossible pour le moment.</div>';
         countLabel.textContent = 'HORS LIGNE';
@@ -2417,161 +2275,40 @@
 
     function renderBarInfosHtml(b) {
       if (normalizePlaceType(b.type) !== 'bar') return '';
-      const horaires = String(b.horaires || '').trim();
-      const happyHour = String(b.happy_hour || '').trim();
-      const prixConsos = String(b.prix_consos || '').trim();
-
+      const horaires = String(b.horaires || '').trim(), happyHour = String(b.happy_hour || '').trim(), prixConsos = String(b.prix_consos || '').trim();
       if (!horaires && !happyHour && !prixConsos) return '';
-
-      return `
-        <div class="bar-infos-box">
-          ${horaires ? `<div class="bar-info-row"><span class="bar-info-label">🕒 Horaires :</span> ${escapeHtml(horaires)}</div>` : ''}
-          ${happyHour ? `<div class="bar-info-row"><span class="bar-info-label">🍻 Happy Hour :</span> ${escapeHtml(happyHour)}</div>` : ''}
-          ${prixConsos ? `<div class="bar-info-row"><span class="bar-info-label">💶 Consos :</span> ${escapeHtml(prixConsos)}</div>` : ''}
-        </div>
-      `;
+      return `<div class="bar-infos-box">${horaires ? `<div class="bar-info-row"><span class="bar-info-label">🕒 Horaires :</span> ${escapeHtml(horaires)}</div>` : ''}${happyHour ? `<div class="bar-info-row"><span class="bar-info-label">🍻 Happy Hour :</span> ${escapeHtml(happyHour)}</div>` : ''}${prixConsos ? `<div class="bar-info-row"><span class="bar-info-label">💶 Consos :</span> ${escapeHtml(prixConsos)}</div>` : ''}</div>`;
     }
 
     function renderHistoryHtml(historique) {
       if (!Array.isArray(historique) || !historique.length) return '';
-      const count = historique.length;
-      const label = count > 1
-        ? `Voir les ${count} notations & commentaires`
-        : `Voir le détail & commentaire (1 passage)`;
-
-      const itemsHtml = historique.map((h) => `
-        <div class="history-item">
-          <div class="history-item-head">
-            <span>📅 ${escapeHtml(formatDisplayDate(h.date))}</span>
-            <span>${formatScore(h.total_45)}/45</span>
-          </div>
-          ${h.commentaire ? `<div class="history-comment">« ${escapeHtml(h.commentaire)} »</div>` : ''}
-          ${h.point_positif ? `<div class="history-subnote"><strong>+</strong> ${escapeHtml(h.point_positif)}</div>` : ''}
-          ${h.point_negatif ? `<div class="history-subnote"><strong>−</strong> ${escapeHtml(h.point_negatif)}</div>` : ''}
-        </div>
-      `).join('');
-
-      return `
-        <details class="history-drawer">
-          <summary>${label}</summary>
-          <div class="history-list">
-            ${itemsHtml}
-          </div>
-        </details>
-      `;
+      const label = historique.length > 1 ? `Voir les ${historique.length} notations & commentaires` : 'Voir le détail & commentaire (1 passage)';
+      const itemsHtml = historique.map((h) => `<div class="history-item"><div class="history-item-head"><span>📅 ${escapeHtml(formatDisplayDate(h.date))}</span><span>${formatScore(h.total_45)}/45</span></div>${h.commentaire ? `<div class="history-comment">« ${escapeHtml(h.commentaire)} »</div>` : ''}${h.point_positif ? `<div class="history-subnote"><strong>+</strong> ${escapeHtml(h.point_positif)}</div>` : ''}${h.point_negatif ? `<div class="history-subnote"><strong>−</strong> ${escapeHtml(h.point_negatif)}</div>` : ''}</div>`).join('');
+      return `<details class="history-drawer"><summary>${label}</summary><div class="history-list">${itemsHtml}</div></details>`;
     }
 
     function renderHome() {
       const homeList = document.getElementById('homeList');
       const list = getFilteredAndSortedBuvettes();
       updateCounterLabel(list.length);
-
       if (!list.length) {
-        homeList.innerHTML = searchQuery.trim()
-          ? '<div class="empty-box">Aucun lieu ne correspond à votre recherche.</div>'
-          : '<div class="empty-box">Aucune fiche validée dans cette catégorie pour l’instant.</div>';
+        homeList.innerHTML = searchQuery.trim() ? '<div class="empty-box">Aucun lieu ne correspond à votre recherche.</div>' : '<div class="empty-box">Aucune fiche validée dans cette catégorie pour l’instant.</div>';
         return;
       }
-
       const refCenter = computeReferenceCenter(buvettes);
-
       homeList.innerHTML = list.map((b) => {
         const placeType = normalizePlaceType(b.type);
         const isBar = placeType === 'bar';
-        const iconEmoji = isBar ? '🍷' : '🍺';
-        const cardKey = escapeHtml(b.id_buvette || b.nom);
         const total45 = Number(b.total_45) || 0;
         const nbNotations = Number(b.nb_notations) || (Array.isArray(b.historique) ? b.historique.length : 1);
         const rating = getGoogleStyleRating(total45);
         const coords = parseLatLng(b, refCenter);
-        const lat = coords ? coords[0] : null;
-        const lng = coords ? coords[1] : null;
+        const lat = coords ? coords[0] : null, lng = coords ? coords[1] : null;
         const dirUrl = buildDirectionsUrl(lat, lng, b);
-        const locText = formatLocationLine(b);
         const beerPrice = isBar ? extractBeerPriceEur(b) : null;
-        const beerPriceBadge = beerPrice !== null
-          ? ` · 🍺 ~${beerPrice.toFixed(2).replace('.', ',')} €`
-          : '';
-
-        const rowsHtml = CRITERIA.map((c) => `
-          <div class="crit-item">
-            <span class="crit-label">${c.label}</span>
-            <span class="crit-val">${formatScore(b[c.key] ?? 0)}/5</span>
-          </div>
-        `).join('');
-
-        return `
-          <article class="buvette-card ${isBar ? 'is-bar-card' : ''}" data-card-key="${cardKey}">
-            <div class="card-body-scroll">
-              <div class="card-header">
-                <div>
-                  <h3 class="buvette-name">${iconEmoji} ${escapeHtml(b.nom)}</h3>
-                  <div class="buvette-city">${escapeHtml(locText)}</div>
-                  <div class="buvette-meta-date">
-                    ${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis${escapeHtml(beerPriceBadge)}
-                  </div>
-                </div>
-                <div class="score-block">
-                  <div class="score-45">${formatScore(total45)}/45</div>
-                  <div>${rating.html}</div>
-                </div>
-              </div>
-
-              ${renderBarInfosHtml(b)}
-
-              <div class="criteria-table">
-                ${rowsHtml}
-              </div>
-
-              <div class="verdict">
-                ${b.point_positif ? `<div class="verdict-pos"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}
-                ${b.point_negatif ? `<div class="verdict-neg"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}
-              </div>
-
-              ${renderHistoryHtml(b.historique)}
-            </div>
-
-            <div class="card-actions">
-              <button
-                class="btn"
-                data-lat="${lat ?? ''}"
-                data-lng="${lng ?? ''}"
-                data-nom="${escapeHtml(b.nom)}"
-                data-type="${placeType}"
-                onclick="focusOnMapFromBtn(this)"
-              >
-                📍 Carte
-              </button>
-
-              ${dirUrl ? `
-                <a
-                  href="${escapeHtml(dirUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-link"
-                >
-                  🧭 Trajet
-                </a>
-              ` : `
-                <button class="btn" disabled>🧭 Trajet</button>
-              `}
-
-              <button
-                type="button"
-                class="btn btn-pitch"
-                data-id="${escapeHtml(b.id_buvette || '')}"
-                data-nom="${escapeHtml(b.nom)}"
-                data-ville="${escapeHtml(b.ville || '')}"
-                data-type="${placeType}"
-                data-lat="${lat ?? ''}"
-                data-lng="${lng ?? ''}"
-                onclick="startRatingWithGeoCheck(this)"
-              >
-                + Noter
-              </button>
-            </div>
-          </article>
-        `;
+        const beerPriceBadge = beerPrice !== null ? ` · 🍺 ~${beerPrice.toFixed(2).replace('.', ',')} €` : '';
+        const rowsHtml = CRITERIA.map((c) => `<div class="crit-item"><span class="crit-label">${c.label}</span><span class="crit-val">${formatScore(b[c.key] ?? 0)}/5</span></div>`).join('');
+        return `<article class="buvette-card ${isBar ? 'is-bar-card' : ''}" data-card-key="${escapeHtml(b.id_buvette || b.nom)}"><div class="card-body-scroll"><div class="card-header"><div><h3 class="buvette-name">${isBar ? '🍷' : '🍺'} ${escapeHtml(b.nom)}</h3><div class="buvette-city">${escapeHtml(formatLocationLine(b))}</div><div class="buvette-meta-date">${b.derniere_date ? `Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))} · ` : ''}${nbNotations} avis${escapeHtml(beerPriceBadge)}</div></div><div class="score-block"><div class="score-45">${formatScore(total45)}/45</div><div>${rating.html}</div></div></div>${renderBarInfosHtml(b)}<div class="criteria-table">${rowsHtml}</div><div class="verdict">${b.point_positif ? `<div class="verdict-pos"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}${b.point_negatif ? `<div class="verdict-neg"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}</div>${renderHistoryHtml(b.historique)}</div><div class="card-actions"><button class="btn" data-lat="${lat ?? ''}" data-lng="${lng ?? ''}" data-nom="${escapeHtml(b.nom)}" data-type="${placeType}" onclick="focusOnMapFromBtn(this)">📍 Carte</button>${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-link">🧭 Trajet</a>` : `<button class="btn" disabled>🧭 Trajet</button>`}<button type="button" class="btn btn-pitch" data-id="${escapeHtml(b.id_buvette || '')}" data-nom="${escapeHtml(b.nom)}" data-ville="${escapeHtml(b.ville || '')}" data-type="${placeType}" data-lat="${lat ?? ''}" data-lng="${lng ?? ''}" onclick="startRatingWithGeoCheck(this)">+ Noter</button></div></article>`;
       }).join('');
     }
 
@@ -2579,37 +2316,16 @@
       if (!mapInstance) return;
       const refCenter = computeReferenceCenter(buvettes);
       const coords = getValidBuvetteCoords();
-
-      if (coords.length === 0) {
-        mapInstance.setView([refCenter.latCenter, refCenter.lngCenter], 7);
-        return;
-      }
-
-      if (coords.length === 1) {
-        mapInstance.setView(coords[0], 12);
-        return;
-      }
-
-      mapInstance.fitBounds(L.latLngBounds(coords), {
-        padding: [36, 36],
-        maxZoom: 13
-      });
+      if (coords.length === 0) { mapInstance.setView([refCenter.latCenter, refCenter.lngCenter], 7); return; }
+      if (coords.length === 1) { mapInstance.setView(coords[0], 12); return; }
+      mapInstance.fitBounds(L.latLngBounds(coords), { padding: [36, 36], maxZoom: 13 });
     }
 
     function initMapIfNeeded() {
       if (mapInstance) return;
       const refCenter = computeReferenceCenter(buvettes);
-      mapInstance = L.map('map', {
-        center: [refCenter.latCenter, refCenter.lngCenter],
-        zoom: 7,
-        minZoom: 5,
-        maxZoom: 18
-      });
-
-      L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap France &copy; OpenStreetMap contributors'
-      }).addTo(mapInstance);
-
+      mapInstance = L.map('map', { center: [refCenter.latCenter, refCenter.lngCenter], zoom: 7, minZoom: 5, maxZoom: 18 });
+      L.tileLayer('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap France &copy; OpenStreetMap contributors' }).addTo(mapInstance);
       markersLayer = L.layerGroup().addTo(mapInstance);
       renderMarkers();
     }
@@ -2619,52 +2335,25 @@
       markersLayer.clearLayers();
       const visibleItems = getItemsMatchingTypeFilter();
       const refCenter = computeReferenceCenter(buvettes);
-
       visibleItems.forEach((b) => {
         const coords = parseLatLng(b, refCenter);
         if (!coords) return;
         const [lat, lng] = coords;
-
         const placeType = normalizePlaceType(b.type);
         const isBar = placeType === 'bar';
-        const iconEmoji = isBar ? '🍷' : '🍺';
-        const cardKey = b.id_buvette || b.nom;
         const total45 = Number(b.total_45) || 0;
         const nbNotations = Number(b.nb_notations) || 1;
         const rating = getGoogleStyleRating(total45);
         const dirUrl = buildDirectionsUrl(lat, lng, b);
-        const locText = formatLocationLine(b);
-
-        const popupHtml = `
-          <div style="font-family: Inter, sans-serif; min-width: 190px;">
-            <strong style="font-size: 1rem;">${iconEmoji} ${escapeHtml(b.nom)}</strong><br/>
-            <span style="color:#4e5650;font-size:0.82rem;">${escapeHtml(locText)}</span><br/>
-            <div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${formatScore(total45)}/45 · ${nbNotations} avis)</span></div>
-            ${isBar && b.happy_hour ? `<div style="margin-top:4px;font-size:0.78rem;color:#6b1d2f;"><strong>🍻 HH :</strong> ${escapeHtml(b.happy_hour)}</div>` : ''}
-            ${isBar && b.horaires ? `<div style="margin-top:2px;font-size:0.76rem;color:#4e5650;"><strong>🕒</strong> ${escapeHtml(b.horaires)}</div>` : ''}
-            ${b.derniere_date ? `<div style="margin-top:3px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#4e5650;">Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))}</div>` : ''}
-            ${b.point_positif ? `<div style="margin-top:6px;font-size:0.8rem;color:#154734;"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}
-            ${b.point_negatif ? `<div style="margin-top:3px;font-size:0.8rem;color:#9e2a2b;"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}
-            <div class="popup-actions">
-              <button type="button" class="popup-card-btn" data-target-key="${escapeHtml(cardKey)}" onclick="goToBuvetteCard(this.dataset.targetKey)">
-                Fiche →
-              </button>
-              ${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="popup-card-btn secondary">🧭 Itinéraire</a>` : ''}
-            </div>
-          </div>
-        `;
-
-        L.marker([lat, lng], { icon: createPlaceIcon(total45, placeType) })
-          .bindPopup(popupHtml)
-          .addTo(markersLayer);
+        const popupHtml = `<div style="font-family: Inter, sans-serif; min-width: 190px;"><strong style="font-size: 1rem;">${isBar ? '🍷' : '🍺'} ${escapeHtml(b.nom)}</strong><br/><span style="color:#4e5650;font-size:0.82rem;">${escapeHtml(formatLocationLine(b))}</span><br/><div style="margin-top:4px;">${rating.html} <span style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">(${formatScore(total45)}/45 · ${nbNotations} avis)</span></div>${isBar && b.happy_hour ? `<div style="margin-top:4px;font-size:0.78rem;color:#6b1d2f;"><strong>🍻 HH :</strong> ${escapeHtml(b.happy_hour)}</div>` : ''}${isBar && b.horaires ? `<div style="margin-top:2px;font-size:0.76rem;color:#4e5650;"><strong>🕒</strong> ${escapeHtml(b.horaires)}</div>` : ''}${b.derniere_date ? `<div style="margin-top:3px;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:#4e5650;">Dernière note : ${escapeHtml(formatDisplayDate(b.derniere_date))}</div>` : ''}${b.point_positif ? `<div style="margin-top:6px;font-size:0.8rem;color:#154734;"><strong>+</strong> ${escapeHtml(b.point_positif)}</div>` : ''}${b.point_negatif ? `<div style="margin-top:3px;font-size:0.8rem;color:#9e2a2b;"><strong>−</strong> ${escapeHtml(b.point_negatif)}</div>` : ''}<div class="popup-actions"><button type="button" class="popup-card-btn" data-target-key="${escapeHtml(b.id_buvette || b.nom)}" onclick="goToBuvetteCard(this.dataset.targetKey)">Fiche →</button>${dirUrl ? `<a href="${escapeHtml(dirUrl)}" target="_blank" rel="noopener noreferrer" class="popup-card-btn secondary">🧭 Itinéraire</a>` : ''}</div></div>`;
+        L.marker([lat, lng], { icon: createPlaceIcon(total45, placeType) }).bindPopup(popupHtml).addTo(markersLayer);
       });
     }
 
     window.goToBuvetteCard = function(cardKey) {
       document.querySelector('.nav-btn[data-view="home"]').click();
       setTimeout(() => {
-        const cards = Array.from(document.querySelectorAll('.buvette-card'));
-        const card = cards.find((el) => el.dataset.cardKey === cardKey);
+        const card = Array.from(document.querySelectorAll('.buvette-card')).find((el) => el.dataset.cardKey === cardKey);
         if (!card) return;
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.add('highlight-card');
@@ -2673,51 +2362,29 @@
     };
 
     window.focusOnMapFromBtn = function(btn) {
-      const lat = parseCoord(btn.dataset.lat);
-      const lng = parseCoord(btn.dataset.lng);
-      const nom = btn.dataset.nom || '';
+      const lat = parseCoord(btn.dataset.lat), lng = parseCoord(btn.dataset.lng), nom = btn.dataset.nom || '';
       const iconEmoji = normalizePlaceType(btn.dataset.type) === 'bar' ? '🍷' : '🍺';
-
       document.querySelector('.nav-btn[data-view="map"]').click();
       setTimeout(() => {
-        initMapIfNeeded();
-        mapInstance.invalidateSize();
-        hasFittedOnce = true;
+        initMapIfNeeded(); mapInstance.invalidateSize(); hasFittedOnce = true;
         if (lat !== null && lng !== null) {
           mapInstance.setView([lat, lng], 14);
-          L.popup()
-            .setLatLng([lat, lng])
-            .setContent(`<strong>${iconEmoji} ${escapeHtml(nom)}</strong>`)
-            .openOn(mapInstance);
+          L.popup().setLatLng([lat, lng]).setContent(`<strong>${iconEmoji} ${escapeHtml(nom)}</strong>`).openOn(mapInstance);
         }
       }, 100);
     };
 
-    document.getElementById('fitAllBtn').addEventListener('click', () => {
-      initMapIfNeeded();
-      mapInstance.invalidateSize();
-      fitAllBuvettes();
-      hasFittedOnce = true;
-    });
-
+    document.getElementById('fitAllBtn').addEventListener('click', () => { initMapIfNeeded(); mapInstance.invalidateSize(); fitAllBuvettes(); hasFittedOnce = true; });
     document.getElementById('locateBtn').addEventListener('click', async () => {
       const geoStatus = document.getElementById('geoStatus');
       geoStatus.textContent = 'Recherche GPS...';
       try {
         const pos = await getPositionWithFallback(9000);
-        initMapIfNeeded();
-        mapInstance.invalidateSize();
-        hasFittedOnce = true;
+        initMapIfNeeded(); mapInstance.invalidateSize(); hasFittedOnce = true;
         const { latitude, longitude } = pos.coords;
         mapInstance.setView([latitude, longitude], 12);
         if (userMarker) mapInstance.removeLayer(userMarker);
-        userMarker = L.circleMarker([latitude, longitude], {
-          radius: 8,
-          color: '#141715',
-          weight: 2,
-          fillColor: '#154734',
-          fillOpacity: 0.95
-        }).addTo(mapInstance).bindPopup('Vous êtes ici').openPopup();
+        userMarker = L.circleMarker([latitude, longitude], { radius: 8, color: '#141715', weight: 2, fillColor: '#154734', fillOpacity: 0.95 }).addTo(mapInstance).bindPopup('Vous êtes ici').openPopup();
         geoStatus.textContent = 'Position centrée sur vous.';
       } catch (err) {
         geoStatus.textContent = 'GPS refusé ou indisponible.';
@@ -2726,14 +2393,318 @@
     });
 
     (function syncCopyrightYear() {
-      const startYear = 2025;
-      const currentYear = new Date().getFullYear();
-      const displayYear = Math.max(startYear, currentYear);
+      const startYear = 2025, displayYear = Math.max(startYear, new Date().getFullYear());
       const el = document.getElementById('copyrightText');
-      if (el) {
-        const label = displayYear > startYear ? `${startYear}–${displayYear}` : `${startYear}`;
-        el.textContent = `© ${label} FC Buvette · Tous droits réservés`;
+      if (el) el.textContent = `© ${displayYear > startYear ? `${startYear}–${displayYear}` : `${startYear}`} FC Buvette · Tous droits réservés`;
+    })();
+
+    // =========================================================================
+    // MINI-JEU CACHÉ : LANCER DE FÛT (1 lancer = 1 partie · scores_fut)
+    // =========================================================================
+    (() => {
+      const PSEUDO_KEY = 'fcb_fut_pseudo';
+      const TOP_CACHE_KEY = 'fcb_fut_top_cache';
+
+      const modal = document.getElementById('secretGameModal');
+      const triggerBtn = document.getElementById('secretFutTrigger');
+      const closeBtn = document.getElementById('futCloseBtn');
+      const primaryBtn = document.getElementById('futPrimaryBtn');
+      const resetBtn = document.getElementById('futResetBtn');
+      const refreshTopBtn = document.getElementById('futRefreshTopBtn');
+      const finishPanel = document.getElementById('futFinishPanel');
+      const scoreForm = document.getElementById('futScoreForm');
+      const pseudoInput = document.getElementById('futPseudoInput');
+      const submitBtn = document.getElementById('futSubmitBtn');
+      const statusEl = document.getElementById('futScoreStatus');
+      const leaderboardBody = document.getElementById('futLeaderboardBody');
+
+      const hudDist = document.getElementById('futHudDist');
+      const hudScore = document.getElementById('futHudScore');
+      const hudBoost = document.getElementById('futHudBoost');
+      const hudPhase = document.getElementById('futHudPhase');
+      const hintEl = document.getElementById('futActionHint');
+
+      const canvas = document.getElementById('futCanvas');
+      const ctx = canvas?.getContext('2d');
+      if (!modal || !canvas || !ctx) return;
+
+      const PX_PER_METER = 14, GRAVITY = 420;
+      let rafId = null, lastTime = 0, scoreSubmitted = false, lastRunStats = null, highlightedId = null;
+
+      const state = {
+        phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
+        boostsLeft: 3, x: 90, y: 0, vx: 0, vy: 0, rot: 0, vRot: 0,
+        camX: 0, maxDistM: 0, pichets: 0, tonnelles: 0, stopTimer: 0,
+        objects: [], particles: [], nextSpawnX: 260
+      };
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+
+      function getGroundY() { return Math.max(180, canvas.getBoundingClientRect().height - 46); }
+
+      function computeGrade(score) {
+        if (score >= 1000) return 'Satellisé au-dessus du chapiteau';
+        if (score >= 600) return 'Légende de la buvette';
+        if (score >= 300) return 'Tournée du patron';
+        if (score >= 100) return 'Demi tiède';
+        return 'Fût percé';
+      }
+
+      function spawnParticles(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2, spd = 40 + Math.random() * 140;
+          state.particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 40, life: 0.45 + Math.random() * 0.35, color });
+        }
+      }
+
+      function generateObjectsUpTo(targetX) {
+        const groundY = getGroundY();
+        while (state.nextSpawnX < targetX) {
+          const x = state.nextSpawnX, r = Math.random();
+          if (r < 0.32) state.objects.push({ type: 'tonnelle', x, y: groundY - 58, w: 74, h: 24, hitCooldown: 0, bounceAnim: 0 });
+          else if (r < 0.65) state.objects.push({ type: 'pichet', x, y: groundY - (75 + Math.random() * 125), r: 15, taken: false });
+          else state.objects.push({ type: 'vide', x, y: groundY - (65 + Math.random() * 115), r: 14, taken: false });
+          state.nextSpawnX += 150 + Math.random() * 120;
+        }
+      }
+
+      function resetGame() {
+        resizeCanvas();
+        const groundY = getGroundY();
+        Object.assign(state, {
+          phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
+          boostsLeft: 3, x: 90, y: groundY - 22, vx: 0, vy: 0, rot: 0, vRot: 0,
+          camX: 0, maxDistM: 0, pichets: 0, tonnelles: 0, stopTimer: 0,
+          objects: [], particles: [], nextSpawnX: 280
+        });
+        generateObjectsUpTo(1800);
+        scoreSubmitted = false; lastRunStats = null; submitBtn.disabled = false;
+        statusEl.textContent = ''; finishPanel.classList.add('hidden');
+        primaryBtn.disabled = false; primaryBtn.textContent = 'Fixer l’angle';
+        hintEl.textContent = 'Tape / Clique pour fixer l’angle';
+        updateHud();
+      }
+
+      function handlePrimaryAction() {
+        if (state.phase === 'angle') {
+          state.phase = 'power'; primaryBtn.textContent = 'Lancer le fût !';
+          hintEl.textContent = 'Tape / Clique pour déclencher la pression'; updateHud(); return;
+        }
+        if (state.phase === 'power') {
+          const rad = (state.angleDeg * Math.PI) / 180, speed = 360 + state.power * 520;
+          state.vx = Math.cos(rad) * speed; state.vy = -Math.sin(rad) * speed;
+          state.vRot = 5 + state.power * 7; state.phase = 'flight';
+          primaryBtn.textContent = 'Coup de pression (mousse)';
+          hintEl.textContent = 'En vol : tape pour un coup de mousse vers le haut';
+          spawnParticles(state.x, state.y, '#fde047', 14); updateHud(); return;
+        }
+        if (state.phase === 'flight' && state.boostsLeft > 0) {
+          state.boostsLeft -= 1; state.vy = Math.min(state.vy, -120) - 210;
+          state.vx *= 1.08; state.vRot += 3.5;
+          spawnParticles(state.x, state.y + 10, '#f8fafc', 12); updateHud();
+        }
+      }
+
+      function endRun() {
+        state.phase = 'ended'; primaryBtn.disabled = true; primaryBtn.textContent = 'Lancer terminé';
+        hintEl.textContent = 'Entre ton pseudo pour enregistrer ce lancer';
+        const distanceM = Math.max(0, Math.round(state.maxDistM));
+        const score = distanceM + (state.pichets * 25) + (state.tonnelles * 15);
+        const grade = computeGrade(score);
+        lastRunStats = { distanceM, pichets: state.pichets, tonnelles: state.tonnelles, score, grade };
+        document.getElementById('futGradeLabel').textContent = grade;
+        document.getElementById('futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.tonnelles} tonnelles`;
+        document.getElementById('futFinalScore').textContent = `${score} pts`;
+        finishPanel.classList.remove('hidden');
+        updateHud();
+      }
+
+      function updateHud() {
+        const distM = Math.max(0, Math.round(state.maxDistM));
+        const score = distM + (state.pichets * 25) + (state.tonnelles * 15);
+        hudDist.textContent = `${distM} m`; hudScore.textContent = String(score); hudBoost.textContent = `${state.boostsLeft}/3`;
+        hudPhase.textContent = ({ angle: 'Angle', power: 'Pression', flight: 'En vol', ended: 'Terminé' })[state.phase] || state.phase;
+      }
+
+      function updateGame(dt) {
+        if (state.phase === 'angle') {
+          state.angleDeg += state.angleDir * 68 * dt;
+          if (state.angleDeg >= 72) { state.angleDeg = 72; state.angleDir = -1; }
+          if (state.angleDeg <= 16) { state.angleDeg = 16; state.angleDir = 1; }
+          return;
+        }
+        if (state.phase === 'power') {
+          state.power += state.powerDir * 1.15 * dt;
+          if (state.power >= 1) { state.power = 1; state.powerDir = -1; }
+          if (state.power <= 0.1) { state.power = 0.1; state.powerDir = 1; }
+          return;
+        }
+        if (state.phase === 'flight') {
+          const groundY = getGroundY();
+          state.vy += GRAVITY * dt; state.vx *= Math.pow(0.96, dt);
+          state.x += state.vx * dt; state.y += state.vy * dt; state.rot += state.vRot * dt;
+          const distM = Math.max(0, (state.x - 90) / PX_PER_METER);
+          if (distM > state.maxDistM) state.maxDistM = distM;
+          generateObjectsUpTo(state.x + 1200);
+
+          for (const obj of state.objects) {
+            if (obj.hitCooldown > 0) obj.hitCooldown -= dt;
+            if (obj.bounceAnim > 0) obj.bounceAnim = Math.max(0, obj.bounceAnim - dt * 3);
+            if (obj.type === 'tonnelle' && obj.hitCooldown <= 0) {
+              if (state.x + 18 > obj.x && state.x - 18 < obj.x + obj.w && state.y + 14 >= obj.y && state.y - 14 <= obj.y + obj.h && state.vy > 0) {
+                state.vy = -Math.max(260, Math.abs(state.vy) * 0.85); state.vx *= 1.15; state.vRot = 8;
+                state.tonnelles += 1; obj.hitCooldown = 0.4; obj.bounceAnim = 1; spawnParticles(state.x, obj.y, '#f5b700', 10);
+              }
+            } else if (!obj.taken) {
+              const dx = state.x - obj.x, dy = state.y - obj.y;
+              if (dx * dx + dy * dy < (obj.r + 18) * (obj.r + 18)) {
+                obj.taken = true;
+                if (obj.type === 'pichet') { state.vy = Math.min(state.vy, -80) - 230; state.vx *= 1.1; state.pichets += 1; state.maxDistM += 25; spawnParticles(obj.x, obj.y, '#fbbf24', 12); }
+                else { state.vy += 240; state.vx *= 0.86; spawnParticles(obj.x, obj.y, '#94a3b8', 10); }
+              }
+            }
+          }
+
+          if (state.y >= groundY - 14) {
+            state.y = groundY - 14;
+            if (Math.abs(state.vy) > 95) { state.vy = -state.vy * 0.42; state.vx *= 0.78; state.vRot = state.vx * 0.03; spawnParticles(state.x, groundY, '#65a30d', 6); }
+            else { state.vy = 0; state.vx *= Math.pow(0.22, dt); state.vRot = state.vx * 0.025; if (Math.abs(state.vx) < 12) { state.stopTimer += dt; if (state.stopTimer >= 0.55) endRun(); } }
+          }
+          const targetCam = Math.max(0, state.x - canvas.getBoundingClientRect().width * 0.3);
+          state.camX += (targetCam - state.camX) * Math.min(1, dt * 8);
+          updateHud();
+        }
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i]; p.life -= dt; p.vy += 260 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.life <= 0) state.particles.splice(i, 1);
+        }
+      }
+
+      function drawGame() {
+        const rect = canvas.getBoundingClientRect(), w = rect.width, h = rect.height, groundY = getGroundY();
+        ctx.clearRect(0, 0, w, h);
+        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+        sky.addColorStop(0, '#0f202e'); sky.addColorStop(1, '#1e3c4d');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, w, groundY);
+        ctx.fillStyle = '#234224'; ctx.fillRect(0, groundY, w, h - groundY);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '11px "IBM Plex Mono", monospace';
+        const firstMeter = Math.floor(state.camX / PX_PER_METER / 50) * 50;
+        for (let m = Math.max(0, firstMeter); m < firstMeter + 120; m += 50) {
+          const sx = 90 + m * PX_PER_METER - state.camX;
+          if (sx < -20 || sx > w + 20) continue;
+          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, groundY); ctx.stroke(); ctx.fillText(`${m}m`, sx + 4, groundY - 8);
+        }
+
+        for (const obj of state.objects) {
+          const sx = obj.x - state.camX;
+          if (sx < -120 || sx > w + 120) continue;
+          if (obj.type === 'tonnelle') {
+            const oy = obj.bounceAnim * 8;
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(sx, obj.y + oy, obj.w, obj.h);
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(sx + 8, obj.y + oy, 12, obj.h); ctx.fillRect(sx + 48, obj.y + oy, 12, obj.h);
+          } else if (!obj.taken && obj.type === 'pichet') {
+            ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(sx, obj.y, obj.r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fef9c3'; ctx.fillRect(sx - 9, obj.y - obj.r - 4, 18, 6);
+          } else if (!obj.taken && obj.type === 'vide') {
+            ctx.fillStyle = '#64748b'; ctx.beginPath(); ctx.arc(sx, obj.y, obj.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        if (state.phase === 'angle' || state.phase === 'power') {
+          const sx = state.x - state.camX, rad = (state.angleDeg * Math.PI) / 180, len = 45 + state.power * 55;
+          ctx.strokeStyle = '#f5b700'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(sx, state.y); ctx.lineTo(sx + Math.cos(rad) * len, state.y - Math.sin(rad) * len); ctx.stroke(); ctx.lineWidth = 1;
+        }
+
+        ctx.save(); ctx.translate(state.x - state.camX, state.y); ctx.rotate(state.rot);
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(-18, -12, 36, 24, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f5b700'; ctx.fillRect(-10, -11, 5, 22); ctx.fillRect(6, -11, 5, 22);
+        ctx.restore();
+
+        for (const p of state.particles) { ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life * 1.4); ctx.fillRect(p.x - state.camX - 3, p.y - 3, 6, 6); }
+        ctx.globalAlpha = 1;
+      }
+
+      function loop(ts) {
+        if (!lastTime) lastTime = ts;
+        const dt = Math.min(0.05, (ts - lastTime) / 1000);
+        lastTime = ts; updateGame(dt); drawGame();
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function renderLeaderboard(rows, highlightId = null) {
+        if (!Array.isArray(rows) || !rows.length) {
+          leaderboardBody.innerHTML = '<tr><td colspan="5" class="fut-empty">Aucun score pour le moment.</td></tr>';
+          return;
+        }
+        leaderboardBody.innerHTML = rows.map((row, idx) => `<tr class="${highlightId && row.id === highlightId ? 'is-player' : ''}"><td>${idx + 1}</td><td>${escapeHtml(row.pseudo || 'Anonyme')}</td><td>${Number(row.score) || 0}</td><td>${Number(row.distance_m) || 0} m</td><td>${escapeHtml(row.grade || '')}</td></tr>`).join('');
+      }
+
+      async function fetchLeaderboard() {
+        const cached = JSON.parse(localStorage.getItem(TOP_CACHE_KEY) || '[]');
+        renderLeaderboard(cached, highlightedId);
+        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) return;
+        try {
+          const res = await fetch(`${API_URL}?action=top_fut&limit=10`);
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.top)) {
+            localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top));
+            renderLeaderboard(data.top, highlightedId);
+          }
+        } catch (_) {}
+      }
+
+      function openFutModal() {
+        modal.classList.add('open');
+        try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
+        resetGame(); fetchLeaderboard();
+        lastTime = 0; rafId = requestAnimationFrame(loop);
+      }
+
+      window.closeFutModal = function() {
+        modal.classList.remove('open');
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = null;
+      };
+
+      scoreForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!lastRunStats || scoreSubmitted) return;
+        const pseudo = (pseudoInput.value || 'Anonyme').trim().slice(0, 18) || 'Anonyme';
+        try { localStorage.setItem(PSEUDO_KEY, pseudo); } catch (_) {}
+        if (!API_URL || API_URL.startsWith('COLLEZ_ICI')) { statusEl.textContent = 'API_URL non configurée : score non envoyé au Sheet.'; return; }
+        submitBtn.disabled = true; statusEl.textContent = 'Envoi du score dans scores_fut…';
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'submit_score_fut', pseudo, distance_m: lastRunStats.distanceM, pichets: lastRunStats.pichets, tonnelles: lastRunStats.tonnelles, grade: lastRunStats.grade })
+          });
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error('Réponse invalide');
+          scoreSubmitted = true; highlightedId = data.id || null;
+          localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top || []));
+          statusEl.textContent = data.rank ? `Enregistré ! Tu es #${data.rank} au classement.` : 'Score enregistré dans le Sheet.';
+          renderLeaderboard(data.top || [], highlightedId);
+        } catch (_) {
+          submitBtn.disabled = false; statusEl.textContent = 'Erreur réseau lors de l’envoi. Réessaie.';
+        }
+      });
+
+      triggerBtn?.addEventListener('click', openFutModal);
+      closeBtn?.addEventListener('click', window.closeFutModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) window.closeFutModal(); });
+      resetBtn?.addEventListener('click', resetGame);
+      refreshTopBtn?.addEventListener('click', fetchLeaderboard);
+      primaryBtn?.addEventListener('click', handlePrimaryAction);
+      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
+      window.addEventListener('resize', () => { if (modal.classList.contains('open')) resizeCanvas(); });
     })();
 
     document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
