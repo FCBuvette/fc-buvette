@@ -1173,7 +1173,7 @@
       </div>
     </div>
     <div class="footer-fut-wrap">
-      <button type="button" class="btn btn-sm" id="lancerDeFutBtn">🛢️ Lancer de fut</button>
+      <button type="button" class="btn btn-sm" id="DeFutBtn">🛢️  de fut</button>
     </div>
   </footer>
 
@@ -2748,8 +2748,20 @@
       }
     })();
 
-    document.getElementById('lancerDeFutBtn').addEventListener('click', () => {
-      window.location.href = 'lancer-de-fut.html';
+    let futModulePromise = null;
+
+    document.getElementById('lancerDeFutBtn').addEventListener('click', async () => {
+      try {
+        if (!futModulePromise) {
+          futModulePromise = import('./lancer-de-fut.js?v=1');
+        }
+        const mod = await futModulePromise;
+        if (typeof mod.openFutModal === 'function') {
+          mod.openFutModal({ apiUrl: API_URL, escapeHtml });
+        }
+      } catch (err) {
+        openInfoModal('Jeu indisponible', `Impossible de charger lancer-de-fut.js (${err.message}).`, false);
+      }
     });
 
     document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
