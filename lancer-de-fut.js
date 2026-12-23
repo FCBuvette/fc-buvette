@@ -190,7 +190,7 @@ function ensureModalDom() {
     <div class="fut-modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût 3D</h3>
+          <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût</h3>
           <div class="modal-sub">Marcel &amp; barbe · Pichets &amp; courants · Cadrage suivi · scores_fut</div>
         </div>
         <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
