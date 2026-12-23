@@ -37,38 +37,44 @@ function ensureModalStyles() {
       position: fixed;
       inset: 0;
       z-index: 3200;
-      background: rgba(20, 23, 21, 0.78);
+      background: rgba(20, 23, 21, 0.8);
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     #secretGameModal .fut-modal-card {
-      width: min(940px, 96vw);
-      max-height: 92vh;
+      width: min(940px, 100%);
+      max-height: min(94dvh, 920px);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       background: var(--card, #faf8f3);
       color: var(--ink, #141715);
       border: 2px solid var(--rule, #141715);
       box-shadow: 6px 6px 0 var(--rule, #141715);
-      padding: 16px;
+      padding: 12px;
       opacity: 1;
+      margin: auto;
     }
     #secretGameModal .fut-hud-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
     }
     #secretGameModal #futStage {
       position: relative;
       width: 100%;
-      height: clamp(320px, 52vh, 460px);
+      height: clamp(230px, 42dvh, 460px);
       border: 1.5px solid var(--rule, #141715);
       background: #16384d;
       overflow: hidden;
-      touch-action: none;
+      touch-action: manipulation;
     }
     #secretGameModal #futStage canvas {
       display: block;
@@ -78,28 +84,28 @@ function ensureModalStyles() {
     #secretGameModal #futAltBadge {
       display: none;
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 8px;
+      right: 8px;
       z-index: 2;
-      padding: 4px 8px;
+      padding: 3px 7px;
       background: rgba(20, 23, 21, 0.88);
       color: #fde047;
       border: 1px solid #fde047;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
     }
     #secretGameModal #futToast {
       position: absolute;
-      left: 12px;
-      top: 10px;
+      left: 8px;
+      top: 8px;
       z-index: 2;
-      padding: 4px 9px;
+      padding: 3px 8px;
       background: rgba(21, 71, 52, 0.94);
       color: #f4f1ea;
       border: 1px solid #141715;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       opacity: 0;
       transform: translateY(-4px);
@@ -116,7 +122,7 @@ function ensureModalStyles() {
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     #secretGameModal .fut-actions {
       display: flex;
@@ -125,7 +131,7 @@ function ensureModalStyles() {
     }
     #secretGameModal .fut-finish-panel {
       display: none;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 10px;
       background: var(--amber-soft, #f6e7cb);
       border: 1.5px solid var(--rule, #141715);
@@ -136,7 +142,7 @@ function ensureModalStyles() {
       gap: 8px;
       flex-wrap: wrap;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
     #secretGameModal .fut-score-form {
@@ -146,7 +152,7 @@ function ensureModalStyles() {
       margin-top: 8px;
     }
     #secretGameModal .fut-board-wrap {
-      margin-top: 14px;
+      margin-top: 12px;
     }
     #secretGameModal .fut-board-head {
       display: flex;
@@ -157,18 +163,27 @@ function ensureModalStyles() {
     #secretGameModal .fut-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
     #secretGameModal .fut-table th {
       border-bottom: 1.5px solid var(--rule, #141715);
       text-align: left;
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       padding: 4px;
     }
     #secretGameModal .fut-table td {
       border-bottom: 1px solid var(--rule-light, #c9c4b8);
       padding: 5px 4px;
+    }
+    @media (max-width: 640px) {
+      #secretGameModal .fut-modal-card {
+        padding: 10px;
+        box-shadow: 3px 3px 0 var(--rule, #141715);
+      }
+      #secretGameModal #futStage {
+        height: clamp(210px, 36dvh, 300px);
+      }
     }
   `;
   document.head.appendChild(style);
@@ -190,8 +205,8 @@ function ensureModalDom() {
     <div class="fut-modal-card">
       <div class="modal-head">
         <div>
-          <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût</h3>
-          <div class="modal-sub">Marcel &amp; barbe · Pichets &amp; courants · Cadrage suivi · scores_fut</div>
+          <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût 3D</h3>
+          <div class="modal-sub">Marcel &amp; barbe · Demis, pichets &amp; vents · Cadrage suivi · scores_fut</div>
         </div>
         <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
       </div>
@@ -381,11 +396,16 @@ function createSharedAssets() {
     canopyRoof: new THREE.BoxGeometry(4.2, 0.45, 2.6),
     canopyStripe: new THREE.BoxGeometry(0.55, 0.47, 2.64),
     canopyPole: new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6),
+    glassDemi: new THREE.CylinderGeometry(0.38, 0.31, 0.95, 12, 1, true),
+    beerDemi: new THREE.CylinderGeometry(0.34, 0.28, 0.72, 12),
+    foamDemi: new THREE.CylinderGeometry(0.37, 0.35, 0.2, 12),
     pitcherGlass: new THREE.CylinderGeometry(0.55, 0.46, 1.35, 12, 1, true),
     pitcherBeer: new THREE.CylinderGeometry(0.49, 0.42, 1.05, 12),
     pitcherFoam: new THREE.CylinderGeometry(0.54, 0.51, 0.32, 12),
     pitcherHandle: new THREE.TorusGeometry(0.32, 0.08, 8, 14, Math.PI),
     emptyRim: new THREE.TorusGeometry(0.52, 0.05, 6, 16),
+    windStreak: new THREE.BoxGeometry(0.055, 1.35, 0.055),
+    windMote: new THREE.SphereGeometry(0.09, 6, 6),
     wave: new THREE.RingGeometry(0.5, 0.9, 20),
     recordPole: new THREE.CylinderGeometry(0.08, 0.08, 4.2, 8),
     recordPennant: new THREE.BoxGeometry(1.7, 0.72, 0.08),
@@ -403,11 +423,16 @@ function createSharedAssets() {
     pitcherBeer: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 }),
     pitcherFoam: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 }),
     emptyRim: new THREE.MeshBasicMaterial({ color: 0xb91c1c }),
-    windRibbon: new THREE.MeshBasicMaterial({
-      color: 0xdbeafe,
+    windStreak: new THREE.MeshBasicMaterial({
+      color: 0xe0f2fe,
       transparent: true,
-      opacity: 0.32,
-      side: THREE.DoubleSide,
+      opacity: 0.42,
+      depthWrite: false
+    }),
+    windMote: new THREE.MeshBasicMaterial({
+      color: 0xf8fafc,
+      transparent: true,
+      opacity: 0.55,
       depthWrite: false
     }),
     foamPool: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.9 }),
@@ -531,6 +556,18 @@ function buildCanopyMesh(assets) {
   return group;
 }
 
+function buildDemiMesh(assets) {
+  const { geos, mats } = assets;
+  const group = new THREE.Group();
+  const glass = new THREE.Mesh(geos.glassDemi, mats.pitcherGlass);
+  const beer = new THREE.Mesh(geos.beerDemi, mats.pitcherBeer);
+  beer.position.y = -0.08;
+  const foam = new THREE.Mesh(geos.foamDemi, mats.pitcherFoam);
+  foam.position.y = 0.36;
+  group.add(beer, foam, glass);
+  return group;
+}
+
 function buildPitcherMesh(assets, { empty = false } = {}) {
   const { geos, mats } = assets;
   const group = new THREE.Group();
@@ -538,46 +575,54 @@ function buildPitcherMesh(assets, { empty = false } = {}) {
   const glass = new THREE.Mesh(geos.pitcherGlass, mats.pitcherGlass);
   const handle = new THREE.Mesh(geos.pitcherHandle, mats.pitcherGlass);
   handle.rotation.z = -Math.PI / 2;
-  handle.position.set(0.58, 0.05, 0);
+  handle.position.set(0.62, 0.05, 0);
   group.add(glass, handle);
 
   if (!empty) {
     const beer = new THREE.Mesh(geos.pitcherBeer, mats.pitcherBeer);
     beer.position.y = -0.1;
     const foam = new THREE.Mesh(geos.pitcherFoam, mats.pitcherFoam);
-    foam.position.y = 0.52;
+    foam.position.y = 0.54;
     group.add(beer, foam);
   } else {
     const rim = new THREE.Mesh(geos.emptyRim, mats.emptyRim);
     rim.rotation.x = Math.PI / 2;
-    rim.position.y = 0.62;
+    rim.position.y = 0.64;
     group.add(rim);
   }
 
+  group.scale.setScalar(empty ? 1.12 : 1.24);
   return group;
 }
 
 function buildWindColumnMesh(assets) {
+  const { geos, mats } = assets;
   const group = new THREE.Group();
-  const disposables = [];
+  const streaks = [];
+  const motes = [];
 
-  for (let i = 0; i < 3; i++) {
-    const pts = [];
-    const angleOffset = (i * Math.PI * 2) / 3;
-    for (let s = 0; s <= 12; s++) {
-      const t = s / 12;
-      const a = angleOffset + t * Math.PI * 2.2;
-      const r = 0.85 + Math.sin(t * Math.PI) * 0.55;
-      pts.push(new THREE.Vector3(Math.cos(a) * r, (t - 0.5) * 6.5, Math.sin(a) * r));
-    }
-    const curve = new THREE.CatmullRomCurve3(pts);
-    const tubeGeo = new THREE.TubeGeometry(curve, 16, 0.09, 6, false);
-    disposables.push(tubeGeo);
-    const tube = new THREE.Mesh(tubeGeo, assets.mats.windRibbon);
-    group.add(tube);
+  for (let i = 0; i < 14; i++) {
+    const angle = (i / 14) * Math.PI * 2 + (i % 3) * 0.35;
+    const radius = 0.55 + ((i * 7) % 10) * 0.14;
+    const baseY = -3.2 + (i / 13) * 6.4;
+    const mesh = new THREE.Mesh(geos.windStreak, mats.windStreak);
+    mesh.position.set(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
+    mesh.scale.y = 0.65 + (i % 4) * 0.22;
+    group.add(mesh);
+    streaks.push({ mesh, angle, radius, baseY, speed: 3.4 + (i % 5) * 0.65, phase: i * 0.7 });
   }
 
-  group.userData.disposables = disposables;
+  for (let i = 0; i < 10; i++) {
+    const angle = (i / 10) * Math.PI * 2;
+    const radius = 0.45 + (i % 4) * 0.32;
+    const baseY = -2.8 + (i / 9) * 5.6;
+    const mesh = new THREE.Mesh(geos.windMote, mats.windMote);
+    mesh.position.set(Math.cos(angle) * radius, baseY, Math.sin(angle) * radius);
+    group.add(mesh);
+    motes.push({ mesh, angle, radius, baseY, speed: 2.6 + (i % 3) * 0.5, phase: i * 1.1 });
+  }
+
+  group.userData.windAnim = { streaks, motes };
   return group;
 }
 
@@ -612,20 +657,29 @@ function buildPersonMesh(assets, shirtMat, signMode = 'none') {
 
 function computeTargetCamera(state, camera) {
   const isPreLaunch = state.phase === 'angle' || state.phase === 'power';
+  const aspect = Math.max(0.55, camera.aspect || 1.5);
+  const isNarrow = aspect < 1.15 || window.innerWidth < 640;
+
   const vFov = (camera.fov * Math.PI) / 180;
   const tanHalfV = Math.tan(vFov / 2);
-  const tanHalfH = tanHalfV * Math.max(0.65, camera.aspect || 1.5);
+  const tanHalfH = tanHalfV * aspect;
 
-  const spanY = isPreLaunch ? 13.5 : Math.max(15, state.y * 1.55 + 10);
-  const spanX = isPreLaunch ? 24 : Math.max(26, Math.min(54, Math.hypot(state.vx, state.vy) * 1.15 + 20));
+  const baseSpanY = isPreLaunch
+    ? (isNarrow ? 19 : 14.5)
+    : Math.max(isNarrow ? 20 : 15.5, state.y * 1.65 + 11);
+  const baseSpanX = isPreLaunch
+    ? (isNarrow ? 36 : 26)
+    : Math.max(isNarrow ? 38 : 27, Math.hypot(state.vx, state.vy) * 1.25 + 22);
 
-  const rawZ = Math.max(spanY / (2 * tanHalfV), spanX / (2 * tanHalfH)) - state.impactKick * 2.2;
-  const targetZ = Math.min(118, Math.max(23, rawZ));
+  const rawZ = Math.max(baseSpanY / (2 * tanHalfV), baseSpanX / (2 * tanHalfH)) - state.impactKick * 2.0;
+  const minZ = isNarrow ? 34 : 23;
+  const maxZ = isNarrow ? 148 : 118;
+  const targetZ = Math.min(maxZ, Math.max(minZ, rawZ));
 
-  const camX = isPreLaunch ? 2.5 : state.x - 1.5;
-  const camY = isPreLaunch ? 6.8 : Math.max(5.5, state.y * 0.56 + 4.6);
-  const lookX = isPreLaunch ? 4.8 : state.x + Math.min(12, Math.max(4, state.vx * 0.24));
-  const lookY = isPreLaunch ? 3.4 : Math.max(2.4, Math.min(28, state.y * 0.6 + 1.2));
+  const camX = isPreLaunch ? (isNarrow ? 4.5 : 2.5) : state.x - (isNarrow ? 2.5 : 1.5);
+  const camY = isPreLaunch ? (isNarrow ? 8.2 : 6.8) : Math.max(6.2, state.y * 0.58 + 5.0);
+  const lookX = isPreLaunch ? (isNarrow ? 7.2 : 4.8) : state.x + Math.min(13, Math.max(5, state.vx * 0.25));
+  const lookY = isPreLaunch ? (isNarrow ? 4.4 : 3.4) : Math.max(2.6, Math.min(28, state.y * 0.6 + 1.4));
 
   return {
     pos: new THREE.Vector3(camX, camY, targetZ),
@@ -766,7 +820,9 @@ function createRuntime(apiUrl, escapeHtml) {
   let scoreSubmitted = false;
   let lastRunStats = null;
   let highlightedId = null;
-  let lastPointerTs = 0;
+  let pointerStartY = 0;
+  let pointerMoved = false;
+  const prevBodyOverflow = document.body.style.overflow;
 
   function showToast(text) {
     toastEl.textContent = text;
@@ -955,17 +1011,22 @@ function createRuntime(apiUrl, escapeHtml) {
       const y = layer.minY + Math.random() * (layer.maxY - layer.minY);
 
       const r = Math.random();
-      if (layerIdx === 0 && r < 0.22) {
+      if (layerIdx === 0 && r < 0.20) {
         const mesh = buildCanopyMesh(assets);
         mesh.position.set(x, 0, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'tonnelle', x, y: 2.4, mesh, cooldown: 0, bounce: 0 });
-      } else if (r < 0.52) {
+      } else if (r < 0.42) {
+        const mesh = buildDemiMesh(assets);
+        mesh.position.set(x, y, 0);
+        worldGroup.add(mesh);
+        state.objects.push({ type: 'demi', x, y, mesh, taken: false });
+      } else if (r < 0.58) {
         const mesh = buildPitcherMesh(assets, { empty: false });
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'pichet_plein', x, y, mesh, taken: false });
-      } else if (r < 0.70) {
+      } else if (r < 0.74) {
         const mesh = buildPitcherMesh(assets, { empty: true });
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
@@ -1180,6 +1241,21 @@ function createRuntime(apiUrl, escapeHtml) {
             spawnWave(state.x, obj.y, 0xf5b700);
             showToast(`🎪 Tonnelle x${state.combo}`);
           }
+        } else if (obj.type === 'demi' && !obj.taken) {
+          obj.mesh.rotation.y += dt * 2.4;
+          const dx = state.x - obj.x;
+          const dy = state.y - obj.y;
+          if (dx * dx + dy * dy < 2.6) {
+            obj.taken = true;
+            obj.mesh.visible = false;
+            state.vy = Math.max(state.vy, 2.5) + 5.2;
+            state.vx *= 1.05;
+            state.pichets += 1;
+            state.combo = Math.min(5, state.combo + 1);
+            state.maxDistM += 12;
+            spawnBurst(obj.x, obj.y, 0xfde047, 9);
+            showToast(`🍻 Demi x${state.combo}`);
+          }
         } else if (obj.type === 'pichet_plein' && !obj.taken) {
           obj.mesh.rotation.y += dt * 2.0;
           const dx = state.x - obj.x;
@@ -1211,7 +1287,22 @@ function createRuntime(apiUrl, escapeHtml) {
             showToast('🫗 Pichet vide ! Combo cassé');
           }
         } else if (obj.type === 'courant') {
-          obj.mesh.rotation.y += dt * 2.8;
+          const wind = obj.mesh.userData && obj.mesh.userData.windAnim;
+          if (wind) {
+            for (const s of wind.streaks) {
+              s.mesh.position.y += s.speed * dt;
+              if (s.mesh.position.y > 3.6) s.mesh.position.y = -3.6;
+              const sway = Math.sin(state.animClock * 4.5 + s.phase) * 0.14;
+              s.mesh.position.x = Math.cos(s.angle) * s.radius + sway;
+              s.mesh.position.z = Math.sin(s.angle) * s.radius - sway;
+            }
+            for (const m of wind.motes) {
+              m.mesh.position.y += m.speed * dt;
+              if (m.mesh.position.y > 3.4) m.mesh.position.y = -3.4;
+              const drift = Math.cos(state.animClock * 3.2 + m.phase) * 0.25;
+              m.mesh.position.x = Math.cos(m.angle) * m.radius + drift;
+            }
+          }
           const dx = state.x - obj.x;
           const dy = state.y - obj.y;
           if (obj.cooldown <= 0 && Math.abs(dx) < 2.4 && Math.abs(dy) < 4.2) {
@@ -1220,7 +1311,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.vx *= 1.13;
             state.currentsHit += 1;
             state.combo = Math.min(5, state.combo + 1);
-            spawnBurst(obj.x, obj.y, 0xdbeafe, 14);
+            spawnBurst(obj.x, obj.y, 0xe0f2fe, 12);
             showToast(`🌬️ Courant ascendant x${state.combo}`);
           }
         }
@@ -1426,12 +1517,15 @@ function createRuntime(apiUrl, escapeHtml) {
   });
   stage.addEventListener('pointerdown', (e) => {
     if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-    lastPointerTs = performance.now();
-    handlePrimaryAction();
+    pointerStartY = e.clientY;
+    pointerMoved = false;
   });
-  stage.addEventListener('click', (e) => {
-    if (performance.now() - lastPointerTs < 300) return;
-    e.preventDefault();
+  stage.addEventListener('pointermove', (e) => {
+    if (Math.abs(e.clientY - pointerStartY) > 10) pointerMoved = true;
+  });
+  stage.addEventListener('pointerup', (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    if (pointerMoved || state.phase === 'ended') return;
     handlePrimaryAction();
   });
 
@@ -1474,6 +1568,7 @@ function createRuntime(apiUrl, escapeHtml) {
 
   function open() {
     modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
     try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
     window.removeEventListener('keydown', onKeyDown);
     window.addEventListener('keydown', onKeyDown);
@@ -1489,6 +1584,7 @@ function createRuntime(apiUrl, escapeHtml) {
 
   function close() {
     modal.classList.remove('open');
+    document.body.style.overflow = prevBodyOverflow || '';
     window.removeEventListener('keydown', onKeyDown);
     clearTimeout(toastTimer);
     if (rafId) cancelAnimationFrame(rafId);
