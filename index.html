@@ -722,6 +722,15 @@
       flex-wrap: wrap;
     }
 
+    .footer-fut-wrap {
+      max-width: 1040px;
+      margin: 10px auto 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule-light);
+      display: flex;
+      justify-content: center;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1162,6 +1171,9 @@
           📸 Suivre FC Buvette sur Instagram
         </a>
       </div>
+    </div>
+    <div class="footer-fut-wrap">
+      <button type="button" class="btn btn-sm" id="lancerDeFutBtn">🛢️ Lancer de fut</button>
     </div>
   </footer>
 
@@ -2735,6 +2747,10 @@
         el.textContent = `© ${label} FC Buvette · Tous droits réservés`;
       }
     })();
+
+    document.getElementById('lancerDeFutBtn').addEventListener('click', () => {
+      window.location.href = 'lancer-de-fut.html';
+    });
 
     document.getElementById('refreshBtn').addEventListener('click', loadBuvettes);
     loadBuvettes();
