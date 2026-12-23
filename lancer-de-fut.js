@@ -5,6 +5,7 @@ const TOP_CACHE_KEY = 'fcb_fut_top_cache';
 const BEST_DIST_KEY = 'fcb_fut_best_dist';
 const PX_PER_METER = 14;
 const GRAVITY = 15.5;
+const REQUEST_TIMEOUT_MS = 8000;
 
 let runtime = null;
 
@@ -31,11 +32,17 @@ function ensureModalStyles() {
   const style = document.createElement('style');
   style.id = 'futModalStyle';
   style.textContent = `
-    #secretGameModal.open {
+    #secretGameModal.modal-backdrop.open {
       display: flex;
-      z-index: 3000;
+      position: fixed;
+      inset: 0;
+      z-index: 3200;
+      background: rgba(20, 23, 21, 0.78);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
-    .fut-modal-card {
+    #secretGameModal .fut-modal-card {
       width: min(940px, 96vw);
       max-height: 92vh;
       overflow-y: auto;
@@ -44,8 +51,17 @@ function ensureModalStyles() {
       border: 2px solid var(--rule, #141715);
       box-shadow: 6px 6px 0 var(--rule, #141715);
       padding: 16px;
+      opacity: 1;
     }
-    #futStage {
+    #secretGameModal .fut-hud-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+    }
+    #secretGameModal #futStage {
       position: relative;
       width: 100%;
       height: clamp(320px, 52vh, 460px);
@@ -54,32 +70,32 @@ function ensureModalStyles() {
       overflow: hidden;
       touch-action: none;
     }
-    #futStage canvas {
+    #secretGameModal #futStage canvas {
       display: block;
       width: 100% !important;
       height: 100% !important;
     }
-    #futAltBadge {
+    #secretGameModal #futAltBadge {
       display: none;
       position: absolute;
       top: 10px;
       right: 10px;
       z-index: 2;
       padding: 4px 8px;
-      background: rgba(20, 23, 21, 0.86);
+      background: rgba(20, 23, 21, 0.88);
       color: #fde047;
       border: 1px solid #fde047;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.74rem;
       font-weight: 700;
     }
-    #futToast {
+    #secretGameModal #futToast {
       position: absolute;
       left: 12px;
       top: 10px;
       z-index: 2;
       padding: 4px 9px;
-      background: rgba(21, 71, 52, 0.92);
+      background: rgba(21, 71, 52, 0.94);
       color: #f4f1ea;
       border: 1px solid #141715;
       font-family: 'IBM Plex Mono', monospace;
@@ -90,9 +106,69 @@ function ensureModalStyles() {
       transition: opacity 0.16s ease, transform 0.16s ease;
       pointer-events: none;
     }
-    #futToast.show {
+    #secretGameModal #futToast.show {
       opacity: 1;
       transform: translateY(0);
+    }
+    #secretGameModal .fut-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    #secretGameModal .fut-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #secretGameModal .fut-finish-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 10px;
+      background: var(--amber-soft, #f6e7cb);
+      border: 1.5px solid var(--rule, #141715);
+    }
+    #secretGameModal .fut-finish-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    #secretGameModal .fut-score-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    #secretGameModal .fut-board-wrap {
+      margin-top: 14px;
+    }
+    #secretGameModal .fut-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    #secretGameModal .fut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    #secretGameModal .fut-table th {
+      border-bottom: 1.5px solid var(--rule, #141715);
+      text-align: left;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      padding: 4px;
+    }
+    #secretGameModal .fut-table td {
+      border-bottom: 1px solid var(--rule-light, #c9c4b8);
+      padding: 5px 4px;
     }
   `;
   document.head.appendChild(style);
@@ -120,7 +196,7 @@ function ensureModalDom() {
         <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
       </div>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;">
+      <div class="fut-hud-row">
         <div class="counter-pill">Dist : <span id="futHudDist">0 m</span></div>
         <div class="counter-pill">Record : <span id="futHudBest">0 m</span></div>
         <div class="counter-pill">Score : <span id="futHudScore">0</span></div>
@@ -133,36 +209,36 @@ function ensureModalDom() {
         <div id="futAltBadge"></div>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <div class="fut-controls-row">
         <span id="futActionHint" style="font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--ink-soft);">Clic / Tap / Espace pour fixer l’angle</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="fut-actions">
           <button type="button" class="btn btn-pitch" id="futPrimaryBtn">Fixer l’angle</button>
           <button type="button" class="btn" id="futResetBtn">Rejouer</button>
         </div>
       </div>
 
-      <div id="futFinishPanel" style="display:none;margin-top:12px;padding:10px;background:var(--amber-soft);border:1.5px solid var(--rule);">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;font-weight:700;">
+      <div id="futFinishPanel" class="fut-finish-panel">
+        <div class="fut-finish-summary">
           <span id="futGradeLabel"></span>
           <span id="futBreakdownLabel"></span>
           <span id="futFinalScore"></span>
         </div>
-        <form id="futScoreForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <form id="futScoreForm" class="fut-score-form">
           <input id="futPseudoInput" class="field-input" style="flex:1 1 180px;" maxlength="18" placeholder="Ton pseudo" required />
           <button type="submit" id="futSubmitBtn" class="btn btn-pitch">Envoyer le score</button>
         </form>
         <div id="futScoreStatus" class="modal-feedback"></div>
       </div>
 
-      <div style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <div class="fut-board-wrap">
+        <div class="fut-board-head">
           <strong style="font-family:'IBM Plex Mono',monospace;font-size:0.76rem;text-transform:uppercase;">Classement (scores_fut)</strong>
           <button type="button" class="btn btn-sm" id="futRefreshTopBtn">Actualiser</button>
         </div>
         <div style="overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+          <table class="fut-table">
             <thead>
-              <tr style="border-bottom:1.5px solid var(--rule);text-align:left;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;">
+              <tr>
                 <th>#</th><th>Pseudo</th><th>Score</th><th>Dist</th><th>Grade</th>
               </tr>
             </thead>
@@ -177,111 +253,167 @@ function ensureModalDom() {
   return modal;
 }
 
-function buildThrowerMesh() {
-  const group = new THREE.Group();
+function createSharedAssets() {
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.72 });
   const marcelMat = new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.85 });
   const beardMat = new THREE.MeshStandardMaterial({ color: 0x3f2a1d, roughness: 0.92 });
   const shortsMat = new THREE.MeshStandardMaterial({ color: 0x154734, roughness: 0.8 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x854d27, roughness: 0.8 });
+  const signMat = new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.45 });
+  const roofGreenMat = new THREE.MeshStandardMaterial({ color: 0x154734, roughness: 0.65 });
+  const roofWineMat = new THREE.MeshStandardMaterial({ color: 0x6b1d2f, roughness: 0.65 });
+  const canopyRedMat = new THREE.MeshStandardMaterial({ color: 0x9e2a2b, roughness: 0.65 });
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.5, roughness: 0.45 });
+  const flagPoleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 });
 
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.05, 0.44), marcelMat);
+  const shirtPalette = [
+    new THREE.MeshStandardMaterial({ color: 0x154734, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0x9e2a2b, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: 0x6b1d2f, roughness: 0.7 })
+  ];
+
+  const geos = {
+    torso: new THREE.BoxGeometry(0.72, 1.05, 0.44),
+    strap: new THREE.BoxGeometry(0.18, 0.25, 0.46),
+    head: new THREE.SphereGeometry(0.31, 12, 12),
+    beard: new THREE.ConeGeometry(0.31, 0.42, 10),
+    leg: new THREE.BoxGeometry(0.25, 0.78, 0.28),
+    shorts: new THREE.BoxGeometry(0.76, 0.42, 0.46),
+    arm: new THREE.BoxGeometry(0.95, 0.24, 0.24),
+    personTorso: new THREE.BoxGeometry(0.55, 0.85, 0.34),
+    personHead: new THREE.SphereGeometry(0.24, 8, 8),
+    personLeg: new THREE.BoxGeometry(0.2, 0.65, 0.22),
+    flagPole: new THREE.CylinderGeometry(0.04, 0.04, 1.7, 6),
+    flagCloth: new THREE.BoxGeometry(0.75, 0.45, 0.04),
+    buvetteBase: new THREE.BoxGeometry(7.2, 2.6, 3.6),
+    buvetteCounter: new THREE.BoxGeometry(7.5, 0.3, 4.1),
+    buvetteRoof: new THREE.BoxGeometry(8.0, 0.55, 4.4),
+    buvetteSign: new THREE.BoxGeometry(4.2, 0.65, 0.25),
+    canopyRoof: new THREE.BoxGeometry(4.2, 0.45, 2.6),
+    canopyStripe: new THREE.BoxGeometry(0.55, 0.47, 2.64),
+    canopyPole: new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6),
+    pitcherGlass: new THREE.CylinderGeometry(0.55, 0.46, 1.35, 12, 1, true),
+    pitcherBeer: new THREE.CylinderGeometry(0.49, 0.42, 1.05, 12),
+    pitcherFoam: new THREE.CylinderGeometry(0.54, 0.51, 0.32, 12),
+    currentRing: new THREE.TorusGeometry(1.45, 0.14, 8, 20),
+    particle: new THREE.SphereGeometry(0.18, 6, 6),
+    wave: new THREE.RingGeometry(0.5, 0.9, 20),
+    recordPole: new THREE.CylinderGeometry(0.08, 0.08, 4.2, 8),
+    recordPennant: new THREE.BoxGeometry(1.7, 0.72, 0.08),
+    markerPost: new THREE.BoxGeometry(0.18, 2.2, 0.18)
+  };
+
+  const mats = {
+    skinMat, marcelMat, beardMat, shortsMat, pantsMat, woodMat, signMat,
+    roofGreenMat, roofWineMat, canopyRedMat, poleMat, flagPoleMat, shirtPalette,
+    pitcherGlass: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }),
+    pitcherBeer: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 }),
+    pitcherFoam: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 }),
+    currentRing: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 }),
+    particleGold: new THREE.MeshBasicMaterial({ color: 0xfde047 }),
+    particleFoam: new THREE.MeshBasicMaterial({ color: 0xf8fafc }),
+    particleBlue: new THREE.MeshBasicMaterial({ color: 0x38bdf8 }),
+    particleGrass: new THREE.MeshBasicMaterial({ color: 0x65a30d }),
+    recordPole: new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.6 }),
+    recordPennant: new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.5 })
+  };
+
+  return { geos, mats };
+}
+
+function buildThrowerMesh(assets) {
+  const { geos, mats } = assets;
+  const group = new THREE.Group();
+
+  const torso = new THREE.Mesh(geos.torso, mats.marcelMat);
   torso.position.y = 1.25;
-  group.add(torso);
-
-  const strapL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.25, 0.46), marcelMat);
+  const strapL = new THREE.Mesh(geos.strap, mats.marcelMat);
   strapL.position.set(-0.22, 1.82, 0);
-  const strapR = strapL.clone();
-  strapR.position.x = 0.22;
-  group.add(strapL, strapR);
+  const strapR = new THREE.Mesh(geos.strap, mats.marcelMat);
+  strapR.position.set(0.22, 1.82, 0);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.31, 14, 14), skinMat);
+  const head = new THREE.Mesh(geos.head, mats.skinMat);
   head.position.y = 2.15;
-  group.add(head);
-
-  const beard = new THREE.Mesh(new THREE.ConeGeometry(0.31, 0.42, 12), beardMat);
+  const beard = new THREE.Mesh(geos.beard, mats.beardMat);
   beard.rotation.x = Math.PI;
   beard.position.set(0.11, 1.93, 0);
-  group.add(beard);
 
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.78, 0.28), skinMat);
+  const legL = new THREE.Mesh(geos.leg, mats.skinMat);
   legL.position.set(-0.18, 0.42, 0);
-  const legR = legL.clone();
-  legR.position.x = 0.18;
-  const shorts = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.42, 0.46), shortsMat);
+  const legR = new THREE.Mesh(geos.leg, mats.skinMat);
+  legR.position.set(0.18, 0.42, 0);
+  const shorts = new THREE.Mesh(geos.shorts, mats.shortsMat);
   shorts.position.y = 0.72;
-  group.add(legL, legR, shorts);
 
   const armPivot = new THREE.Group();
   armPivot.position.set(0.25, 1.62, 0.24);
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.24, 0.24), skinMat);
+  const arm = new THREE.Mesh(geos.arm, mats.skinMat);
   arm.position.set(0.45, 0, 0);
   armPivot.add(arm);
-  group.add(armPivot);
 
+  group.add(torso, strapL, strapR, head, beard, legL, legR, shorts, armPivot);
   return { group, armPivot };
 }
 
-function buildKegMesh() {
+function buildKegMesh(assets) {
+  const { mats } = assets;
   const group = new THREE.Group();
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.75, roughness: 0.28 });
   const bandMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.6 });
   const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9820b, metalness: 0.45, roughness: 0.35 });
 
-  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.8, 22), bodyMat);
+  const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.8, 20), bodyMat);
   cyl.rotation.z = Math.PI / 2;
   group.add(cyl);
 
   for (const offset of [-0.55, 0.55]) {
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.16, 22), bandMat);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.16, 20), bandMat);
     band.rotation.z = Math.PI / 2;
     band.position.x = offset;
     group.add(band);
   }
 
-  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 0.32, 22), goldMat);
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.67, 0.67, 0.32, 20), goldMat);
   stripe.rotation.z = Math.PI / 2;
   group.add(stripe);
 
+  return { group, disposables: [cyl.geometry, bodyMat, bandMat, goldMat] };
+}
+
+function buildSideBuvetteMesh(assets, variant = 0) {
+  const { geos, mats } = assets;
+  const group = new THREE.Group();
+  const base = new THREE.Mesh(geos.buvetteBase, mats.marcelMat);
+  base.position.y = 1.3;
+  const counter = new THREE.Mesh(geos.buvetteCounter, mats.woodMat);
+  counter.position.y = 1.25;
+  const roof = new THREE.Mesh(geos.buvetteRoof, variant % 2 === 0 ? mats.roofGreenMat : mats.roofWineMat);
+  roof.position.y = 2.95;
+  const sign = new THREE.Mesh(geos.buvetteSign, mats.signMat);
+  sign.position.set(0, 3.55, 1.9);
+  group.add(base, counter, roof, sign);
   return group;
 }
 
-function buildBeerPitcherMesh() {
+function buildCanopyMesh(assets) {
+  const { geos, mats } = assets;
   const group = new THREE.Group();
-  const glassMat = new THREE.MeshStandardMaterial({
-    color: 0xe2e8f0, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1
-  });
-  const beerMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 });
-  const foamMat = new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 });
-
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.46, 1.35, 14, 1, true), glassMat);
-  const beer = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.42, 1.05, 14), beerMat);
-  beer.position.y = -0.1;
-  const foam = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.51, 0.32, 14), foamMat);
-  foam.position.y = 0.52;
-
-  group.add(beer, foam, glass);
-  return group;
-}
-
-function buildCanopyMesh() {
-  const group = new THREE.Group();
-  const roofMat = new THREE.MeshStandardMaterial({ color: 0x9e2a2b, roughness: 0.65 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.7 });
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.6, roughness: 0.4 });
-
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.45, 2.6), roofMat);
+  const roof = new THREE.Mesh(geos.canopyRoof, mats.canopyRedMat);
   roof.position.y = 2.4;
   group.add(roof);
 
   for (const x of [-1.2, 0, 1.2]) {
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.47, 2.64), trimMat);
+    const stripe = new THREE.Mesh(geos.canopyStripe, mats.marcelMat);
     stripe.position.set(x, 2.4, 0);
     group.add(stripe);
   }
-
   for (const x of [-1.85, 1.85]) {
     for (const z of [-1.1, 1.1]) {
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.4, 6), poleMat);
+      const pole = new THREE.Mesh(geos.canopyPole, mats.poleMat);
       pole.position.set(x, 1.2, z);
       group.add(pole);
     }
@@ -289,46 +421,35 @@ function buildCanopyMesh() {
   return group;
 }
 
-function buildSideBuvetteMesh(variant = 0) {
+function buildBeerPitcherMesh(assets) {
+  const { geos, mats } = assets;
   const group = new THREE.Group();
-  const counterMat = new THREE.MeshStandardMaterial({ color: 0x854d27, roughness: 0.8 });
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.75 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: variant % 2 === 0 ? 0x154734 : 0x6b1d2f, roughness: 0.6 });
-  const signMat = new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.4 });
-
-  const base = new THREE.Mesh(new THREE.BoxGeometry(7.2, 2.6, 3.6), wallMat);
-  base.position.y = 1.3;
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.3, 4.1), counterMat);
-  counter.position.y = 1.25;
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.55, 4.4), roofMat);
-  roof.position.y = 2.95;
-  const sign = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.65, 0.25), signMat);
-  sign.position.set(0, 3.55, 1.9);
-
-  group.add(base, counter, roof, sign);
+  const glass = new THREE.Mesh(geos.pitcherGlass, mats.pitcherGlass);
+  const beer = new THREE.Mesh(geos.pitcherBeer, mats.pitcherBeer);
+  beer.position.y = -0.1;
+  const foam = new THREE.Mesh(geos.pitcherFoam, mats.pitcherFoam);
+  foam.position.y = 0.52;
+  group.add(beer, foam, glass);
   return group;
 }
 
-function buildPersonMesh(shirtColor, hasFlag = false) {
+function buildPersonMesh(assets, shirtMat, hasFlag = false) {
+  const { geos, mats } = assets;
   const group = new THREE.Group();
-  const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.75 });
-  const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.7 });
-  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
-
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.85, 0.34), shirtMat);
+  const torso = new THREE.Mesh(geos.personTorso, shirtMat);
   torso.position.y = 1.05;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), skinMat);
+  const head = new THREE.Mesh(geos.personHead, mats.skinMat);
   head.position.y = 1.72;
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.65, 0.22), pantsMat);
+  const legL = new THREE.Mesh(geos.personLeg, mats.pantsMat);
   legL.position.set(-0.14, 0.35, 0);
-  const legR = legL.clone();
-  legR.position.x = 0.14;
+  const legR = new THREE.Mesh(geos.personLeg, mats.pantsMat);
+  legR.position.set(0.14, 0.35, 0);
   group.add(torso, head, legL, legR);
 
   if (hasFlag) {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.7, 6), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+    const pole = new THREE.Mesh(geos.flagPole, mats.flagPoleMat);
     pole.position.set(0.38, 1.6, 0);
-    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.45, 0.04), new THREE.MeshStandardMaterial({ color: 0xd9820b }));
+    const flag = new THREE.Mesh(geos.flagCloth, mats.signMat);
     flag.position.set(0.76, 2.15, 0);
     group.add(pole, flag);
   }
@@ -341,22 +462,27 @@ function computeTargetCamera(state, camera) {
   const tanHalfV = Math.tan(vFov / 2);
   const tanHalfH = tanHalfV * Math.max(0.65, camera.aspect || 1.5);
 
-  const spanY = isPreLaunch ? 14 : Math.max(14, state.y * 1.4 + 8);
-  const spanX = isPreLaunch ? 26 : Math.max(26, Math.min(48, Math.hypot(state.vx, state.vy) * 1.15 + 20));
+  const spanY = isPreLaunch ? 13.5 : Math.max(14, state.y * 1.4 + 8);
+  const spanX = isPreLaunch ? 24 : Math.max(25, Math.min(48, Math.hypot(state.vx, state.vy) * 1.15 + 19));
 
-  const rawZ = Math.max(spanY / (2 * tanHalfV), spanX / (2 * tanHalfH)) - state.impactKick * 2.5;
-  const targetZ = Math.min(72, Math.max(24, rawZ));
+  const rawZ = Math.max(spanY / (2 * tanHalfV), spanX / (2 * tanHalfH)) - state.impactKick * 2.2;
+  const targetZ = Math.min(72, Math.max(23, rawZ));
 
-  const lookX = isPreLaunch ? 7.5 : state.x + Math.min(12, Math.max(4, state.vx * 0.25));
-  const lookY = isPreLaunch ? 3.8 : Math.max(2.4, Math.min(18, state.y * 0.55 + 1.2));
-
-  const camX = isPreLaunch ? 5.5 : state.x - 2.0;
-  const camY = isPreLaunch ? 7.8 : Math.max(5.5, state.y * 0.52 + 4.8);
+  const camX = isPreLaunch ? 2.5 : state.x - 1.5;
+  const camY = isPreLaunch ? 6.8 : Math.max(5.2, state.y * 0.52 + 4.4);
+  const lookX = isPreLaunch ? 4.8 : state.x + Math.min(11, Math.max(4, state.vx * 0.24));
+  const lookY = isPreLaunch ? 3.4 : Math.max(2.2, Math.min(18, state.y * 0.55 + 1.1));
 
   return {
     pos: new THREE.Vector3(camX, camY, targetZ),
     look: new THREE.Vector3(lookX, lookY, 0)
   };
+}
+
+function fetchWithTimeout(url, options = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
 }
 
 function createRuntime(apiUrl, escapeHtml) {
@@ -372,10 +498,16 @@ function createRuntime(apiUrl, escapeHtml) {
   const leaderboardBody = modal.querySelector('#futLeaderboardBody');
   const primaryBtn = modal.querySelector('#futPrimaryBtn');
   const hintEl = modal.querySelector('#futActionHint');
+  const hudDist = modal.querySelector('#futHudDist');
+  const hudBest = modal.querySelector('#futHudBest');
+  const hudScore = modal.querySelector('#futHudScore');
+  const hudBoost = modal.querySelector('#futHudBoost');
+  const hudGauge = modal.querySelector('#futHudGauge');
 
+  const assets = createSharedAssets();
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x28566b);
-  scene.fog = new THREE.Fog(0x28566b, 60, 230);
+  scene.fog = new THREE.Fog(0x28566b, 65, 235);
 
   const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 380);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -402,26 +534,36 @@ function createRuntime(apiUrl, escapeHtml) {
   trackFront.position.z = 9.5;
   scene.add(trackBack, trackFront);
 
-  const touchLine = new THREE.Mesh(new THREE.PlaneGeometry(1800, 0.35), new THREE.MeshBasicMaterial({ color: 0xf4f1ea }));
+  const touchLine = new THREE.Mesh(
+    new THREE.PlaneGeometry(1800, 0.35),
+    new THREE.MeshBasicMaterial({ color: 0xf4f1ea })
+  );
   touchLine.rotation.x = -Math.PI / 2;
   touchLine.position.set(0, 0.03, 0);
   scene.add(touchLine);
 
-  const thrower = buildThrowerMesh();
+  const thrower = buildThrowerMesh(assets);
   thrower.group.position.set(-2.2, 0, 0);
   scene.add(thrower.group);
 
-  const kegMesh = buildKegMesh();
+  const kegBuilt = buildKegMesh(assets);
+  const kegMesh = kegBuilt.group;
   scene.add(kegMesh);
+
+  const recordFlag = new THREE.Group();
+  const recordPole = new THREE.Mesh(assets.geos.recordPole, assets.mats.recordPole);
+  recordPole.position.y = 2.1;
+  const recordPennant = new THREE.Mesh(assets.geos.recordPennant, assets.mats.recordPennant);
+  recordPennant.position.set(0.9, 3.7, 0);
+  recordFlag.add(recordPole, recordPennant);
+  scene.add(recordFlag);
 
   const aimCount = 36;
   const aimPositions = new Float32Array(aimCount * 3);
   const aimGeo = new THREE.BufferGeometry();
   aimGeo.setAttribute('position', new THREE.BufferAttribute(aimPositions, 3));
-  const aimPoints = new THREE.Points(
-    aimGeo,
-    new THREE.PointsMaterial({ color: 0xfde047, size: 0.48, transparent: true, opacity: 0.95 })
-  );
+  const aimMat = new THREE.PointsMaterial({ color: 0xfde047, size: 0.48, transparent: true, opacity: 0.95 });
+  const aimPoints = new THREE.Points(aimGeo, aimMat);
   scene.add(aimPoints);
 
   const worldGroup = new THREE.Group();
@@ -432,9 +574,9 @@ function createRuntime(apiUrl, escapeHtml) {
     boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
     maxDistM: 0, bestDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
     stopTimer: 0, impactKick: 0, throwAnim: 0, animClock: 0,
-    camPos: new THREE.Vector3(6, 10, 36), camLook: new THREE.Vector3(12, 4, 0),
-    objects: [], crowd: [], runners: [], particles: [], waves: [],
-    nextSpawnX: 18, nextSceneryX: -35
+    camPos: new THREE.Vector3(2.5, 6.8, 34), camLook: new THREE.Vector3(4.8, 3.4, 0),
+    objects: [], sceneryChunks: [], crowd: [], runners: [], particles: [], waves: [],
+    nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
   };
 
   let rafId = null;
@@ -443,6 +585,7 @@ function createRuntime(apiUrl, escapeHtml) {
   let scoreSubmitted = false;
   let lastRunStats = null;
   let highlightedId = null;
+  let lastPointerTs = 0;
 
   function showToast(text) {
     toastEl.textContent = text;
@@ -452,11 +595,13 @@ function createRuntime(apiUrl, escapeHtml) {
   }
 
   function resizeRenderer() {
-    const w = Math.max(1, stage.clientWidth);
-    const h = Math.max(1, stage.clientHeight);
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    if (w <= 0 || h <= 0) return false;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
+    return true;
   }
 
   const resizeObserver = new ResizeObserver(() => {
@@ -467,69 +612,114 @@ function createRuntime(apiUrl, escapeHtml) {
   function clearWorldObjects() {
     while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
     state.objects = [];
+    state.sceneryChunks = [];
     state.crowd = [];
     state.runners = [];
     state.particles = [];
     state.waves = [];
   }
 
+  function pruneBehind(minX) {
+    while (state.sceneryChunks.length > 0 && state.sceneryChunks[0].x < minX) {
+      const chunk = state.sceneryChunks.shift();
+      worldGroup.remove(chunk.group);
+    }
+    state.crowd = state.crowd.filter((c) => c.mesh.position.x >= minX);
+    state.objects = state.objects.filter((obj) => {
+      if (obj.x < minX) {
+        worldGroup.remove(obj.mesh);
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function syncRecordFlag() {
+    const x = state.bestDistM * (PX_PER_METER * 0.28);
+    recordFlag.visible = state.bestDistM > 0;
+    recordFlag.position.set(x, 0, -3.5);
+  }
+
+  function pickParticleMat(color) {
+    if (color === 0xf8fafc) return assets.mats.particleFoam;
+    if (color === 0x38bdf8) return assets.mats.particleBlue;
+    if (color === 0x65a30d) return assets.mats.particleGrass;
+    return assets.mats.particleGold;
+  }
+
   function spawnBurst(x, y, color, count = 12) {
-    const geo = new THREE.SphereGeometry(0.18, 6, 6);
-    const mat = new THREE.MeshBasicMaterial({ color });
+    const mat = pickParticleMat(color);
     for (let i = 0; i < count; i++) {
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh = new THREE.Mesh(assets.geos.particle, mat);
       mesh.position.set(x, y, (Math.random() - 0.5) * 1.4);
       const a = Math.random() * Math.PI * 2;
       const spd = 2.5 + Math.random() * 7.5;
       worldGroup.add(mesh);
-      state.particles.push({ mesh, vx: Math.cos(a) * spd, vy: Math.abs(Math.sin(a)) * spd + 1.5, vz: (Math.random() - 0.5) * 3, life: 0.45 + Math.random() * 0.25 });
+      state.particles.push({
+        mesh,
+        vx: Math.cos(a) * spd,
+        vy: Math.abs(Math.sin(a)) * spd + 1.5,
+        vz: (Math.random() - 0.5) * 3,
+        life: 0.45 + Math.random() * 0.25
+      });
     }
   }
 
   function spawnWave(x, y, color) {
-    const mesh = new THREE.Mesh(
-      new THREE.RingGeometry(0.5, 0.9, 24),
-      new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-    );
+    const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
+    const mesh = new THREE.Mesh(assets.geos.wave, mat);
     mesh.position.set(x, y, 0);
     worldGroup.add(mesh);
     state.waves.push({ mesh, life: 0.35 });
-    state.impactKick = Math.min(1, state.impactKick + 0.45);
+    state.impactKick = Math.min(1, state.impactKick + 0.42);
   }
 
   function generateSceneryUpTo(targetX) {
-    const palette = [0x154734, 0x9e2a2b, 0xd9820b, 0x2563eb, 0xfaf8f3, 0x6b1d2f];
+    const palette = assets.mats.shirtPalette;
     while (state.nextSceneryX < targetX) {
       const x = state.nextSceneryX;
       const idx = Math.floor(Math.abs(x) / 22);
+      const chunk = new THREE.Group();
 
-      const backBuv = buildSideBuvetteMesh(idx);
+      const backBuv = buildSideBuvetteMesh(assets, idx);
       backBuv.position.set(x, 0, -17.5);
-      worldGroup.add(backBuv);
+      chunk.add(backBuv);
 
       if (idx % 2 === 0) {
-        const frontBuv = buildSideBuvetteMesh(idx + 1);
+        const frontBuv = buildSideBuvetteMesh(assets, idx + 1);
         frontBuv.position.set(x + 9, 0, 17.5);
         frontBuv.rotation.y = Math.PI;
-        worldGroup.add(frontBuv);
+        chunk.add(frontBuv);
       }
 
       for (let row = 0; row < 3; row++) {
         for (let k = -2; k <= 2; k++) {
-          const person = buildPersonMesh(palette[(idx + row + k + 12) % palette.length], row === 2 && k === 0);
+          const mat = palette[(idx + row + k + 12) % palette.length];
+          const person = buildPersonMesh(assets, mat, row === 2 && k === 0);
           person.group.position.set(x + k * 2.2, row * 0.45, -12.5 - row * 1.4);
-          worldGroup.add(person.group);
+          chunk.add(person.group);
           state.crowd.push({ mesh: person.group, phase: (x + k * 3 + row) * 0.65, baseY: row * 0.45 });
         }
       }
+
+      while (state.nextMarkerM * (PX_PER_METER * 0.28) <= x + 11) {
+        const mx = state.nextMarkerM * (PX_PER_METER * 0.28);
+        const post = new THREE.Mesh(assets.geos.markerPost, assets.mats.recordPole);
+        post.position.set(mx, 1.1, -5.2);
+        chunk.add(post);
+        state.nextMarkerM += 50;
+      }
+
+      worldGroup.add(chunk);
+      state.sceneryChunks.push({ x, group: chunk });
       state.nextSceneryX += 22;
     }
   }
 
   function initRunners() {
-    const colors = [0x154734, 0xd9820b, 0x9e2a2b, 0x1d4ed8, 0x0f766e];
+    const palette = assets.mats.shirtPalette;
     for (let i = 0; i < 5; i++) {
-      const runner = buildPersonMesh(colors[i % colors.length], i === 0);
+      const runner = buildPersonMesh(assets, palette[i % palette.length], i === 0);
       const z = (i % 2 === 0 ? -1 : 1) * (4.2 + (i % 3) * 1.4);
       runner.group.position.set(-4 - i * 2.8, 0, z);
       worldGroup.add(runner.group);
@@ -542,21 +732,18 @@ function createRuntime(apiUrl, escapeHtml) {
       const x = state.nextSpawnX;
       const r = Math.random();
       if (r < 0.26) {
-        const mesh = buildCanopyMesh();
+        const mesh = buildCanopyMesh(assets);
         mesh.position.set(x, 0, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'tonnelle', x, y: 2.4, mesh, cooldown: 0, bounce: 0 });
       } else if (r < 0.56) {
-        const mesh = buildBeerPitcherMesh();
+        const mesh = buildBeerPitcherMesh(assets);
         const y = 2.8 + Math.random() * 6.5;
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'pichet', x, y, mesh, taken: false });
       } else {
-        const mesh = new THREE.Mesh(
-          new THREE.TorusGeometry(1.45, 0.14, 10, 24),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 })
-        );
+        const mesh = new THREE.Mesh(assets.geos.currentRing, assets.mats.currentRing);
         const y = 3.5 + Math.random() * 7.5;
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
@@ -570,6 +757,8 @@ function createRuntime(apiUrl, escapeHtml) {
     const visible = state.phase === 'angle' || state.phase === 'power';
     aimPoints.visible = visible;
     if (!visible) return;
+    aimMat.color.setHSL(0.15 - state.power * 0.14, 0.95, 0.55);
+
     const rad = (state.angleDeg * Math.PI) / 180;
     const speed = 13 + state.power * 20;
     let vx = Math.cos(rad) * speed;
@@ -593,11 +782,11 @@ function createRuntime(apiUrl, escapeHtml) {
     const distM = Math.max(0, Math.round(state.maxDistM));
     const bestM = Math.max(distM, Math.round(state.bestDistM));
     const score = distM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
-    modal.querySelector('#futHudDist').textContent = `${distM} m`;
-    modal.querySelector('#futHudBest').textContent = `${bestM} m`;
-    modal.querySelector('#futHudScore').textContent = String(score);
-    modal.querySelector('#futHudBoost').textContent = `${state.boostsLeft}/3`;
-    modal.querySelector('#futHudGauge').textContent = state.phase === 'power'
+    hudDist.textContent = `${distM} m`;
+    hudBest.textContent = `${bestM} m`;
+    hudScore.textContent = String(score);
+    hudBoost.textContent = `${state.boostsLeft}/3`;
+    hudGauge.textContent = state.phase === 'power'
       ? `${Math.round(state.power * 100)}%`
       : `${Math.round(state.angleDeg)}°`;
   }
@@ -612,17 +801,20 @@ function createRuntime(apiUrl, escapeHtml) {
       phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
       boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
       maxDistM: 0, bestDistM: savedBest, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
-      stopTimer: 0, impactKick: 0, throwAnim: 0, nextSpawnX: 18, nextSceneryX: -35
+      stopTimer: 0, impactKick: 0, throwAnim: 0, nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
     });
+
     thrower.group.visible = true;
     thrower.group.position.set(-2.2, 0, 0);
     thrower.armPivot.rotation.z = 0.6;
     kegMesh.visible = true;
     kegMesh.position.set(state.x, state.y, 0);
+    kegMesh.rotation.z = 0;
 
     generateSceneryUpTo(180);
     initRunners();
     generateObjectsUpTo(140);
+    syncRecordFlag();
 
     const initialCam = computeTargetCamera(state, camera);
     state.camPos.copy(initialCam.pos);
@@ -640,6 +832,7 @@ function createRuntime(apiUrl, escapeHtml) {
     hintEl.textContent = 'Clic / Tap / Espace pour fixer l’angle';
     updateAimCurve();
     updateHud();
+    if (resizeRenderer()) renderer.render(scene, camera);
   }
 
   function endRun() {
@@ -651,6 +844,7 @@ function createRuntime(apiUrl, escapeHtml) {
     if (distanceM > state.bestDistM) {
       state.bestDistM = distanceM;
       try { localStorage.setItem(BEST_DIST_KEY, String(distanceM)); } catch (_) {}
+      syncRecordFlag();
     }
     const score = distanceM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
     const grade = computeGrade(score);
@@ -724,6 +918,7 @@ function createRuntime(apiUrl, escapeHtml) {
       if (distM > state.maxDistM) state.maxDistM = distM;
       generateSceneryUpTo(state.x + 160);
       generateObjectsUpTo(state.x + 110);
+      pruneBehind(state.x - 85);
 
       for (const obj of state.objects) {
         if (obj.cooldown > 0) obj.cooldown -= dt;
@@ -740,7 +935,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.combo = Math.min(5, state.combo + 1);
             obj.cooldown = 0.5;
             obj.bounce = 1;
-            spawnBurst(state.x, obj.y, 0xf5b700, 14);
+            spawnBurst(state.x, obj.y, 0xfde047, 14);
             spawnWave(state.x, obj.y, 0xf5b700);
             showToast(`🎪 Tonnelle x${state.combo}`);
           }
@@ -756,7 +951,7 @@ function createRuntime(apiUrl, escapeHtml) {
             state.pichets += 1;
             state.combo = Math.min(5, state.combo + 1);
             state.maxDistM += 25;
-            spawnBurst(obj.x, obj.y, 0xeab308, 16);
+            spawnBurst(obj.x, obj.y, 0xfde047, 16);
             spawnWave(obj.x, obj.y, 0xeab308);
             showToast(`🍺 Pichet x${state.combo}`);
           }
@@ -882,12 +1077,12 @@ function createRuntime(apiUrl, escapeHtml) {
       return;
     }
     leaderboardBody.innerHTML = rows.map((row, idx) => `
-      <tr style="border-bottom:1px solid var(--rule-light);${highlightedId && row.id === highlightedId ? 'background:var(--amber-soft);font-weight:700;' : ''}">
-        <td style="padding:5px 4px;">${idx + 1}</td>
-        <td style="padding:5px 4px;">${escapeHtml(row.pseudo || 'Anonyme')}</td>
-        <td style="padding:5px 4px;">${Number(row.score) || 0}</td>
-        <td style="padding:5px 4px;">${Number(row.distance_m) || 0} m</td>
-        <td style="padding:5px 4px;">${escapeHtml(row.grade || '')}</td>
+      <tr style="${highlightedId && row.id === highlightedId ? 'background:var(--amber-soft);font-weight:700;' : ''}">
+        <td>${idx + 1}</td>
+        <td>${escapeHtml(row.pseudo || 'Anonyme')}</td>
+        <td>${Number(row.score) || 0}</td>
+        <td>${Number(row.distance_m) || 0} m</td>
+        <td>${escapeHtml(row.grade || '')}</td>
       </tr>
     `).join('');
   }
@@ -899,7 +1094,7 @@ function createRuntime(apiUrl, escapeHtml) {
     } catch (_) {}
     if (!apiUrl || apiUrl.startsWith('COLLEZ_ICI')) return;
     try {
-      const res = await fetch(`${apiUrl}?action=top_fut&limit=10`);
+      const res = await fetchWithTimeout(`${apiUrl}?action=top_fut&limit=10`);
       const data = await res.json();
       if (data && data.ok && Array.isArray(data.top)) {
         localStorage.setItem(TOP_CACHE_KEY, JSON.stringify(data.top));
@@ -909,11 +1104,15 @@ function createRuntime(apiUrl, escapeHtml) {
   }
 
   function loop(ts) {
+    if (!modal.classList.contains('open')) {
+      rafId = null;
+      return;
+    }
     if (!lastTime) lastTime = ts;
     const dt = Math.min(0.05, (ts - lastTime) / 1000);
     lastTime = ts;
     updateGame(dt);
-    renderer.render(scene, camera);
+    if (resizeRenderer()) renderer.render(scene, camera);
     rafId = requestAnimationFrame(loop);
   }
 
@@ -931,9 +1130,20 @@ function createRuntime(apiUrl, escapeHtml) {
   modal.addEventListener('click', (e) => { if (e.target === modal) closeFutModal(); });
   modal.querySelector('#futResetBtn').addEventListener('click', resetGame);
   modal.querySelector('#futRefreshTopBtn').addEventListener('click', fetchLeaderboard);
-  primaryBtn.addEventListener('click', handlePrimaryAction);
-  stage.addEventListener('pointerdown', (e) => { e.preventDefault(); handlePrimaryAction(); }, { passive: false });
-  window.addEventListener('resize', () => { if (modal.classList.contains('open')) resizeRenderer(); });
+  primaryBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    handlePrimaryAction();
+  });
+  stage.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    lastPointerTs = performance.now();
+    handlePrimaryAction();
+  }, { passive: false });
+  stage.addEventListener('click', (e) => {
+    if (performance.now() - lastPointerTs < 300) return;
+    e.preventDefault();
+    handlePrimaryAction();
+  });
 
   scoreForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -947,7 +1157,7 @@ function createRuntime(apiUrl, escapeHtml) {
     submitBtn.disabled = true;
     statusEl.textContent = 'Envoi du score dans scores_fut…';
     try {
-      const res = await fetch(apiUrl, {
+      const res = await fetchWithTimeout(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
@@ -977,17 +1187,17 @@ function createRuntime(apiUrl, escapeHtml) {
     try { pseudoInput.value = localStorage.getItem(PSEUDO_KEY) || ''; } catch (_) {}
     window.addEventListener('keydown', onKeyDown);
     requestAnimationFrame(() => {
-      resizeRenderer();
       resetGame();
+      fetchLeaderboard();
+      lastTime = 0;
+      if (!rafId) rafId = requestAnimationFrame(loop);
     });
-    fetchLeaderboard();
-    lastTime = 0;
-    rafId = requestAnimationFrame(loop);
   }
 
   function close() {
     modal.classList.remove('open');
     window.removeEventListener('keydown', onKeyDown);
+    clearTimeout(toastTimer);
     if (rafId) cancelAnimationFrame(rafId);
     rafId = null;
   }
