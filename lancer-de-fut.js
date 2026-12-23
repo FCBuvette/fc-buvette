@@ -191,7 +191,7 @@ function ensureModalDom() {
       <div class="modal-head">
         <div>
           <h3 id="futModalTitle" class="modal-title">🛢️ Lancer de fût 3D</h3>
-          <div class="modal-sub">Marcel &amp; barbe · Cadrage suivi · Combo · scores_fut</div>
+          <div class="modal-sub">Marcel &amp; barbe · Pichets &amp; courants · Cadrage suivi · scores_fut</div>
         </div>
         <button type="button" class="btn" id="futCloseBtn" aria-label="Fermer">✕</button>
       </div>
@@ -308,6 +308,29 @@ function createBlobShadowTexture() {
   return tex;
 }
 
+function createLogoSignMaterial(fallbackMat) {
+  const mat = new THREE.MeshBasicMaterial({
+    color: 0xfaf8f3,
+    side: THREE.DoubleSide
+  });
+
+  const loader = new THREE.TextureLoader();
+  loader.load(
+    './logo.png',
+    (tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      mat.map = tex;
+      mat.color.setHex(0xffffff);
+      mat.needsUpdate = true;
+    },
+    undefined,
+    () => {
+      if (fallbackMat) mat.color.copy(fallbackMat.color);
+    }
+  );
+  return mat;
+}
+
 function createSharedAssets() {
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.72 });
   const marcelMat = new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.85 });
@@ -334,6 +357,7 @@ function createSharedAssets() {
 
   const shadowTex = createBlobShadowTexture();
   const shadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+  const logoSignMat = createLogoSignMaterial(signMat);
 
   const geos = {
     torso: new THREE.BoxGeometry(0.76, 1.08, 0.48),
@@ -349,6 +373,7 @@ function createSharedAssets() {
     personLeg: new THREE.BoxGeometry(0.2, 0.65, 0.22),
     flagPole: new THREE.CylinderGeometry(0.04, 0.04, 1.7, 6),
     flagCloth: new THREE.BoxGeometry(0.75, 0.45, 0.04),
+    logoSignPlane: new THREE.PlaneGeometry(1.55, 0.95),
     buvetteBase: new THREE.BoxGeometry(7.2, 2.6, 3.6),
     buvetteCounter: new THREE.BoxGeometry(7.5, 0.3, 4.1),
     buvetteRoof: new THREE.BoxGeometry(8.0, 0.55, 4.4),
@@ -359,7 +384,8 @@ function createSharedAssets() {
     pitcherGlass: new THREE.CylinderGeometry(0.55, 0.46, 1.35, 12, 1, true),
     pitcherBeer: new THREE.CylinderGeometry(0.49, 0.42, 1.05, 12),
     pitcherFoam: new THREE.CylinderGeometry(0.54, 0.51, 0.32, 12),
-    currentRing: new THREE.TorusGeometry(1.45, 0.14, 8, 20),
+    pitcherHandle: new THREE.TorusGeometry(0.32, 0.08, 8, 14, Math.PI),
+    emptyRim: new THREE.TorusGeometry(0.52, 0.05, 6, 16),
     wave: new THREE.RingGeometry(0.5, 0.9, 20),
     recordPole: new THREE.CylinderGeometry(0.08, 0.08, 4.2, 8),
     recordPennant: new THREE.BoxGeometry(1.7, 0.72, 0.08),
@@ -372,11 +398,18 @@ function createSharedAssets() {
 
   const mats = {
     skinMat, marcelMat, beardMat, shortsMat, apronMat, pantsMat, woodMat, signMat,
-    roofGreenMat, roofWineMat, canopyRedMat, poleMat, flagPoleMat, shirtPalette, shadowMat,
+    roofGreenMat, roofWineMat, canopyRedMat, poleMat, flagPoleMat, shirtPalette, shadowMat, logoSignMat,
     pitcherGlass: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.45, roughness: 0.15, metalness: 0.1 }),
     pitcherBeer: new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.25, metalness: 0.1 }),
     pitcherFoam: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.85 }),
-    currentRing: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.65, transparent: true, opacity: 0.85 }),
+    emptyRim: new THREE.MeshBasicMaterial({ color: 0xb91c1c }),
+    windRibbon: new THREE.MeshBasicMaterial({
+      color: 0xdbeafe,
+      transparent: true,
+      opacity: 0.32,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    }),
     foamPool: new THREE.MeshStandardMaterial({ color: 0xfefce8, roughness: 0.9 }),
     recordPole: new THREE.MeshStandardMaterial({ color: 0xfaf8f3, roughness: 0.6 }),
     recordPennant: new THREE.MeshStandardMaterial({ color: 0xd9820b, roughness: 0.5 }),
@@ -498,19 +531,57 @@ function buildCanopyMesh(assets) {
   return group;
 }
 
-function buildBeerPitcherMesh(assets) {
+function buildPitcherMesh(assets, { empty = false } = {}) {
   const { geos, mats } = assets;
   const group = new THREE.Group();
+
   const glass = new THREE.Mesh(geos.pitcherGlass, mats.pitcherGlass);
-  const beer = new THREE.Mesh(geos.pitcherBeer, mats.pitcherBeer);
-  beer.position.y = -0.1;
-  const foam = new THREE.Mesh(geos.pitcherFoam, mats.pitcherFoam);
-  foam.position.y = 0.52;
-  group.add(beer, foam, glass);
+  const handle = new THREE.Mesh(geos.pitcherHandle, mats.pitcherGlass);
+  handle.rotation.z = -Math.PI / 2;
+  handle.position.set(0.58, 0.05, 0);
+  group.add(glass, handle);
+
+  if (!empty) {
+    const beer = new THREE.Mesh(geos.pitcherBeer, mats.pitcherBeer);
+    beer.position.y = -0.1;
+    const foam = new THREE.Mesh(geos.pitcherFoam, mats.pitcherFoam);
+    foam.position.y = 0.52;
+    group.add(beer, foam);
+  } else {
+    const rim = new THREE.Mesh(geos.emptyRim, mats.emptyRim);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.62;
+    group.add(rim);
+  }
+
   return group;
 }
 
-function buildPersonMesh(assets, shirtMat, hasFlag = false) {
+function buildWindColumnMesh(assets) {
+  const group = new THREE.Group();
+  const disposables = [];
+
+  for (let i = 0; i < 3; i++) {
+    const pts = [];
+    const angleOffset = (i * Math.PI * 2) / 3;
+    for (let s = 0; s <= 12; s++) {
+      const t = s / 12;
+      const a = angleOffset + t * Math.PI * 2.2;
+      const r = 0.85 + Math.sin(t * Math.PI) * 0.55;
+      pts.push(new THREE.Vector3(Math.cos(a) * r, (t - 0.5) * 6.5, Math.sin(a) * r));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const tubeGeo = new THREE.TubeGeometry(curve, 16, 0.09, 6, false);
+    disposables.push(tubeGeo);
+    const tube = new THREE.Mesh(tubeGeo, assets.mats.windRibbon);
+    group.add(tube);
+  }
+
+  group.userData.disposables = disposables;
+  return group;
+}
+
+function buildPersonMesh(assets, shirtMat, signMode = 'none') {
   const { geos, mats } = assets;
   const group = new THREE.Group();
   const torso = new THREE.Mesh(geos.personTorso, shirtMat);
@@ -523,7 +594,13 @@ function buildPersonMesh(assets, shirtMat, hasFlag = false) {
   legR.position.set(0.14, 0.35, 0);
   group.add(torso, head, legL, legR);
 
-  if (hasFlag) {
+  if (signMode === 'logo') {
+    const pole = new THREE.Mesh(geos.flagPole, mats.flagPoleMat);
+    pole.position.set(0.38, 1.65, 0);
+    const board = new THREE.Mesh(geos.logoSignPlane, mats.logoSignMat);
+    board.position.set(0.38, 2.75, 0);
+    group.add(pole, board);
+  } else if (signMode === 'flag') {
     const pole = new THREE.Mesh(geos.flagPole, mats.flagPoleMat);
     pole.position.set(0.38, 1.6, 0);
     const flag = new THREE.Mesh(geos.flagCloth, mats.signMat);
@@ -539,16 +616,16 @@ function computeTargetCamera(state, camera) {
   const tanHalfV = Math.tan(vFov / 2);
   const tanHalfH = tanHalfV * Math.max(0.65, camera.aspect || 1.5);
 
-  const spanY = isPreLaunch ? 13.5 : Math.max(14, state.y * 1.4 + 8);
-  const spanX = isPreLaunch ? 24 : Math.max(25, Math.min(48, Math.hypot(state.vx, state.vy) * 1.15 + 19));
+  const spanY = isPreLaunch ? 13.5 : Math.max(15, state.y * 1.55 + 10);
+  const spanX = isPreLaunch ? 24 : Math.max(26, Math.min(54, Math.hypot(state.vx, state.vy) * 1.15 + 20));
 
   const rawZ = Math.max(spanY / (2 * tanHalfV), spanX / (2 * tanHalfH)) - state.impactKick * 2.2;
-  const targetZ = Math.min(72, Math.max(23, rawZ));
+  const targetZ = Math.min(118, Math.max(23, rawZ));
 
   const camX = isPreLaunch ? 2.5 : state.x - 1.5;
-  const camY = isPreLaunch ? 6.8 : Math.max(5.2, state.y * 0.52 + 4.4);
-  const lookX = isPreLaunch ? 4.8 : state.x + Math.min(11, Math.max(4, state.vx * 0.24));
-  const lookY = isPreLaunch ? 3.4 : Math.max(2.2, Math.min(18, state.y * 0.55 + 1.1));
+  const camY = isPreLaunch ? 6.8 : Math.max(5.5, state.y * 0.56 + 4.6);
+  const lookX = isPreLaunch ? 4.8 : state.x + Math.min(12, Math.max(4, state.vx * 0.24));
+  const lookY = isPreLaunch ? 3.4 : Math.max(2.4, Math.min(28, state.y * 0.6 + 1.2));
 
   return {
     pos: new THREE.Vector3(camX, camY, targetZ),
@@ -585,9 +662,9 @@ function createRuntime(apiUrl, escapeHtml) {
   const scene = new THREE.Scene();
   const skyTex = createSkyTexture();
   scene.background = skyTex;
-  scene.fog = new THREE.Fog(0x5288a1, 75, 250);
+  scene.fog = new THREE.Fog(0x5288a1, 95, 310);
 
-  const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 380);
+  const camera = new THREE.PerspectiveCamera(52, 16 / 9, 0.1, 460);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -624,7 +701,6 @@ function createRuntime(apiUrl, escapeHtml) {
   touchLine.position.set(0, 0.03, 0);
   scene.add(touchLine);
 
-  // Horizon d'arbres/chapiteaux en InstancedMesh
   const horizonCount = 70;
   const horizonMesh = new THREE.InstancedMesh(assets.geos.horizonTree, assets.mats.horizonTree, horizonCount);
   const dummy = new THREE.Object3D();
@@ -646,7 +722,6 @@ function createRuntime(apiUrl, escapeHtml) {
   const kegMesh = kegBuilt.group;
   scene.add(kegMesh);
 
-  // Pool recyclé de mousse derrière le fût
   const foamPool = [];
   for (let i = 0; i < 18; i++) {
     const mesh = new THREE.Mesh(assets.geos.foamSphere, assets.mats.foamPool);
@@ -678,7 +753,7 @@ function createRuntime(apiUrl, escapeHtml) {
   const state = {
     phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
     boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
-    maxDistM: 0, bestDistM: 0, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
+    maxDistM: 0, bestDistM: 0, pichets: 0, malus: 0, tonnelles: 0, currentsHit: 0, combo: 1,
     stopTimer: 0, impactKick: 0, throwAnim: 0, foamSpawnAcc: 0, animClock: 0,
     camPos: new THREE.Vector3(2.5, 6.8, 34), camLook: new THREE.Vector3(4.8, 3.4, 0),
     objects: [], sceneryChunks: [], crowd: [], runners: [], particles: [], waves: [],
@@ -715,7 +790,15 @@ function createRuntime(apiUrl, escapeHtml) {
   });
   resizeObserver.observe(stage);
 
+  function disposeObjectExtra(mesh) {
+    const extra = mesh && mesh.userData && mesh.userData.disposables;
+    if (Array.isArray(extra)) {
+      for (const g of extra) g.dispose();
+    }
+  }
+
   function clearWorldObjects() {
+    for (const obj of state.objects) disposeObjectExtra(obj && obj.mesh);
     while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
     state.objects = [];
     state.sceneryChunks = [];
@@ -737,7 +820,10 @@ function createRuntime(apiUrl, escapeHtml) {
     state.crowd = state.crowd.filter((c) => c && c.mesh && c.mesh.position && c.mesh.position.x >= minX);
     state.objects = state.objects.filter((obj) => {
       if (!obj || obj.x < minX) {
-        if (obj && obj.mesh) worldGroup.remove(obj.mesh);
+        if (obj && obj.mesh) {
+          disposeObjectExtra(obj.mesh);
+          worldGroup.remove(obj.mesh);
+        }
         return false;
       }
       return true;
@@ -812,7 +898,12 @@ function createRuntime(apiUrl, escapeHtml) {
       for (let row = 0; row < 3; row++) {
         for (let k = -2; k <= 2; k++) {
           const mat = palette[(idx + row + k + 12) % palette.length];
-          const person = buildPersonMesh(assets, mat, row === 2 && k === 0);
+          let signMode = 'none';
+          if (row === 2 && k === 0) signMode = 'logo';
+          else if (row === 1 && Math.abs(k) === 2 && (idx + k) % 2 === 0) signMode = 'logo';
+          else if (row === 2 && k === -2) signMode = 'flag';
+
+          const person = buildPersonMesh(assets, mat, signMode);
           person.group.position.set(x + k * 2.2, row * 0.45, -12.5 - row * 1.4);
           chunk.add(person.group);
           state.crowd.push({ mesh: person.group, phase: (x + k * 3 + row) * 0.65, baseY: row * 0.45 });
@@ -840,7 +931,8 @@ function createRuntime(apiUrl, escapeHtml) {
   function initRunners() {
     const palette = assets.mats.shirtPalette;
     for (let i = 0; i < 5; i++) {
-      const runner = buildPersonMesh(assets, palette[i % palette.length], i === 0);
+      const signMode = i === 0 ? 'logo' : 'none';
+      const runner = buildPersonMesh(assets, palette[i % palette.length], signMode);
       const z = (i % 2 === 0 ? -1 : 1) * (4.2 + (i % 3) * 1.4);
       runner.group.position.set(-4 - i * 2.8, 0, z);
       worldGroup.add(runner.group);
@@ -849,28 +941,42 @@ function createRuntime(apiUrl, escapeHtml) {
   }
 
   function generateObjectsUpTo(targetX) {
+    const layers = [
+      { minY: 2.6, maxY: 8.5 },
+      { minY: 9.5, maxY: 18.5 },
+      { minY: 20.0, maxY: 36.0 }
+    ];
+
     while (state.nextSpawnX < targetX) {
       const x = state.nextSpawnX;
+      const rollLayer = Math.random();
+      const layerIdx = rollLayer < 0.45 ? 0 : rollLayer < 0.8 ? 1 : 2;
+      const layer = layers[layerIdx];
+      const y = layer.minY + Math.random() * (layer.maxY - layer.minY);
+
       const r = Math.random();
-      if (r < 0.26) {
+      if (layerIdx === 0 && r < 0.22) {
         const mesh = buildCanopyMesh(assets);
         mesh.position.set(x, 0, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'tonnelle', x, y: 2.4, mesh, cooldown: 0, bounce: 0 });
-      } else if (r < 0.56) {
-        const mesh = buildBeerPitcherMesh(assets);
-        const y = 2.8 + Math.random() * 6.5;
+      } else if (r < 0.52) {
+        const mesh = buildPitcherMesh(assets, { empty: false });
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
-        state.objects.push({ type: 'pichet', x, y, mesh, taken: false });
+        state.objects.push({ type: 'pichet_plein', x, y, mesh, taken: false });
+      } else if (r < 0.70) {
+        const mesh = buildPitcherMesh(assets, { empty: true });
+        mesh.position.set(x, y, 0);
+        worldGroup.add(mesh);
+        state.objects.push({ type: 'pichet_vide', x, y, mesh, taken: false });
       } else {
-        const mesh = new THREE.Mesh(assets.geos.currentRing, assets.mats.currentRing);
-        const y = 3.5 + Math.random() * 7.5;
+        const mesh = buildWindColumnMesh(assets);
         mesh.position.set(x, y, 0);
         worldGroup.add(mesh);
         state.objects.push({ type: 'courant', x, y, mesh, cooldown: 0 });
       }
-      state.nextSpawnX += 11 + Math.random() * 8;
+      state.nextSpawnX += 12 + Math.random() * 9;
     }
   }
 
@@ -902,10 +1008,10 @@ function createRuntime(apiUrl, escapeHtml) {
   function updateHud() {
     const distM = Math.max(0, Math.round(state.maxDistM));
     const bestM = Math.max(distM, Math.round(state.bestDistM));
-    const score = distM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
+    const score = distM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20 - state.malus * 15) * state.combo;
     hudDist.textContent = `${distM} m`;
     hudBest.textContent = `${bestM} m`;
-    hudScore.textContent = String(score);
+    hudScore.textContent = String(Math.max(0, score));
     hudBoost.textContent = `${state.boostsLeft}/3`;
     hudGauge.textContent = state.phase === 'power'
       ? `${Math.round(state.power * 100)}%`
@@ -921,7 +1027,7 @@ function createRuntime(apiUrl, escapeHtml) {
     Object.assign(state, {
       phase: 'angle', angleDeg: 38, angleDir: 1, power: 0.55, powerDir: 1,
       boostsLeft: 3, x: 0, y: 1.65, vx: 0, vy: 0, rotZ: 0, vRotZ: 0,
-      maxDistM: 0, bestDistM: savedBest, pichets: 0, tonnelles: 0, currentsHit: 0, combo: 1,
+      maxDistM: 0, bestDistM: savedBest, pichets: 0, malus: 0, tonnelles: 0, currentsHit: 0, combo: 1,
       stopTimer: 0, impactKick: 0, throwAnim: 0, foamSpawnAcc: 0, nextSpawnX: 18, nextSceneryX: -35, nextMarkerM: 50
     });
 
@@ -969,11 +1075,12 @@ function createRuntime(apiUrl, escapeHtml) {
       try { localStorage.setItem(BEST_DIST_KEY, String(distanceM)); } catch (_) {}
       syncRecordFlag();
     }
-    const score = distanceM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20) * state.combo;
+    const rawScore = distanceM + (state.pichets * 25 + state.tonnelles * 15 + state.currentsHit * 20 - state.malus * 15) * state.combo;
+    const score = Math.max(0, rawScore);
     const grade = computeGrade(score);
-    lastRunStats = { distanceM, pichets: state.pichets, tonnelles: state.tonnelles, score, grade };
+    lastRunStats = { distanceM, pichets: state.pichets, tonnelles: state.tonnelles, malus: state.malus, score, grade };
     modal.querySelector('#futGradeLabel').textContent = grade;
-    modal.querySelector('#futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.tonnelles} tonnelles · x${state.combo}`;
+    modal.querySelector('#futBreakdownLabel').textContent = `${distanceM} m · ${state.pichets} pichets · ${state.malus} vides · ${state.tonnelles} tonnelles · x${state.combo}`;
     modal.querySelector('#futFinalScore').textContent = `${score} pts`;
     finishPanel.style.display = 'block';
     updateHud();
@@ -1049,9 +1156,9 @@ function createRuntime(apiUrl, escapeHtml) {
 
       const distM = Math.max(0, state.x / (PX_PER_METER * 0.28));
       if (distM > state.maxDistM) state.maxDistM = distM;
-      generateSceneryUpTo(state.x + 160);
-      generateObjectsUpTo(state.x + 110);
-      pruneBehind(state.x - 85);
+      generateSceneryUpTo(state.x + 170);
+      generateObjectsUpTo(state.x + 125);
+      pruneBehind(state.x - 95);
 
       for (const obj of state.objects) {
         if (!obj || !obj.mesh) continue;
@@ -1073,35 +1180,48 @@ function createRuntime(apiUrl, escapeHtml) {
             spawnWave(state.x, obj.y, 0xf5b700);
             showToast(`🎪 Tonnelle x${state.combo}`);
           }
-        } else if (obj.type === 'pichet' && !obj.taken) {
-          obj.mesh.rotation.y += dt * 2.2;
+        } else if (obj.type === 'pichet_plein' && !obj.taken) {
+          obj.mesh.rotation.y += dt * 2.0;
           const dx = state.x - obj.x;
           const dy = state.y - obj.y;
-          if (dx * dx + dy * dy < 3.4) {
+          if (dx * dx + dy * dy < 3.8) {
             obj.taken = true;
             obj.mesh.visible = false;
-            state.vy = Math.max(state.vy, 3) + 7.5;
+            state.vy = Math.max(state.vy, 3.5) + 8.0;
             state.vx *= 1.09;
             state.pichets += 1;
             state.combo = Math.min(5, state.combo + 1);
             state.maxDistM += 25;
             spawnBurst(obj.x, obj.y, 0xfde047, 14);
             spawnWave(obj.x, obj.y, 0xeab308);
-            showToast(`🍺 Pichet x${state.combo}`);
+            showToast(`🍺 Pichet plein x${state.combo}`);
           }
-        } else if (obj.type === 'courant') {
-          obj.mesh.rotation.z += dt * 1.4;
+        } else if (obj.type === 'pichet_vide' && !obj.taken) {
+          obj.mesh.rotation.y -= dt * 1.6;
           const dx = state.x - obj.x;
           const dy = state.y - obj.y;
-          if (obj.cooldown <= 0 && dx * dx + dy * dy < 4.5) {
-            obj.cooldown = 0.9;
-            state.vy += 9.5;
-            state.vx *= 1.12;
+          if (dx * dx + dy * dy < 3.5) {
+            obj.taken = true;
+            obj.mesh.visible = false;
+            state.vx *= 0.82;
+            state.vy = Math.min(state.vy, -2.5) - 3.5;
+            state.malus += 1;
+            state.combo = 1;
+            spawnBurst(obj.x, obj.y, 0xef4444, 10);
+            showToast('🫗 Pichet vide ! Combo cassé');
+          }
+        } else if (obj.type === 'courant') {
+          obj.mesh.rotation.y += dt * 2.8;
+          const dx = state.x - obj.x;
+          const dy = state.y - obj.y;
+          if (obj.cooldown <= 0 && Math.abs(dx) < 2.4 && Math.abs(dy) < 4.2) {
+            obj.cooldown = 0.85;
+            state.vy += 11.5;
+            state.vx *= 1.13;
             state.currentsHit += 1;
             state.combo = Math.min(5, state.combo + 1);
-            spawnBurst(obj.x, obj.y, 0x38bdf8, 14);
-            spawnWave(obj.x, obj.y, 0x38bdf8);
-            showToast(`⚡ Courant x${state.combo}`);
+            spawnBurst(obj.x, obj.y, 0xdbeafe, 14);
+            showToast(`🌬️ Courant ascendant x${state.combo}`);
           }
         }
       }
